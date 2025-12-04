@@ -2,7 +2,7 @@ stages:
    - wait
 #  - build
 #  - test
-#  - build-sonar
+   - build-sonar
 #  - deploy
 
 wait:
@@ -38,22 +38,22 @@ wait:
 #    - coverage/
 #    expire_in: 1h 
 
-#build-sonar:
-#  stage: build-sonar
-#  image: 
-#    name: sonarsource/sonar-scanner-cli:11
-#    entrypoint: [""]
-#  tags :
-#    - docker
-#  cache:
-#    policy: pull-push
-#    key: "sonar-cache-$CI_COMMIT_REF_SLUG"
-#    paths:
-#      - "${SONAR_USER_HOME}/cache"
-#      - sonar-scanner/   
-#  script: 
-#    - sonar-scanner -Dsonar.host.url="${SONAR_HOST_URL}" -Dsonar.testExecutionReportPaths=test-report.json
-#  allow_failure: true
-#  rules:
-#    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
-#    - if: $CI_COMMIT_BRANCH == 'dev'
+build-sonar:
+  stage: build-sonar
+  image: 
+    name: sonarsource/sonar-scanner-cli:11
+    entrypoint: [""]
+  tags :
+    - docker
+  cache:
+    policy: pull-push
+    key: "sonar-cache-$CI_COMMIT_REF_SLUG"
+    paths:
+      - "${SONAR_USER_HOME}/cache"
+      - sonar-scanner/   
+  script: 
+    - sonar-scanner -Dsonar.host.url="${SONAR_HOST_URL}" -Dsonar.testExecutionReportPaths=test-report.json
+  allow_failure: true
+  rules:
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+    - if: $CI_COMMIT_BRANCH == 'main'
