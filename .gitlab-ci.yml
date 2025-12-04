@@ -1,8 +1,16 @@
-#stages:
+stages:
+   - wait
 #  - build
 #  - test
 #  - build-sonar
 #  - deploy
+
+wait:
+    stage : wait
+    script :
+        - echo "Wait 5 seconds."
+        - sleep 5
+        - echo "Finished"
 
 #build:
 #  stage: build
