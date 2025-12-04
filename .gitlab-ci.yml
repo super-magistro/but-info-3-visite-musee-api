@@ -5,7 +5,7 @@ stages:
    - build-sonar
 #  - deploy
 
-variables:
+variables:  
   SONAR_USER_HOME: "${CI_PROJECT_DIR}/.sonar"  # Defines the location of the analysis task cache
   GIT_DEPTH: "0"  # Tells git to fetch all the branches of the project, required by the analysis task
 
@@ -16,16 +16,18 @@ wait:
         - sleep 5
         - echo "Finished"
 
-#build:
-#  stage: build
-#  tags : 
-#    - docker 
-#  before_script:
-#    - docker login -u $HARBOR_USER -p $HARBOR_TOKEN $HARBOR_REGISTRY/$HARBOR_NAMESPACE
-#    - docker info
-#  script:
-#    - docker build -t $HARBOR_REGISTRY/$HARBOR_NAMESPACE/$HARBOR_APPNAME:$CI_COMMIT_SHA .
-#    - docker push $HARBOR_REGISTRY/$HARBOR_NAMESPACE/$HARBOR_APPNAME:$CI_COMMIT_SHA
+build:
+  stage: build
+  tags : 
+    - docker 
+  before_script:
+    - docker login -u $HARBOR_USER -p $HARBOR_TOKEN $HARBOR_REGISTRY/$HARBOR_NAMESPACE
+    - docker info
+  script:
+    - docker build -t $HARBOR_REGISTRY/$HARBOR_NAMESPACE/$HARBOR_APPNAME:$CI_COMMIT_SHA .
+    - docker push $HARBOR_REGISTRY/$HARBOR_NAMESPACE/$HARBOR_APPNAME:$CI_COMMIT_SHA
+  only:
+    - main
 
 #test:
 #  stage: test
