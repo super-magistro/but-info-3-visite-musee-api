@@ -24,8 +24,7 @@ build-database:
     - docker login -u $HARBOR_USER -p $HARBOR_TOKEN $HARBOR_REGISTRY/$HARBOR_NAMESPACE
     - docker info
   script:
-    - cd build/database
-    - docker build -t $HARBOR_REGISTRY/$HARBOR_NAMESPACE/database:$CI_COMMIT_SHA .
+    - docker build -t $HARBOR_REGISTRY/$HARBOR_NAMESPACE/database:$CI_COMMIT_SHA -f ./build/database/Dockerfile .
     - docker push $HARBOR_REGISTRY/$HARBOR_NAMESPACE/database:$CI_COMMIT_SHA
   only:
     - main
@@ -38,8 +37,7 @@ build-nginx:
     - docker login -u $HARBOR_USER -p $HARBOR_TOKEN $HARBOR_REGISTRY/$HARBOR_NAMESPACE
     - docker info
   script:
-    - cd build/nginx
-    - docker build -t $HARBOR_REGISTRY/$HARBOR_NAMESPACE/nginx:$CI_COMMIT_SHA .
+    - docker build -t $HARBOR_REGISTRY/$HARBOR_NAMESPACE/nginx:$CI_COMMIT_SHA -f ./build/nginx/Dockerfile .
     - docker push $HARBOR_REGISTRY/$HARBOR_NAMESPACE/nginx:$CI_COMMIT_SHA
   only:
     - main
@@ -52,8 +50,7 @@ build-sfapi:
     - docker login -u $HARBOR_USER -p $HARBOR_TOKEN $HARBOR_REGISTRY/$HARBOR_NAMESPACE
     - docker info
   script:
-    - cd build/sfapi
-    - docker build -t $HARBOR_REGISTRY/$HARBOR_NAMESPACE/sfapi:$CI_COMMIT_SHA .
+    - docker build -t $HARBOR_REGISTRY/$HARBOR_NAMESPACE/sfapi:$CI_COMMIT_SHA -f ./build/sfapi/Dockerfile .
     - docker push $HARBOR_REGISTRY/$HARBOR_NAMESPACE/sfapi:$CI_COMMIT_SHA
   only:
     - main
