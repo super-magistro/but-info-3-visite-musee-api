@@ -16,7 +16,7 @@ wait:
         - sleep 5
         - echo "Finished"
 
-build:
+build-database:
   stage: build
   tags : 
     - docker 
@@ -24,8 +24,37 @@ build:
     - docker login -u $HARBOR_USER -p $HARBOR_TOKEN $HARBOR_REGISTRY/$HARBOR_NAMESPACE
     - docker info
   script:
-    - docker build -t $HARBOR_REGISTRY/$HARBOR_NAMESPACE/$HARBOR_APPNAME:$CI_COMMIT_SHA .
-    - docker push $HARBOR_REGISTRY/$HARBOR_NAMESPACE/$HARBOR_APPNAME:$CI_COMMIT_SHA
+    - cd build/database
+    - docker build -t $HARBOR_REGISTRY/$HARBOR_NAMESPACE/database:$CI_COMMIT_SHA .
+    - docker push $HARBOR_REGISTRY/$HARBOR_NAMESPACE/database:$CI_COMMIT_SHA
+  only:
+    - main
+
+build-nginx:
+  stage: build
+  tags : 
+    - docker 
+  before_script:
+    - docker login -u $HARBOR_USER -p $HARBOR_TOKEN $HARBOR_REGISTRY/$HARBOR_NAMESPACE
+    - docker info
+  script:
+    - cd build/nginx
+    - docker build -t $HARBOR_REGISTRY/$HARBOR_NAMESPACE/nginx:$CI_COMMIT_SHA .
+    - docker push $HARBOR_REGISTRY/$HARBOR_NAMESPACE/nginx:$CI_COMMIT_SHA
+  only:
+    - main
+
+build-sfapi:
+  stage: build
+  tags : 
+    - docker 
+  before_script:
+    - docker login -u $HARBOR_USER -p $HARBOR_TOKEN $HARBOR_REGISTRY/$HARBOR_NAMESPACE
+    - docker info
+  script:
+    - cd build/sfapi
+    - docker build -t $HARBOR_REGISTRY/$HARBOR_NAMESPACE/sfapi:$CI_COMMIT_SHA .
+    - docker push $HARBOR_REGISTRY/$HARBOR_NAMESPACE/sfapi:$CI_COMMIT_SHA
   only:
     - main
 
