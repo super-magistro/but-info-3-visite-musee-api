@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: database-image
+  namespace: ns-sae5-y21
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      component: database
+  template:
+    metadata:
+      labels:
+        component: database
+    spec:
+      containers:
+        - name: database-container
+          image: $HARBOR_REGISTRY/$HARBOR_NAMESPACE/database:$CI_COMMIT_SHA
+          ports:
+            - containerPort: 5432
+      imagePullSecrets:
+        - name: gitlab-auth
