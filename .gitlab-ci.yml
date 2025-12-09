@@ -71,7 +71,7 @@ deploy:
     name: production
     url: https://ns-sae5-y21.labs.iut-larochelle.fr
   image: 
-    name: bitnami/kubectl:1.31.3 
+    name: bitnami/kubectl:latest
     entrypoint: [""]
   script:
     - if ! $KUBECTL get ns | grep $K8S_NAMESPACE ; then $KUBECTL create namespace $K8S_NAMESPACE ; fi
