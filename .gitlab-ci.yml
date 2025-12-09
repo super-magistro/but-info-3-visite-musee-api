@@ -3,11 +3,14 @@ stages:
    - build
 #  - test
    - build-sonar
-#  - deploy
+   - deploy
 
 variables:  
   SONAR_USER_HOME: "${CI_PROJECT_DIR}/.sonar"  # Defines the location of the analysis task cache
   GIT_DEPTH: "0"  # Tells git to fetch all the branches of the project, required by the analysis task
+  KUBE_CONTEXT: labs-iut-info/labsagent:labsagentiut
+  KUBECTL: "kubectl --insecure-skip-tls-verify" 
+  K8S_NAMESPACE: ns-sae5-y21 
 
 wait:
     stage : wait
@@ -54,6 +57,31 @@ build-sfapi:
     - docker push $HARBOR_REGISTRY/$HARBOR_NAMESPACE/sfapi:$CI_COMMIT_SHA
   only:
     - main
+
+deploy:
+  stage: deploy
+  extends: [.kube-context]
+  tags : 
+    - docker
+  environment:
+    name: production
+    url: https://ns-sae5-y21.labs.iut-larochelle.fr
+  image: 
+    name: bitnami/kubectl:1.31.3 
+    entrypoint: [""]
+  script:
+    - if ! $KUBECTL get ns | grep $K8S_NAMESPACE ; then $KUBECTL create namespace $K8S_NAMESPACE ; fi
+    - $KUBECTL delete --ignore-not-found=true secret gitlab-auth --namespace=$K8S_NAMESPACE
+    - $KUBECTL create secret docker-registry gitlab-auth --docker-server=$HARBOR_REGISTRY --docker-username=$HARBOR_USER --docker-password=$HARBOR_TOKEN --namespace=$K8S_NAMESPACE
+    - $KUBECTL delete --ignore-not-found=true -f k8s/ 
+    - cat k8s/deploymentDatabase.yml | envsubst | $KUBECTL apply -f -
+    - cat k8s/deploymentApi.yml | envsubst | $KUBECTL apply -f -
+    - cat k8s/deploymentNginx.yml | envsubst | $KUBECTL apply -f -
+    - cat k8s/services.yml | $KUBECTL apply -f -     
+    - cat k8s/ingress.yml | $KUBECTL apply -f -
+  only:
+    - main
+
 
 #test:
 #  stage: test
