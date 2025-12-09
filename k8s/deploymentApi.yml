@@ -19,6 +19,12 @@ spec:
           resources:
             limits:
               memory: 100Mi
+          command: ["/bin/sh", "-c"]
+          args:
+            - |
+              ulimit -n 65536 &&
+              exec php-fpm
+
           ports:
             - containerPort: 9000
       automountServiceAccountToken: false
