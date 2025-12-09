@@ -12,7 +12,7 @@ COPY ./build/sfapi/conf/default.ini /usr/local/etc/php/conf.d/default.ini
 # Set working directory
 WORKDIR /app
 
-COPY ./sfapi /app
+COPY ./sfapi /app/sfapi
 
 # Arguments defined in compose.yml
 ARG USER_NAME
