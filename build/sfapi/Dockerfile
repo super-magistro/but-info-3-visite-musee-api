@@ -10,7 +10,7 @@ ENV APP_ENV=dev
 COPY ./build/sfapi/conf/default.ini /usr/local/etc/php/conf.d/default.ini
 
 # Set working directory
-WORKDIR /app
+WORKDIR /app/sfapi
 
 COPY ./sfapi /app/sfapi
 
@@ -28,5 +28,6 @@ RUN if [ ! -z ${USER_NAME} ] && [ ! -z ${GROUP_NAME} ] && [ ${USER_ID:-0} -ne 0 
     chown -R ${USER_NAME}:${GROUP_NAME} /app \
     ; fi
 
+RUN composer install --no-dev --optimize-autoloader --prefer-dist
 # Login to container as non-root user 
 USER ${USER_ID:-0}:${GROUP_ID:-0}
