@@ -79,12 +79,7 @@ deploy:
     - $KUBECTL create secret docker-registry gitlab-auth --docker-server=$HARBOR_REGISTRY --docker-username=$HARBOR_USER --docker-password=$HARBOR_TOKEN --namespace=$K8S_NAMESPACE
     - $KUBECTL delete --ignore-not-found=true secret mysql-credentials --namespace=$K8S_NAMESPACE
     # Crée le secret générique pour les identifiants de BDD (variables stockées dans GitLab CI)
-    - $KUBECTL create secret generic mysql-credentials \
-      --from-literal=MYSQL_DATABASE="$DATABASE_NAME" \
-      --from-literal=MYSQL_USER="$DATABASE_USER" \
-      --from-literal=MYSQL_PASSWORD="$DATABASE_USER_PASSWORD" \
-      --from-literal=MYSQL_ROOT_PASSWORD="$DATABASE_ROOT_PASSWORD" \
-      --namespace=$K8S_NAMESPACE    
+    - $KUBECTL create secret generic mysql-credentials --from-literal=MYSQL_DATABASE="$DATABASE_NAME" --from-literal=MYSQL_USER="$DATABASE_USER" --from-literal=MYSQL_PASSWORD="$DATABASE_USER_PASSWORD" --from-literal=MYSQL_ROOT_PASSWORD="$DATABASE_ROOT_PASSWORD" --namespace=$K8S_NAMESPACE   
     - cat k8s/deploymentDatabase.yml | envsubst | $KUBECTL apply -f -
     - cat k8s/deploymentApi.yml | envsubst | $KUBECTL apply -f -
     - cat k8s/deploymentNginx.yml | envsubst | $KUBECTL apply -f -
