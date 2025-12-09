@@ -4,7 +4,7 @@ metadata:
   name: database-image
   namespace: ns-sae5-y21
 spec:
-  replicas: 3
+  replicas: 1
   selector:
     matchLabels:
       component: database
@@ -38,7 +38,7 @@ spec:
                   name: mysql-credentials
                   key: MYSQL_PASSWORD
 
-            - name: MYSQL_ROOT_PASSWORD 
+            - name: MYSQL_ROOT_PASSWORD
               valueFrom:
                 secretKeyRef:
                   name: mysql-credentials
