@@ -18,7 +18,9 @@ spec:
           image: $HARBOR_REGISTRY/$HARBOR_NAMESPACE/database:$CI_COMMIT_SHA
           resources:
             limits:
-              memory: 100Mi
+              memory: 256Mi
+            requests:
+              memory: 128Mi
           env:
             - name: MYSQL_DATABASE
               valueFrom:
