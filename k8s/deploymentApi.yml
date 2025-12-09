@@ -18,5 +18,6 @@ spec:
           image: $HARBOR_REGISTRY/$HARBOR_NAMESPACE/sfapi:$CI_COMMIT_SHA
           ports:
             - containerPort: 8000
+      automountServiceAccountToken: false
       imagePullSecrets:
         - name: gitlab-auth
