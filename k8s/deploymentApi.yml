@@ -20,7 +20,7 @@ spec:
             limits:
               memory: 100Mi
           ports:
-            - containerPort: 8000
+            - containerPort: 9000
       automountServiceAccountToken: false
       imagePullSecrets:
         - name: gitlab-auth
