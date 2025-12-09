@@ -16,8 +16,11 @@ spec:
       containers:
         - name: database-container
           image: $HARBOR_REGISTRY/$HARBOR_NAMESPACE/database:$CI_COMMIT_SHA
+          resources:
+            limits:
+              memory: 100Mi
           ports:
-            - containerPort: 5432
+            - containerPort: 3306
       automountServiceAccountToken: false
       imagePullSecrets:
         - name: gitlab-auth

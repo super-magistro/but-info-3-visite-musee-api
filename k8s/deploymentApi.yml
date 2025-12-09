@@ -16,6 +16,9 @@ spec:
       containers:
         - name: api-container
           image: $HARBOR_REGISTRY/$HARBOR_NAMESPACE/sfapi:$CI_COMMIT_SHA
+          resources:
+            limits:
+              memory: 100Mi
           ports:
             - containerPort: 8000
       automountServiceAccountToken: false
