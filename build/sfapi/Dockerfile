@@ -10,7 +10,9 @@ ENV APP_ENV=dev
 COPY ./build/sfapi/conf/default.ini /usr/local/etc/php/conf.d/default.ini
 
 # Set working directory
-WORKDIR /app 
+WORKDIR /app
+
+COPY ./sfapi /app
 
 # Arguments defined in compose.yml
 ARG USER_NAME
