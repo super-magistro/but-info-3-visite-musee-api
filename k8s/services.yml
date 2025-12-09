@@ -10,6 +10,7 @@ spec:
   selector:
     component: api
   ports:
+    - protocol: TCP
       port: 9000
       targetPort: 9000
   type: ClusterIP
@@ -25,6 +26,7 @@ spec:
   selector:
     component: database
   ports:
+    - protocol: TCP
       port: 3306
       targetPort: 3306
   type: ClusterIP
@@ -40,6 +42,7 @@ spec:
   selector:
     component: nginx
   ports:
+    - protocol: TCP
       port: 80
       targetPort: 80
   type: LoadBalancer
