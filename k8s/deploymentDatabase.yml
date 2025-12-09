@@ -19,6 +19,17 @@ spec:
           resources:
             limits:
               memory: 100Mi
+          env:
+            - name: DATABASE_NAME
+              value: dbsfapi
+            - name: DATABASE_USER
+              value: udbsfapi
+            - name: DATABASE_USER_PASSWORD
+              value: pdbsfapi
+            - name: DATABASE_ROOT_PASSWORD
+              value: rdbsfapi
+            - name: DATABASE_PORT
+              value: 3306
           ports:
             - containerPort: 3306
       automountServiceAccountToken: false
