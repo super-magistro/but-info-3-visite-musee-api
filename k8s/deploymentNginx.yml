@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: nginx-container
-          image: $HARBOR_REGISTRY/$HARBOR_NAMESPACE/nginx:latest
+          image: $HARBOR_REGISTRY/$HARBOR_NAMESPACE/nginx:$CI_COMMIT_SHA
           resources:
             limits:
               memory: 100Mi

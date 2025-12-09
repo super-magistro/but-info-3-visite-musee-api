@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: database-container
-          image: $HARBOR_REGISTRY/$HARBOR_NAMESPACE/database:latest
+          image: $HARBOR_REGISTRY/$HARBOR_NAMESPACE/database:$CI_COMMIT_SHA
           resources:
             limits:
               memory: 256Mi
