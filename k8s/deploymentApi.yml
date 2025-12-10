@@ -26,10 +26,7 @@ spec:
           command: [ "/bin/sh", "-c" ]
           args:
             - |
-              # Exécute l'installation des assets dans le répertoire public/bundles
-              bin/console assets:install public --symlink=false && 
-              # Optionnel : Vider le cache après l'installation de composer si non fait au build
-              # bin/console cache:clear && 
+              bin/console assets:install public && 
               echo "Assets générés et cache vidé."
 
           volumeMounts:
