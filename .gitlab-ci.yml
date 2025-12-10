@@ -38,7 +38,7 @@ build-nginx:
     - docker login -u $HARBOR_USER -p $HARBOR_TOKEN $HARBOR_REGISTRY/$HARBOR_NAMESPACE
     - docker info
   script:
-    - docker build -t $HARBOR_REGISTRY/$HARBOR_NAMESPACE/nginx:$CI_COMMIT_SHA -f ./build/nginx/Dockerfile .
+    - docker build -t $HARBOR_REGISTRY/$HARBOR_NAMESPACE/nginx:$CI_COMMIT_SHA -f ./build/nginx/Dockerfile.prod .
     - docker push $HARBOR_REGISTRY/$HARBOR_NAMESPACE/nginx:$CI_COMMIT_SHA
   only:
     - main

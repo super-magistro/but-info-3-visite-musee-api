@@ -1,0 +1,21 @@
+ARG SFAPI_BUILDER_IMAGE
+
+FROM ${SFAPI_BUILDER_IMAGE} AS assets_builder
+
+WORKDIR /app/sfapi
+
+RUN bin/console assets:install public --copy
+
+RUN chmod -R a+r /app/sfapi/public/bundles
+
+FROM forge-registry.iut-larochelle.fr/nginx/nginx-1.23.3
+
+RUN mkdir -p /app
+
+COPY ./build/nginx/conf/default.conf /etc/nginx/conf.d/default.conf
+
+COPY --from=assets_builder /app/sfapi/public/bundles /usr/share/nginx/html/bundles
+
+RUN chown -R nginx:nginx /usr/share/nginx/html/bundles
+
+CMD ["nginx", "-g", "daemon off;"]
