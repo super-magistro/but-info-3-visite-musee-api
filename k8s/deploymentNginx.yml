@@ -13,6 +13,9 @@ spec:
       labels:
         component: nginx
     spec:
+      volumes:
+        - name: api-assets-volume
+          emptyDir: { }
       containers:
         - name: nginx-container
           image: $HARBOR_REGISTRY/$HARBOR_NAMESPACE/nginx:$CI_COMMIT_SHA
@@ -21,6 +24,9 @@ spec:
               memory: 100Mi
           ports:
             - containerPort: 80
+          volumeMounts:
+            - name: api-assets-volume
+              mountPath: /usr/share/nginx/html/bundles
       automountServiceAccountToken: false
       imagePullSecrets:
         - name: gitlab-auth
