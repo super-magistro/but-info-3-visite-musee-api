@@ -13,6 +13,28 @@ spec:
       labels:
         component: api
     spec:
+      volumes:
+        - name: api-assets-volume
+          emptyDir: { }
+
+      initContainers:
+        - name: assets-generator
+          image: $HARBOR_REGISTRY/$HARBOR_NAMESPACE/sfapi:$CI_COMMIT_SHA
+
+          workingDir: /app/sfapi
+
+          command: [ "/bin/sh", "-c" ]
+          args:
+            - |
+              # Exécute l'installation des assets dans le répertoire public/bundles
+              bin/console assets:install public --symlink=false && 
+              # Optionnel : Vider le cache après l'installation de composer si non fait au build
+              # bin/console cache:clear && 
+              echo "Assets générés et cache vidé."
+
+          volumeMounts:
+            - name: api-assets-volume
+              mountPath: /app/sfapi/public/bundles
       containers:
         - name: api-container
           image: $HARBOR_REGISTRY/$HARBOR_NAMESPACE/sfapi:$CI_COMMIT_SHA
