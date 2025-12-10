@@ -2,7 +2,7 @@ ARG SFAPI_BUILDER_IMAGE
 
 FROM ${SFAPI_BUILDER_IMAGE} AS assets_builder
 
-USER root
+USER nonroot
 
 WORKDIR /app/sfapi
 
