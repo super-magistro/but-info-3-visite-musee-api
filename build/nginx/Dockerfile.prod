@@ -2,6 +2,9 @@ ARG SFAPI_BUILDER_IMAGE
 
 FROM ${SFAPI_BUILDER_IMAGE} AS assets_builder
 
+RUN addgroup -S nonroot \
+    && adduser -S nonroot -G nonroot
+
 USER nonroot
 
 WORKDIR /app/sfapi
