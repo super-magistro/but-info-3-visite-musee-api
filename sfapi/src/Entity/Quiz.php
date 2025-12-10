@@ -43,7 +43,7 @@ class Quiz
 
     public function __construct()
     {
-        $this->indices_bonus = new ArrayCollection();
+        $this->indicesBonus = new ArrayCollection();
         $this->reponses = new ArrayCollection();
     }
 
@@ -98,8 +98,8 @@ class Quiz
 
     public function addIndicesBonus(Indice $indicesBonus): static
     {
-        if (!$this->indices_bonus->contains($indicesBonus)) {
-            $this->indices_bonus->add($indicesBonus);
+        if (!$this->indicesBonus->contains($indicesBonus)) {
+            $this->indicesBonus->add($indicesBonus);
             $indicesBonus->setQuiz($this);
         }
 
@@ -108,7 +108,7 @@ class Quiz
 
     public function removeIndicesBonu(Indice $indicesBonus): static
     {
-        if ($this->indices_bonus->removeElement($indicesBonus)) {
+        if ($this->indicesBonus->removeElement($indicesBonus)) {
             // set the owning side to null (unless already changed)
             if ($indicesBonus->getQuiz() === $this) {
                 $indicesBonus->setQuiz(null);

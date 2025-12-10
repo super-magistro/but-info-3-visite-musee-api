@@ -34,6 +34,9 @@ class ParcoursScenarise
     #[ORM\JoinColumn(nullable: false)]
     private ?Etape $premiereEtape = null;
 
+    #[ORM\ManyToOne]
+    private ?Image $image = null;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -107,6 +110,18 @@ class ParcoursScenarise
     public function setPremiereEtape(Etape $premiereEtape): static
     {
         $this->premiereEtape = $premiereEtape;
+
+        return $this;
+    }
+
+    public function getImage(): ?Image
+    {
+        return $this->image;
+    }
+
+    public function setImage(?Image $image): static
+    {
+        $this->image = $image;
 
         return $this;
     }
