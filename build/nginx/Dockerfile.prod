@@ -2,7 +2,7 @@ ARG SFAPI_BUILDER_IMAGE
 
 FROM ${SFAPI_BUILDER_IMAGE} AS assets_builder
 
-RUN addgroup -S nonroot
+RUN addgroup --system nonroot
 
 RUN adduser -D nonroot -G nonroot
 
