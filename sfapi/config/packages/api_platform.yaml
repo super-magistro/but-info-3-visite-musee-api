@@ -5,3 +5,10 @@ api_platform:
         stateless: true
         cache_headers:
             vary: ['Content-Type', 'Authorization', 'Origin']
+    swagger:
+      versions: 3
+      swagger_ui_extra_configuration:
+          # 'none' = Tout est fermé par défaut
+          # 'list' = Déroule seulement les noms des entités (tags), mais ferme les méthodes (GET, POST...)
+          # 'full' = Tout est ouvert
+          docExpansion: 'none'
