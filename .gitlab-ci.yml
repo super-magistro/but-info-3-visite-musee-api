@@ -32,6 +32,7 @@ build-database:
 # Build the nginx image
 build-nginx:
   stage: build
+  needs: ["build-sfapi"]
   tags : 
     - docker 
   before_script:
