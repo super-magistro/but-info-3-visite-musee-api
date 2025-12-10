@@ -1,5 +1,4 @@
 stages:
-   - wait
    - build
 #  - test
    - build-sonar
@@ -10,19 +9,13 @@ variables:
   GIT_DEPTH: "0"  # Tells git to fetch all the branches of the project, required by the analysis task
   KUBE_CONTEXT: labs-iut-info/labsagent:labsagentiut
   KUBECTL: "kubectl --insecure-skip-tls-verify" 
-  K8S_NAMESPACE: ns-sae5-y21 
+  K8S_NAMESPACE: ns-sae5-y21 # The namespace in kubernetes
 
 .kube-context:
   before_script:
   - if [ -n "$KUBE_CONTEXT" ]; then kubectl config use-context "$KUBE_CONTEXT"; fi
 
-wait:
-    stage : wait
-    script :
-        - echo "Wait 5 seconds."
-        - sleep 5
-        - echo "Finished"
-
+# Build the database image
 build-database:
   stage: build
   tags : 
@@ -36,6 +29,7 @@ build-database:
   only:
     - main
 
+# Build the nginx image
 build-nginx:
   stage: build
   tags : 
@@ -49,6 +43,7 @@ build-nginx:
   only:
     - main
 
+# Build the symfony/Api-platform image
 build-sfapi:
   stage: build
   tags : 
@@ -62,6 +57,7 @@ build-sfapi:
   only:
     - main
 
+# Deploy the 3 images into kubernetes + services and ingress to access the api with an url
 deploy:
   stage: deploy
   extends: [.kube-context]
@@ -104,6 +100,7 @@ deploy:
 #    - coverage/
 #    expire_in: 1h 
 
+# Scan the code of the project to have a quality check
 build-sonar:
   stage: build-sonar
   image: 
