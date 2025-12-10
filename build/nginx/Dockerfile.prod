@@ -4,7 +4,7 @@ FROM ${SFAPI_BUILDER_IMAGE} AS assets_builder
 
 RUN addgroup --system nonroot
 
-RUN adduser -D nonroot -G nonroot
+RUN adduser --system nonroot --group nonroot
 
 USER nonroot
 
