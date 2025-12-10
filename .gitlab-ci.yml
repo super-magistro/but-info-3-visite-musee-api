@@ -38,6 +38,7 @@ build-database:
 
 build-nginx:
   stage: build
+  needs: ["build-sfapi"]
   tags : 
     - docker 
   before_script:
