@@ -2,12 +2,6 @@ ARG SFAPI_BUILDER_IMAGE
 
 FROM ${SFAPI_BUILDER_IMAGE} AS assets_builder
 
-RUN addgroup --system nonroot
-
-RUN adduser --system nonroot --group nonroot
-
-USER nonroot
-
 WORKDIR /app/sfapi
 
 RUN bin/console assets:install public
