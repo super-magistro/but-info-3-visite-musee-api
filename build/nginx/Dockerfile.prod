@@ -4,7 +4,7 @@ FROM ${SFAPI_BUILDER_IMAGE} AS assets_builder
 
 WORKDIR /app/sfapi
 
-RUN bin/console assets:install public --copy
+RUN bin/console assets:install public
 
 RUN chmod -R a+r /app/sfapi/public/bundles
 
