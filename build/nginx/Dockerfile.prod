@@ -2,6 +2,8 @@ ARG SFAPI_BUILDER_IMAGE
 
 FROM ${SFAPI_BUILDER_IMAGE} AS assets_builder
 
+USER root
+
 WORKDIR /app/sfapi
 
 RUN bin/console assets:install public
