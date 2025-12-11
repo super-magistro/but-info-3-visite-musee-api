@@ -1,3 +1,23 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: database-pvc-nfs
+  namespace: ns-sae5-y21
+spec:
+  accessModes:
+    - ReadWriteOnce
+
+  storageClassName: "nfs"
+
+  resources:
+    requests:
+      storage: 5Gi
+
+
+---
+
+
+
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -47,6 +67,10 @@ spec:
                   key: MYSQL_ROOT_PASSWORD
           ports:
             - containerPort: 3306
+          volumes:
+            - name: db-storage
+              persistentVolumeClaim:
+                claimName: database-pvc-nfs
       automountServiceAccountToken: false
       imagePullSecrets:
         - name: gitlab-auth
