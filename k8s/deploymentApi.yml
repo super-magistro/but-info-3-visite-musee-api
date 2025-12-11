@@ -28,14 +28,6 @@ spec:
             - |
               ulimit -n 65536 &&
               exec php-fpm
-          env:
-            - name: DATABASE_HOST
-              value: database-service
-            - name: MYSQL_DATABASE
-              valueFrom:
-                secretKeyRef:
-                  name: mysql-credentials
-                  key: MYSQL_DATABASE
           ports:
             - containerPort: 9000
       automountServiceAccountToken: false
