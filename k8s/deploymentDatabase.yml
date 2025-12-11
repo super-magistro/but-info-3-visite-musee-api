@@ -43,8 +43,11 @@ spec:
           resources:
             limits:
               memory: 256Mi
+              ephemeral-storage: "2Gi"
             requests:
               memory: 128Mi
+              cpu: 0.5
+              ephemeral-storage: "2Gi"
           env:
             - name: MYSQL_DATABASE
               valueFrom:
