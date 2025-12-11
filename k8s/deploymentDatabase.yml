@@ -33,6 +33,10 @@ spec:
       labels:
         component: database
     spec:
+      volumes:
+        - name: db-storage
+          persistentVolumeClaim:
+            claimName: database-pvc-nfs
       containers:
         - name: database-container
           image: $HARBOR_REGISTRY/$HARBOR_NAMESPACE/database:$CI_COMMIT_SHA
@@ -67,10 +71,9 @@ spec:
                   key: MYSQL_ROOT_PASSWORD
           ports:
             - containerPort: 3306
-          volumes:
+          volumeMounts:
             - name: db-storage
-              persistentVolumeClaim:
-                claimName: database-pvc-nfs
+              mountPath: /var/lib/mysql
       automountServiceAccountToken: false
       imagePullSecrets:
         - name: gitlab-auth
