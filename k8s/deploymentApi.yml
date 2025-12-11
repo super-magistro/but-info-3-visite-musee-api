@@ -28,7 +28,19 @@ spec:
             - |
               ulimit -n 65536 &&
               exec php-fpm
+          env:
+            # 1. Hôte de la base de données (utilise le nom du Service K8s)
+            - name: DATABASE_HOST
+              value: database-service
 
+            # 2. Variables de connexion (utilisent toujours le Secret)
+            # Vous devez probablement ajouter ici toutes les autres variables
+            # nécessaires à la connexion Doctrine de Symfony (port, nom de la DB, user, password)
+            - name: MYSQL_DATABASE
+              valueFrom:
+                secretKeyRef:
+                  name: mysql-credentials
+                  key: MYSQL_DATABASE
           ports:
             - containerPort: 9000
       automountServiceAccountToken: false
