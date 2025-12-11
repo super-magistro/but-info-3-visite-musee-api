@@ -8,8 +8,7 @@ LABEL Version="Sept-2023"
 VOLUME /var/lib/mysql
 EXPOSE 3306
 
-RUN touch /var/log/mysql.log
-RUN chown mysql:mysql /var/log/mysql.log
+RUN touch /var/log/mysql.log && chown mysql:mysql /var/log/mysql.log
 COPY ./build/database/conf/myconf.cnf /etc/mysql/conf.d/.
 RUN chmod 644 /etc/mysql/conf.d/myconf.cnf
 
