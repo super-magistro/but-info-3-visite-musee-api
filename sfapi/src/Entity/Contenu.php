@@ -55,12 +55,12 @@ class Contenu
 
     public function getContenuSuivant(): ?self
     {
-        return $this->$contenuSuivant;
+        return $this->contenuSuivant;
     }
 
     public function setContenuSuivant(?self $contenuSuivant): static
     {
-        $this->$contenuSuivant = $contenuSuivant;
+        $this->contenuSuivant = $contenuSuivant;
 
         return $this;
     }
