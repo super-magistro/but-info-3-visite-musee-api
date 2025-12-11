@@ -16,6 +16,10 @@ spec:
       containers:
         - name: api-container
           image: $HARBOR_REGISTRY/$HARBOR_NAMESPACE/sfapi:$CI_COMMIT_SHA
+          # 1. SÉCURITÉ : On verrouille le système de fichiers
+          securityContext:
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
           resources:
             limits:
               memory: 100Mi
@@ -31,6 +35,12 @@ spec:
 
           ports:
             - containerPort: 9000
+          # 3. MONTAGES : On débloque l'écriture uniquement pour le cache et tmp
+          volumeMounts:
+              - name: symfony-var
+                mountPath: /app/sfapi/var  # Symfony écrit cache et logs ici
+              - name: tmp-volume
+                mountPath: /tmp            # PHP utilise souvent /tmp
       automountServiceAccountToken: false
       imagePullSecrets:
         - name: gitlab-auth
