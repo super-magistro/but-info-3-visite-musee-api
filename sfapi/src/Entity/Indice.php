@@ -3,18 +3,39 @@
 namespace App\Entity;
 
 use ApiPlatform\Metadata\ApiResource;
+use ApiPlatform\Metadata\Delete;
+use ApiPlatform\Metadata\Get;
+use ApiPlatform\Metadata\GetCollection;
+use ApiPlatform\Metadata\Patch;
+use ApiPlatform\Metadata\Post;
 use App\Repository\IndiceRepository;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Serializer\Attribute\Groups;
+use Symfony\Component\Serializer\Attribute\SerializedName;
 
 #[ORM\Entity(repositoryClass: IndiceRepository::class)]
-#[ApiResource]
+#[ApiResource(
+    description: "Les indices des quiz",
+    operations: [
+        new Get(),
+        new GetCollection(),
+        new Post(),
+        new Patch(),
+        new Delete()
+    ],
+    normalizationContext: [
+        "groups" => ["indice:read"]
+    ]
+)]
 class Indice
 {
+    #[Groups(["indice:read"])]
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
     private ?int $id = null;
 
+    #[Groups(["indice:read"])]
     #[ORM\Column(length: 255)]
     private ?string $titre = null;
 
@@ -24,11 +45,6 @@ class Indice
 
     #[ORM\ManyToOne(inversedBy: 'indicesBonus')]
     private ?Quiz $quiz = null;
-
-    public function getId(): ?int
-    {
-        return $this->id;
-    }
 
     public function getTitre(): ?string
     {
@@ -64,5 +80,17 @@ class Indice
         $this->quiz = $quiz;
 
         return $this;
+    }
+
+    #[Groups(["indice:read"])]
+    #[SerializedName("contenu")]
+    public function getContenuId(): ?int
+    {
+        return $this->contenu?->getId();
+    }
+
+    public function getId(): ?int
+    {
+        return $this->id;
     }
 }

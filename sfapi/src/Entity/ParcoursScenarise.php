@@ -3,27 +3,51 @@
 namespace App\Entity;
 
 use ApiPlatform\Metadata\ApiResource;
+use ApiPlatform\Metadata\Delete;
+use ApiPlatform\Metadata\Get;
+use ApiPlatform\Metadata\GetCollection;
+use ApiPlatform\Metadata\Patch;
+use ApiPlatform\Metadata\Post;
 use App\Repository\ParcoursScenariseRepository;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Serializer\Attribute\Groups;
+use Symfony\Component\Serializer\Attribute\SerializedName;
 
 #[ORM\Entity(repositoryClass: ParcoursScenariseRepository::class)]
-#[ApiResource]
+#[ApiResource(
+    description: "Les parcours scénarisés",
+    operations: [
+        new Get(),
+        new GetCollection(),
+        new Post(),
+        new Patch(),
+        new Delete()
+    ],
+    normalizationContext: [
+        "groups" => ["parcours:read"]
+    ]
+)]
 class ParcoursScenarise
 {
+    #[Groups(["parcours:read"])]
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
     private ?int $id = null;
 
+    #[Groups(["parcours:read"])]
     #[ORM\Column(length: 255)]
     private ?string $titre = null;
 
+    #[Groups(["parcours:read"])]
     #[ORM\Column(length: 255)]
     private ?string $descriptionCourte = null;
 
+    #[Groups(["parcours:read"])]
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $descriptionLongue = null;
 
+    #[Groups(["parcours:read"])]
     #[ORM\Column(nullable: true)]
     private ?array $tags = null;
 
@@ -36,11 +60,6 @@ class ParcoursScenarise
 
     #[ORM\ManyToOne]
     private ?Image $image = null;
-
-    public function getId(): ?int
-    {
-        return $this->id;
-    }
 
     public function getTitre(): ?string
     {
@@ -124,5 +143,17 @@ class ParcoursScenarise
         $this->image = $image;
 
         return $this;
+    }
+
+    #[Groups(["parcours:read"])]
+    #[SerializedName("premiereEtape")]
+    public function getPremiereEtapeId(): ?int
+    {
+        return $this->premiereEtape?->getId();
+    }
+
+    public function getId(): ?int
+    {
+        return $this->id;
     }
 }

@@ -1,14 +1,14 @@
 api_platform:
-    title: API SAE JPJM - Y21
-    version: 1.0.0
-    defaults:
-        stateless: true
-        cache_headers:
-            vary: ['Content-Type', 'Authorization', 'Origin']
-    swagger:
-      versions: 3
-      swagger_ui_extra_configuration:
-          # 'none' = Tout est fermé par défaut
-          # 'list' = Déroule seulement les noms des entités (tags), mais ferme les méthodes (GET, POST...)
-          # 'full' = Tout est ouvert
-          docExpansion: 'none'
+  title: API SAE JPJM - Y21
+  version: 1.0.0
+  defaults:
+    stateless: true
+    cache_headers:
+      vary: [ 'Content-Type', 'Authorization', 'Origin' ]
+  formats:
+    jsonld: [ 'application/ld+json' ]
+    json: [ 'application/json' ]
+  swagger:
+    versions: 3
+    swagger_ui_extra_configuration:
+      docExpansion: 'none'

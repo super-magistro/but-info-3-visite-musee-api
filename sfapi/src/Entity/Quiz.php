@@ -3,23 +3,45 @@
 namespace App\Entity;
 
 use ApiPlatform\Metadata\ApiResource;
+use ApiPlatform\Metadata\Delete;
+use ApiPlatform\Metadata\Get;
+use ApiPlatform\Metadata\GetCollection;
+use ApiPlatform\Metadata\Patch;
+use ApiPlatform\Metadata\Post;
 use App\Repository\QuizRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Serializer\Annotation\Groups;
+use Symfony\Component\Serializer\Attribute\SerializedName;
 
 #[ORM\Entity(repositoryClass: QuizRepository::class)]
-#[ApiResource]
+#[ApiResource(
+    description: "Les quiz",
+    operations: [
+        new Get(),
+        new GetCollection(),
+        new Post(),
+        new Patch(),
+        new Delete()
+    ],
+    normalizationContext: [
+        "groups" => ["quiz:read"]
+    ]
+)]
 class Quiz
 {
+    #[Groups(["quiz:read"])]
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
     private ?int $id = null;
 
+    #[Groups(["quiz:read"])]
     #[ORM\Column(length: 255)]
     private ?string $titre = null;
 
+    #[Groups(["quiz:read"])]
     #[ORM\Column(length: 255)]
     private ?string $question = null;
 
@@ -45,11 +67,6 @@ class Quiz
     {
         $this->indicesBonus = new ArrayCollection();
         $this->reponses = new ArrayCollection();
-    }
-
-    public function getId(): ?int
-    {
-        return $this->id;
     }
 
     public function getTitre(): ?string
@@ -168,5 +185,31 @@ class Quiz
         $this->anecdote = $anecdote;
 
         return $this;
+    }
+
+    #[Groups(["quiz:read"])]
+    #[SerializedName("indice")]
+    public function getIndiceId(): ?int
+    {
+        return $this->indice?->getId();
+    }
+
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+
+    #[Groups(["quiz:read"])]
+    #[SerializedName("indicesBonus")]
+    public function getIndicesBonusIds(): array
+    {
+        return $this->indicesBonus->map(fn($indice) => $indice->getId())->toArray();
+    }
+
+    #[Groups(["quiz:read"])]
+    #[SerializedName("reponses")]
+    public function getReponsesIds(): array
+    {
+        return $this->reponses->map(fn($reponse) => $reponse->getId())->toArray();
     }
 }

@@ -3,21 +3,42 @@
 namespace App\Entity;
 
 use ApiPlatform\Metadata\ApiResource;
+use ApiPlatform\Metadata\Delete;
+use ApiPlatform\Metadata\Get;
+use ApiPlatform\Metadata\GetCollection;
+use ApiPlatform\Metadata\Patch;
+use ApiPlatform\Metadata\Post;
 use App\Repository\ReponseRepository;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Serializer\Attribute\Groups;
 
 #[ORM\Entity(repositoryClass: ReponseRepository::class)]
-#[ApiResource]
+#[ApiResource(
+    description: "Les réponses à un quiz",
+    operations: [
+        new Get(),
+        new GetCollection(),
+        new Post(),
+        new Patch(),
+        new Delete()
+    ],
+    normalizationContext: [
+        "groups" => ["reponse:read"]
+    ]
+)]
 class Reponse
 {
+    #[Groups(["reponse:read"])]
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
     private ?int $id = null;
 
+    #[Groups(["reponse:read"])]
     #[ORM\Column(length: 255)]
     private ?string $titre = null;
 
+    #[Groups(["reponse:read"])]
     #[ORM\Column]
     private ?bool $bonneReponse = null;
 
