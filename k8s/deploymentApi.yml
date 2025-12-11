@@ -36,24 +36,6 @@ spec:
                 secretKeyRef:
                   name: mysql-credentials
                   key: MYSQL_DATABASE
-
-            - name: MYSQL_USER
-              valueFrom:
-                secretKeyRef:
-                  name: mysql-credentials
-                  key: MYSQL_USER
-
-            - name: MYSQL_PASSWORD
-              valueFrom:
-                secretKeyRef:
-                  name: mysql-credentials
-                  key: MYSQL_PASSWORD
-
-            - name: MYSQL_ROOT_PASSWORD
-              valueFrom:
-                secretKeyRef:
-                  name: mysql-credentials
-                  key: MYSQL_ROOT_PASSWORD
           ports:
             - containerPort: 9000
       automountServiceAccountToken: false
