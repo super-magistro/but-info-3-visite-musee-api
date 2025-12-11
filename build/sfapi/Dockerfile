@@ -1,4 +1,4 @@
-FROM forge-registry.iut-larochelle.fr/php-fpm-composer/iutlr-info-php8.2-fpm-composer2@sha256:cebf7bd18cf2914ce430781856ccca1ce592f5e895344dcd99d6713abb581ac2
+FROM forge-registry.iut-larochelle.fr/php-fpm-composer/iutlr-info-php8.2-fpm-composer2
 
 # Login to container as root user
 USER root
