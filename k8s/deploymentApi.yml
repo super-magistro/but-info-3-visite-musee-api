@@ -51,9 +51,18 @@ spec:
               memory: 100Mi
               cpu: 0.5
               ephemeral-storage: "1Gi"
-          command: ["/bin/sh", "-c"]
+          command: [ "/bin/sh", "-c" ]
           args:
             - |
+              echo "Waiting for database service to be ready..."
+              while ! nc -z ${DATABASE_HOST} ${DATABASE_PORT}; do
+                sleep 2;
+              done
+                
+              echo "Database is reachable. Running migrations..."
+              php /app/bin/console doctrine:migrations:migrate --no-interaction
+                
+              echo "Starting main application process..."
               ulimit -n 65536 &&
               exec php-fpm
           ports:

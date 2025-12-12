@@ -78,9 +78,6 @@ deploy:
     - $KUBECTL create secret generic mysql-credentials --from-literal=MYSQL_DATABASE="$DATABASE_NAME" --from-literal=MYSQL_USER="$DATABASE_USER" --from-literal=MYSQL_PASSWORD="$DATABASE_USER_PASSWORD" --from-literal=MYSQL_ROOT_PASSWORD="$DATABASE_ROOT_PASSWORD" --namespace=$K8S_NAMESPACE
     - cat k8s/deploymentDatabase.yml | envsubst | $KUBECTL apply -f -
     - cat k8s/deploymentApi.yml | envsubst | $KUBECTL apply -f -
-    - $KUBECTL delete job sfapi-migrate --ignore-not-found=true -n $K8S_NAMESPACE
-    - cat k8s/migrate.yml | envsubst | $KUBECTL apply -f -
-    - $KUBECTL wait --for=condition=complete job/sfapi-migrate -n $K8S_NAMESPACE --timeout=120s
     - cat k8s/deploymentNginx.yml | envsubst | $KUBECTL apply -f -
     - cat k8s/services.yml | $KUBECTL apply -f -     
     - cat k8s/ingress.yml | $KUBECTL apply -f -
