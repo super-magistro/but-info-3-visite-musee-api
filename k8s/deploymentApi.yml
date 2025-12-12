@@ -54,13 +54,10 @@ spec:
           command: [ "/bin/sh", "-c" ]
           args:
             - |
-              sleep 5
               
-              if [ -z "$MYSQL_USER" ] || [ -z "$MYSQL_PASSWORD" ]; then
-                echo "ERROR: MYSQL_USER or MYSQL_PASSWORD environment variables are missing!"
-                exit 1
-              fi
-              
+              echo $MYSQL_USER
+              echo $MYSQL_PASSWORD
+              echo $MYSQL_DATABASE
               export DATABASE_URL="mysql://${MYSQL_USER}:${MYSQL_PASSWORD}@database-service:3306/${MYSQL_DATABASE}"
               echo "Database is reachable. Running migrations..."
               php /app/sfapi/bin/console doctrine:migrations:migrate --no-interaction
