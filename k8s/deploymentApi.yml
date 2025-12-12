@@ -53,12 +53,7 @@ spec:
               ephemeral-storage: "1Gi"
           command: [ "/bin/sh", "-c" ]
           args:
-            - |
-              echo "Waiting for database service to be ready..."
-              while ! nc -z ${DATABASE_HOST} ${DATABASE_PORT}; do
-                sleep 2;
-              done
-                
+            - | 
               echo "Database is reachable. Running migrations..."
               php /app/sfapi/bin/console doctrine:migrations:migrate --no-interaction
                 
