@@ -4,14 +4,25 @@ security:
         Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface: 'auto'
     # https://symfony.com/doc/current/security.html#loading-the-user-the-user-provider
     providers:
-        users_in_memory: { memory: null }
+        # used to reload user from session & other features (e.g. switch_user)
+        app_user_provider:
+            entity:
+                class: App\Entity\User
+                property: email
     firewalls:
         dev:
             pattern: ^/(_(profiler|wdt)|css|images|js)/
             security: false
         main:
             lazy: true
-            provider: users_in_memory
+            stateless: true  # API REST = pas de session
+            provider: app_user_provider
+
+            # C'est ici qu'on branche votre Handler
+            access_token:
+                token_handler: App\Security\ApiTokenHandler
+    role_hierarchy:
+        ROLE_FULL_USER: [ ROLE_USER_EDIT, ROLE_PARCOURS_CREATE, ROLE_PARCOURS_EDIT ]
 
             # activate different ways to authenticate
             # https://symfony.com/doc/current/security.html#the-firewall
