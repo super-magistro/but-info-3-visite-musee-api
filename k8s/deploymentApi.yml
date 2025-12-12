@@ -77,8 +77,8 @@ spec:
         - name: gitlab-auth
       containers:
         - name: migrate
-          image: $HARBOR_REGISTRY/$HARBOR_NAMESPACE/sfapi:${CI_COMMIT_SHA}
-          command: ["php", "/app/bin/console", "doctrine:migrations:migrate", "--no-interaction"]
+          image: $HARBOR_REGISTRY/$HARBOR_NAMESPACE/sfapi:$CI_COMMIT_SHA
+          command: ["php", "/app/sfapi/bin/console", "doctrine:migrations:migrate", "--no-interaction"]
           env:
             - name: DATABASE_URL
               valueFrom:
