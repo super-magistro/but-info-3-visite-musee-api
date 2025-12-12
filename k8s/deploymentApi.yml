@@ -61,3 +61,27 @@ spec:
       automountServiceAccountToken: false
       imagePullSecrets:
         - name: gitlab-auth
+
+---
+
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: sfapi-migrate
+  namespace: ns-sae5-y21
+spec:
+  template:
+    spec:
+      restartPolicy: Never
+      imagePullSecrets:
+        - name: gitlab-auth
+      containers:
+        - name: migrate
+          image: $HARBOR_REGISTRY/$HARBOR_NAMESPACE/sfapi:${CI_COMMIT_SHA}
+          command: ["php", "/app/bin/console", "doctrine:migrations:migrate", "--no-interaction"]
+          env:
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: mysql-credentials
+                  key: DATABASE_URL
