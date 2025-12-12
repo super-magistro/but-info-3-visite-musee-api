@@ -4,7 +4,7 @@ metadata:
   name: api-image
   namespace: ns-sae5-y21
 spec:
-  replicas: 3
+  replicas: 1
   selector:
     matchLabels:
       component: api
@@ -60,7 +60,7 @@ spec:
               done
                 
               echo "Database is reachable. Running migrations..."
-              php /app/bin/console doctrine:migrations:migrate --no-interaction
+              php /app/sfapi/bin/console doctrine:migrations:migrate --no-interaction
                 
               echo "Starting main application process..."
               ulimit -n 65536 &&
