@@ -14,21 +14,36 @@ class ApiTokenHandler implements AccessTokenHandlerInterface
     ) {
     }
 
+    /**
+     * Authentifie un utilisateur à partir d'un token d'accès.
+     *
+     * Cette méthode est appelée automatiquement par le firewall 'main' (via access_token)
+     * à chaque requête contenant un header "Authorization: Bearer ...".
+     *
+     * Workflow :
+     * 1. Recherche du token exact en base de données.
+     * 2. Vérification de la validité (token non trouvé ou expiré = rejet).
+     * 3. Injection dynamique des scopes (rôles) du token dans l'entité User.
+     * 4. Création du UserBadge permettant à Symfony de charger l'utilisateur.
+     *
+     * @param string $accessToken Le jeton brut extrait de la requête.
+     * L'attribut #[\SensitiveParameter] empêche ce token d'apparaître
+     * dans les logs d'erreurs (stack trace) en cas de crash.
+     *
+     * @return UserBadge L'objet contenant l'identifiant unique (email) de l'utilisateur.
+     *
+     * @throws BadCredentialsException Si le token n'existe pas ou n'est plus valide (401 Unauthorized).
+     */
     public function getUserBadgeFrom(#[\SensitiveParameter] string $accessToken): UserBadge
     {
-        // 1. Chercher le token en base de données
         $token = $this->apiTokenRepository->findOneBy(['token' => $accessToken]);
 
-        // 2. Vérifier s'il existe et s'il est valide (date)
         if (null === $token || !$token->isValid()) {
             throw new BadCredentialsException('Invalid credentials.');
         }
 
-        // 3. (Important) Transmettre les scopes du token à l'utilisateur
-        // Cela permet de limiter les droits de ce token spécifique
         $token->getOwnedBy()->setAccessTokenScopes($token->getScopes());
 
-        // 4. Retourner le UserBadge qui authentifie l'utilisateur
         return new UserBadge($token->getOwnedBy()->getUserIdentifier());
     }
 }
