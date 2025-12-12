@@ -80,7 +80,6 @@ deploy:
     - cat k8s/deploymentDatabase.yml | envsubst | $KUBECTL apply -f -
     - kubectl delete job sfapi-migrate --ignore-not-found=true -n ns-sae5-y21
     - cat k8s/deploymentApi.yml | envsubst | $KUBECTL apply -f -
-    - kubectl wait --for=condition=complete job/sfapi-migrate -n ns-sae5-y21
     - cat k8s/deploymentNginx.yml | envsubst | $KUBECTL apply -f -
     - cat k8s/services.yml | $KUBECTL apply -f -     
     - cat k8s/ingress.yml | $KUBECTL apply -f -
