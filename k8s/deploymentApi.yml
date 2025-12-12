@@ -16,6 +16,9 @@ spec:
       containers:
         - name: api-container
           env:
+            - name: DATABASE_URL
+              value: "mysql://${MYSQL_USER}:${MYSQL_PASSWORD}@database-service:3306/${MYSQL_DATABASE}"
+
             - name: DATABASE_HOST
               value: database-service
 
@@ -28,7 +31,7 @@ spec:
                   name: mysql-credentials
                   key: MYSQL_DATABASE
 
-            - name: MYSQL_USER 
+            - name: MYSQL_USER
               valueFrom:
                 secretKeyRef:
                   name: mysql-credentials
@@ -39,6 +42,7 @@ spec:
                 secretKeyRef:
                   name: mysql-credentials
                   key: MYSQL_PASSWORD
+
           image: $HARBOR_REGISTRY/$HARBOR_NAMESPACE/sfapi:$CI_COMMIT_SHA
           resources:
             limits:
