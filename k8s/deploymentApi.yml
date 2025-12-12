@@ -16,9 +16,6 @@ spec:
       containers:
         - name: api-container
           env:
-            - name: DATABASE_URL
-              value: "mysql://${MYSQL_USER}:${MYSQL_PASSWORD}@database-service:3306/${MYSQL_DATABASE}"
-
             - name: DATABASE_HOST
               value: database-service
 
