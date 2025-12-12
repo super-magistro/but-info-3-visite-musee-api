@@ -15,6 +15,30 @@ spec:
     spec:
       containers:
         - name: api-container
+          env:
+            - name: DATABASE_HOST
+              value: database-service
+
+            - name: DATABASE_PORT
+              value: "3306"
+
+            - name: MYSQL_DATABASE
+              valueFrom:
+                secretKeyRef:
+                  name: mysql-credentials
+                  key: MYSQL_DATABASE
+
+            - name: MYSQL_USER 
+              valueFrom:
+                secretKeyRef:
+                  name: mysql-credentials
+                  key: MYSQL_USER
+
+            - name: MYSQL_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: mysql-credentials
+                  key: MYSQL_PASSWORD
           image: $HARBOR_REGISTRY/$HARBOR_NAMESPACE/sfapi:$CI_COMMIT_SHA
           resources:
             limits:
