@@ -53,7 +53,9 @@ spec:
               ephemeral-storage: "1Gi"
           command: [ "/bin/sh", "-c" ]
           args:
-            - | 
+            - |
+              
+              export DATABASE_URL="mysql://${MYSQL_USER}:${MYSQL_PASSWORD}@database-service:3306/${MYSQL_DATABASE}"
               echo "Database is reachable. Running migrations..."
               php /app/sfapi/bin/console doctrine:migrations:migrate --no-interaction
                 
