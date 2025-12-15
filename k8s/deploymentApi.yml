@@ -4,7 +4,7 @@ metadata:
   name: api-image
   namespace: ns-sae5-y21
 spec:
-  replicas: 3
+  replicas: 1
   selector:
     matchLabels:
       component: api
@@ -23,14 +23,47 @@ spec:
               memory: 100Mi
               cpu: 0.5
               ephemeral-storage: "1Gi"
-          command: ["/bin/sh", "-c"]
+          workingDir: /app/sfapi
+          command: [ "/bin/sh", "-c" ]
           args:
             - |
+              
+              echo "Database is reachable. Running migrations..."
+              php bin/console doctrine:migrations:migrate --no-interaction
+                
+              echo "Starting main application process..."
               ulimit -n 65536 &&
               exec php-fpm
-
           ports:
             - containerPort: 9000
+          env:
+            - name: DATABASE_URL
+              value: "${DATABASE_URL}"
+
+            - name: DATABASE_HOST
+              value: database-service
+
+            - name: DATABASE_PORT
+              value: "3306"
+
+            - name: MYSQL_DATABASE
+              valueFrom:
+                secretKeyRef:
+                  name: mysql-credentials
+                  key: MYSQL_DATABASE
+
+            - name: MYSQL_USER
+              valueFrom:
+                secretKeyRef:
+                  name: mysql-credentials
+                  key: MYSQL_USER
+
+            - name: MYSQL_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: mysql-credentials
+                  key: MYSQL_PASSWORD
       automountServiceAccountToken: false
       imagePullSecrets:
         - name: gitlab-auth
+
