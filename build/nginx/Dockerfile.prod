@@ -10,12 +10,18 @@ RUN chmod -R a+r /app/sfapi/public/bundles
 
 FROM forge-registry.iut-larochelle.fr/nginx/nginx-1.23.3
 
+RUN addgroup -S nginxgroup && adduser -S nginxuser -G nginxgroup
+
 RUN mkdir -p /app
 
 COPY ./build/nginx/conf/default_prod.conf /etc/nginx/conf.d/default.conf
 
 COPY --from=assets_builder /app/sfapi/public/bundles /usr/share/nginx/html/bundles
 
-RUN chown -R nginx:nginx /usr/share/nginx/html/bundles
+RUN chown -R nginxuser:nginxgroup /usr/share/nginx/html/bundles
+
+EXPOSE 80 443
+
+USER nginxuser
 
 CMD ["nginx", "-g", "daemon off;"]
