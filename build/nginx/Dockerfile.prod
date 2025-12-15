@@ -10,7 +10,7 @@ RUN chmod -R a+r /app/sfapi/public/bundles
 
 FROM forge-registry.iut-larochelle.fr/nginx/nginx-1.23.3
 
-RUN addgroup --system nginxgroup && adduser --system nginxuser --group nginxgroup
+RUN addgroup --system nginxgroup && adduser --system nginxuser && adduser nginxuser nginxgroup
 
 RUN mkdir -p /app
 
