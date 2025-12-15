@@ -1,8 +1,8 @@
 stages:
    - build
+   - deploy
 #  - test
    - build-sonar
-   - deploy
 
 variables:  
   SONAR_USER_HOME: "${CI_PROJECT_DIR}/.sonar"  # Defines the location of the analysis task cache
@@ -11,6 +11,7 @@ variables:
   KUBECTL: "kubectl --insecure-skip-tls-verify" 
   K8S_NAMESPACE: ns-sae5-y21 # The namespace in kubernetes
 
+# Use the context for Kube
 .kube-context:
   before_script:
   - if [ -n "$KUBE_CONTEXT" ]; then kubectl config use-context "$KUBE_CONTEXT"; fi
@@ -84,7 +85,7 @@ deploy:
   only:
     - main
 
-
+# Run the test of the project
 #test:
 #  stage: test
 #  image: $HARBOR_REGISTRY/$HARBOR_NAMESPACE/$HARBOR_APPNAME:$CI_COMMIT_SHA
@@ -118,4 +119,4 @@ build-sonar:
     - sonar-scanner -Dsonar.host.url="${SONAR_HOST_URL}"
   allow_failure: true
   rules:
-    - if: $CI_COMMIT_BRANCH == 'main'
+    - if: $CI_COMMIT_BRANCH == 'dev'
