@@ -3,47 +3,39 @@
 namespace App\Entity;
 
 use ApiPlatform\Metadata\ApiResource;
-use ApiPlatform\Metadata\Delete;
-use ApiPlatform\Metadata\Get;
-use ApiPlatform\Metadata\GetCollection;
-use ApiPlatform\Metadata\Patch;
-use ApiPlatform\Metadata\Post;
-use App\Repository\NiveauRepository;
+use App\Entity\Trait\LegacyIdTrait;
+use App\Repository\DecoupeRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
-use Symfony\Component\Serializer\Attribute\Groups;
 
-#[ORM\Entity(repositoryClass: NiveauRepository::class)]
-#[ApiResource(
-    description: "Les niveaux (étages) des salles",
-    operations: [
-        new Get(),
-        new GetCollection(),
-        new Post(),
-        new Patch(),
-        new Delete()
-    ],
-    normalizationContext: [
-        "groups" => ["niveau:read"]
-    ]
-)]
-class Niveau
+#[ORM\Entity(repositoryClass: DecoupeRepository::class)]
+#[ApiResource]
+class Decoupe
 {
-    #[Groups(["niveau:read", "salle:read"])]
+    use LegacyIdTrait;
+
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
     private ?int $id = null;
 
-    #[Groups(["niveau:read"])]
     #[ORM\Column(length: 255)]
     private ?string $nom = null;
+
+    #[ORM\Column(length: 10)]
+    private ?string $niveau = null;
+
+    #[ORM\Column]
+    private ?bool $defaut = null;
+
+    #[ORM\Column]
+    private array $carte = [];
 
     /**
      * @var Collection<int, Salle>
      */
-    #[ORM\OneToMany(targetEntity: Salle::class, mappedBy: 'niveau')]
+    #[ORM\OneToMany(targetEntity: Salle::class, mappedBy: 'decoupe')]
     private Collection $salles;
 
     public function __construct()
@@ -68,6 +60,42 @@ class Niveau
         return $this;
     }
 
+    public function getNiveau(): ?string
+    {
+        return $this->niveau;
+    }
+
+    public function setNiveau(string $niveau): static
+    {
+        $this->niveau = $niveau;
+
+        return $this;
+    }
+
+    public function isDefaut(): ?bool
+    {
+        return $this->defaut;
+    }
+
+    public function setDefaut(bool $defaut): static
+    {
+        $this->defaut = $defaut;
+
+        return $this;
+    }
+
+    public function getCarte(): array
+    {
+        return $this->carte;
+    }
+
+    public function setCarte(array $carte): static
+    {
+        $this->carte = $carte;
+
+        return $this;
+    }
+
     /**
      * @return Collection<int, Salle>
      */
@@ -80,7 +108,7 @@ class Niveau
     {
         if (!$this->salles->contains($salle)) {
             $this->salles->add($salle);
-            $salle->setNiveau($this);
+            $salle->setDecoupe($this);
         }
 
         return $this;
@@ -90,8 +118,8 @@ class Niveau
     {
         if ($this->salles->removeElement($salle)) {
             // set the owning side to null (unless already changed)
-            if ($salle->getNiveau() === $this) {
-                $salle->setNiveau(null);
+            if ($salle->getDecoupe() === $this) {
+                $salle->setDecoupe(null);
             }
         }
 

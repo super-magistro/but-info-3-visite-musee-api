@@ -3,51 +3,38 @@
 namespace App\Entity;
 
 use ApiPlatform\Metadata\ApiResource;
-use ApiPlatform\Metadata\Delete;
-use ApiPlatform\Metadata\Get;
-use ApiPlatform\Metadata\GetCollection;
-use ApiPlatform\Metadata\Patch;
-use ApiPlatform\Metadata\Post;
+use App\Entity\Trait\LegacyIdTrait;
 use App\Repository\AnecdoteRepository;
 use Doctrine\ORM\Mapping as ORM;
-use Symfony\Component\Serializer\Annotation\Groups;
-use Symfony\Component\Serializer\Attribute\SerializedName;
 
 #[ORM\Entity(repositoryClass: AnecdoteRepository::class)]
-#[ApiResource(
-    description: "Les anecdotes des étapes",
-    operations: [
-        new Get(),
-        new GetCollection(),
-        new Post(),
-        new Patch(),
-        new Delete()
-    ],
-    normalizationContext: [
-        "groups" => ["anecdote:read"]
-    ]
-)]
+#[ApiResource]
 class Anecdote
 {
-    #[Groups(["anecdote:read"])]
+    use LegacyIdTrait;
+
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
     private ?int $id = null;
 
-    #[Groups(["anecdote:read"])]
+    #[ORM\Column(nullable: true)]
+    private ?int $ordre = null;
+
     #[ORM\Column(length: 255)]
     private ?string $titre = null;
 
-    #[ORM\OneToOne(cascade: ['persist', 'remove'])]
+    #[ORM\Column]
+    private array $itemsContenu = [];
+
+    #[ORM\ManyToOne(inversedBy: 'anecdotes')]
     #[ORM\JoinColumn(nullable: false)]
-    private ?Contenu $premierContenu = null;
+    private ?Oeuvre $oeuvre = null;
 
-    #[ORM\OneToOne(targetEntity: self::class, cascade: ['persist', 'remove'])]
-    private ?self $anecdoteSuivante = null;
-
-    #[ORM\OneToOne(inversedBy: 'anecdote', cascade: ['persist', 'remove'])]
-    private ?Quiz $quiz = null;
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
 
     public function getTitre(): ?string
     {
@@ -61,65 +48,39 @@ class Anecdote
         return $this;
     }
 
-    public function getPremierContenu(): ?Contenu
+    public function getItemsContenu(): array
     {
-        return $this->premierContenu;
+        return $this->itemsContenu;
     }
 
-    public function setPremierContenu(Contenu $premierContenu): static
+    public function setItemsContenu(array $itemsContenu): static
     {
-        $this->premierContenu = $premierContenu;
+        $this->itemsContenu = $itemsContenu;
 
         return $this;
     }
 
-    public function getAnecdoteSuivante(): ?self
+    public function getOeuvre(): ?Oeuvre
     {
-        return $this->anecdoteSuivante;
+        return $this->oeuvre;
     }
 
-    public function setAnecdoteSuivante(?self $anecdoteSuivante): static
+    public function setOeuvre(?Oeuvre $oeuvre): static
     {
-        $this->anecdoteSuivante = $anecdoteSuivante;
+        $this->oeuvre = $oeuvre;
 
         return $this;
     }
 
-    public function getQuiz(): ?Quiz
+    public function getOrdre(): ?int
     {
-        return $this->quiz;
+        return $this->ordre;
     }
 
-    public function setQuiz(?Quiz $quiz): static
+    public function setOrdre(?int $ordre): static
     {
-        $this->quiz = $quiz;
+        $this->ordre = $ordre;
 
         return $this;
-    }
-
-    #[Groups(["anecdote:read"])]
-    #[SerializedName("premierContenu")]
-    public function getPremierContenuId(): ?int
-    {
-        return $this->premierContenu?->getId();
-    }
-
-    public function getId(): ?int
-    {
-        return $this->id;
-    }
-
-    #[Groups(["anecdote:read"])]
-    #[SerializedName("anecdoteSuivante")]
-    public function getAnecdoteSuivanteId(): ?int
-    {
-        return $this->anecdoteSuivante?->getId();
-    }
-
-    #[Groups(["anecdote:read"])]
-    #[SerializedName("quiz")]
-    public function getQuizId(): ?int
-    {
-        return $this->quiz?->getId();
     }
 }

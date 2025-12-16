@@ -2,22 +2,22 @@
 
 namespace App\Repository;
 
-use App\Entity\ParcoursScenarise;
+use App\Entity\ParcoursClassiqueEtape;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
- * @extends ServiceEntityRepository<ParcoursScenarise>
+ * @extends ServiceEntityRepository<ParcoursClassiqueEtape>
  */
-class ParcoursScenariseRepository extends ServiceEntityRepository
+class ParcoursClassiqueEtapeRepository extends ServiceEntityRepository
 {
     public function __construct(ManagerRegistry $registry)
     {
-        parent::__construct($registry, ParcoursScenarise::class);
+        parent::__construct($registry, ParcoursClassiqueEtape::class);
     }
 
     //    /**
-    //     * @return ParcoursScenarise[] Returns an array of ParcoursScenarise objects
+    //     * @return ParcoursClassiqueEtape[] Returns an array of ParcoursClassiqueEtape objects
     //     */
     //    public function findByExampleField($value): array
     //    {
@@ -31,7 +31,7 @@ class ParcoursScenariseRepository extends ServiceEntityRepository
     //        ;
     //    }
 
-    //    public function findOneBySomeField($value): ?ParcoursScenarise
+    //    public function findOneBySomeField($value): ?ParcoursClassiqueEtape
     //    {
     //        return $this->createQueryBuilder('p')
     //            ->andWhere('p.exampleField = :val')

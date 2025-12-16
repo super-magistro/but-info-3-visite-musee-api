@@ -1,0 +1,159 @@
+<?php
+
+namespace App\Entity;
+
+use ApiPlatform\Metadata\ApiResource;
+use App\Entity\Trait\LegacyIdTrait;
+use App\Repository\ParcoursRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
+use Doctrine\ORM\Mapping as ORM;
+
+#[ORM\Entity(repositoryClass: ParcoursRepository::class)]
+#[ApiResource]
+class ParcoursClassique
+{
+    use LegacyIdTrait;
+
+    #[ORM\Id]
+    #[ORM\GeneratedValue]
+    #[ORM\Column]
+    private ?int $id = null;
+
+    #[ORM\Column(length: 255)]
+    private ?string $titre = null;
+
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $description = null;
+
+    #[ORM\Column(length: 255)]
+    private ?string $descriptionCourte = null;
+
+    #[ORM\Column(length: 10, nullable: true)]
+    private ?string $duree = null;
+
+    #[ORM\Column(length: 50, nullable: true)]
+    private ?string $parcoursSuggere = null;
+
+    #[ORM\Column]
+    private array $imagePrincipale = [];
+
+    /**
+     * @var Collection<int, ParcoursClassiqueEtape>
+     */
+    #[ORM\OneToMany(targetEntity: ParcoursClassiqueEtape::class, mappedBy: 'parcours', cascade: ['persist', 'remove'])]
+    #[ORM\OrderBy(['position' => 'ASC'])]
+    private Collection $etapes;
+
+    public function __construct()
+    {
+        $this->etapes = new ArrayCollection();
+    }
+
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+
+    public function getTitre(): ?string
+    {
+        return $this->titre;
+    }
+
+    public function setTitre(string $titre): static
+    {
+        $this->titre = $titre;
+
+        return $this;
+    }
+
+    public function getDescription(): ?string
+    {
+        return $this->description;
+    }
+
+    public function setDescription(?string $description): static
+    {
+        $this->description = $description;
+
+        return $this;
+    }
+
+    public function getDescriptionCourte(): ?string
+    {
+        return $this->descriptionCourte;
+    }
+
+    public function setDescriptionCourte(string $descriptionCourte): static
+    {
+        $this->descriptionCourte = $descriptionCourte;
+
+        return $this;
+    }
+
+    public function getDuree(): ?string
+    {
+        return $this->duree;
+    }
+
+    public function setDuree(?string $duree): static
+    {
+        $this->duree = $duree;
+
+        return $this;
+    }
+
+    public function getParcoursSuggere(): ?string
+    {
+        return $this->parcoursSuggere;
+    }
+
+    public function setParcoursSuggere(?string $parcoursSuggere): static
+    {
+        $this->parcoursSuggere = $parcoursSuggere;
+
+        return $this;
+    }
+
+    public function getImagePrincipale(): array
+    {
+        return $this->imagePrincipale;
+    }
+
+    public function setImagePrincipale(array $imagePrincipale): static
+    {
+        $this->imagePrincipale = $imagePrincipale;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, ParcoursClassiqueEtape>
+     */
+    public function getEtapes(): Collection
+    {
+        return $this->etapes;
+    }
+
+    public function addEtape(ParcoursClassiqueEtape $etape): static
+    {
+        if (!$this->etapes->contains($etape)) {
+            $this->etapes->add($etape);
+            $etape->setParcours($this);
+        }
+
+        return $this;
+    }
+
+    public function removeEtape(ParcoursClassiqueEtape $etape): static
+    {
+        if ($this->etapes->removeElement($etape)) {
+            // set the owning side to null (unless already changed)
+            if ($etape->getParcours() === $this) {
+                $etape->setParcours(null);
+            }
+        }
+
+        return $this;
+    }
+}
