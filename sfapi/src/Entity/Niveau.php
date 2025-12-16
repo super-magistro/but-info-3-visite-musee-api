@@ -15,8 +15,6 @@ use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Serializer\Attribute\Groups;
 
-// ✅ Import des règles de sécurité
-
 #[ORM\Entity(repositoryClass: NiveauRepository::class)]
 #[ApiResource(
     description: "Les niveaux (étages) des salles",

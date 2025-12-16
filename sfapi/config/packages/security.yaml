@@ -15,10 +15,9 @@ security:
             security: false
         main:
             lazy: true
-            stateless: true  # API REST = pas de session
+            stateless: true
             provider: app_user_provider
 
-            # C'est ici qu'on branche votre Handler
             access_token:
                 token_handler: App\Security\ApiTokenHandler
     role_hierarchy:

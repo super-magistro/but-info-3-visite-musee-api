@@ -68,7 +68,6 @@ class AuthenticationTest extends ApiTestCase
 
         $json = $response->toArray();
 
-        // ✅ UNIVERSAL FIX:
         // Check if 'hydra:member' exists. If so, it is JSON-LD.
         // Otherwise, assume the JSON is directly the list (standard JSON).
         $usersList = $json['hydra:member'] ?? $json;
