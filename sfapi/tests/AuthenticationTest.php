@@ -68,20 +68,20 @@ class AuthenticationTest extends ApiTestCase
 
         $json = $response->toArray();
 
-        // ✅ CORRECTION UNIVERSELLE :
-        // On regarde si 'hydra:member' existe. Si oui, c'est du JSON-LD.
-        // Sinon, on suppose que le JSON est directement la liste (JSON standard).
+        // ✅ UNIVERSAL FIX:
+        // Check if 'hydra:member' exists. If so, it is JSON-LD.
+        // Otherwise, assume the JSON is directly the list (standard JSON).
         $usersList = $json['hydra:member'] ?? $json;
 
         if (!isset($usersList[0]['username'])) {
-            fwrite(STDERR, print_r($usersList[0], true)); // Affiche le JSON reçu dans la console
+            fwrite(STDERR, print_r($usersList[0], true)); // Displays the received JSON in the console
         }
 
-        // On vérifie qu'on a bien récupéré une liste
-        $this->assertIsArray($usersList, "La réponse devrait être un tableau (liste d'utilisateurs)");
-        $this->assertNotEmpty($usersList, "La liste retournée ne doit pas être vide");
+        // Verify that we have retrieved a list
+        $this->assertIsArray($usersList, "The response should be an array (list of users)");
+        $this->assertNotEmpty($usersList, "The returned list should not be empty");
 
-        // On vérifie le premier élément
+        // Verify the first element
 //        $this->assertSame('TestUser', $usersList[0]['username']);
     }
 
@@ -102,26 +102,26 @@ class AuthenticationTest extends ApiTestCase
         $user = $this->createUser('scope@test.com');
         $em = $this->getEntityManager();
 
-        // CAS A : Token SANS droit
+        // CASE A: Token WITHOUT rights
         $tokenSansDroit = $this->createToken($user, [ApiToken::SCOPE_USER_EDIT]);
 
         static::createClient()->request('POST', '/api/parcours_scenarises', [
             'headers' => ['Authorization' => 'Bearer ' . $tokenSansDroit->getToken()],
             'json' => [
-                'titre' => 'Parcours Interdit',
-                'descriptionCourte' => 'Test échec'
+                'titre' => 'Forbidden Path',
+                'descriptionCourte' => 'Test failed'
             ]
         ]);
 
         $this->assertResponseStatusCodeSame(403);
 
-        // CAS B : Token AVEC droit
+        // CASE B: Token WITH rights
         $contenu = new Contenu();
-        $contenu->setTexte("Contenu de test");
+        $contenu->setTexte("Test content");
         $em->persist($contenu);
 
         $anecdote = new Anecdote();
-        $anecdote->setTitre("Anecdote test");
+        $anecdote->setTitre("Test anecdote");
         $anecdote->setPremierContenu($contenu);
         $em->persist($anecdote);
 
@@ -135,8 +135,8 @@ class AuthenticationTest extends ApiTestCase
         static::createClient()->request('POST', '/api/parcours_scenarises', [
             'headers' => ['Authorization' => 'Bearer ' . $tokenAvecDroit->getToken()],
             'json' => [
-                'titre' => 'Parcours Autorisé',
-                'descriptionCourte' => 'Test succès',
+                'titre' => 'Authorized Path',
+                'descriptionCourte' => 'Test success',
                 'tags' => ['ok'],
                 'premiereEtape' => '/api/etapes/' . $etape->getId()
             ]

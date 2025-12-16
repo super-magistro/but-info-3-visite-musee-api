@@ -9,7 +9,7 @@ use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
 use App\Repository\EtapeRepository;
-use App\Security\VoterRules;
+use App\Security\SecureRules;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Serializer\Attribute\SerializedName;
@@ -19,25 +19,25 @@ use Symfony\Component\Serializer\Attribute\SerializedName;
     description: "Les étapes d'un parcours",
     operations: [
         new Get(
-            security: VoterRules::USER_READ,
-            securityMessage: VoterRules::MSG_USER_READ
+            security: SecureRules::USER_READ,
+            securityMessage: SecureRules::MSG_USER_READ
         ),
         new GetCollection(
-            security: VoterRules::USER_READ,
-            securityMessage: VoterRules::MSG_USER_READ
+            security: SecureRules::USER_READ,
+            securityMessage: SecureRules::MSG_USER_READ
         ),
         new Post(
-        // On considère que créer une étape, c'est éditer un parcours existant
-            security: VoterRules::PARCOURS_EDIT,
-            securityMessage: VoterRules::MSG_PARCOURS_EDIT
+        //  We consider creating an etape to be editing an existing parcours
+            security: SecureRules::PARCOURS_EDIT,
+            securityMessage: SecureRules::MSG_PARCOURS_EDIT
         ),
         new Patch(
-            security: VoterRules::PARCOURS_EDIT,
-            securityMessage: VoterRules::MSG_PARCOURS_EDIT
+            security: SecureRules::PARCOURS_EDIT,
+            securityMessage: SecureRules::MSG_PARCOURS_EDIT
         ),
         new Delete(
-            security: VoterRules::PARCOURS_EDIT,
-            securityMessage: VoterRules::MSG_PARCOURS_EDIT
+            security: SecureRules::PARCOURS_EDIT,
+            securityMessage: SecureRules::MSG_PARCOURS_EDIT
         )
     ],
     normalizationContext: ["groups" => ["etape:read"]]

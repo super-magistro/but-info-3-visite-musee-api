@@ -9,7 +9,7 @@ use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
 use App\Repository\QuizRepository;
-use App\Security\VoterRules;
+use App\Security\SecureRules;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
@@ -21,24 +21,24 @@ use Symfony\Component\Serializer\Attribute\SerializedName;
     description: "Les quiz",
     operations: [
         new Get(
-            security: VoterRules::USER_READ,
-            securityMessage: VoterRules::MSG_USER_READ
+            security: SecureRules::USER_READ,
+            securityMessage: SecureRules::MSG_USER_READ
         ),
         new GetCollection(
-            security: VoterRules::USER_READ,
-            securityMessage: VoterRules::MSG_USER_READ
+            security: SecureRules::USER_READ,
+            securityMessage: SecureRules::MSG_USER_READ
         ),
         new Post(
-            security: VoterRules::PARCOURS_CREATE,
-            securityMessage: VoterRules::MSG_PARCOURS_CREATE
+            security: SecureRules::PARCOURS_CREATE,
+            securityMessage: SecureRules::MSG_PARCOURS_CREATE
         ),
         new Patch(
-            security: VoterRules::PARCOURS_EDIT,
-            securityMessage: VoterRules::MSG_PARCOURS_EDIT
+            security: SecureRules::PARCOURS_EDIT,
+            securityMessage: SecureRules::MSG_PARCOURS_EDIT
         ),
         new Delete(
-            security: VoterRules::ADMIN_ONLY,
-            securityMessage: VoterRules::MSG_ADMIN_ONLY
+            security: SecureRules::ADMIN_ONLY,
+            securityMessage: SecureRules::MSG_ADMIN_ONLY
         )
     ],
     normalizationContext: [
@@ -141,11 +141,9 @@ class Quiz
 
     public function removeIndicesBonu(Indice $indicesBonus): static
     {
-        if ($this->indicesBonus->removeElement($indicesBonus)) {
+        if ($this->indicesBonus->removeElement($indicesBonus) and $indicesBonus->getQuiz() === $this) {
             // set the owning side to null (unless already changed)
-            if ($indicesBonus->getQuiz() === $this) {
-                $indicesBonus->setQuiz(null);
-            }
+            $indicesBonus->setQuiz(null);
         }
 
         return $this;
@@ -171,11 +169,9 @@ class Quiz
 
     public function removeReponse(Reponse $reponse): static
     {
-        if ($this->reponses->removeElement($reponse)) {
+        if ($this->reponses->removeElement($reponse) and $reponse->getQuiz() === $this) {
             // set the owning side to null (unless already changed)
-            if ($reponse->getQuiz() === $this) {
-                $reponse->setQuiz(null);
-            }
+            $reponse->setQuiz(null);
         }
 
         return $this;

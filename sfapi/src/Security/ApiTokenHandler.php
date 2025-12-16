@@ -15,24 +15,22 @@ class ApiTokenHandler implements AccessTokenHandlerInterface
     }
 
     /**
-     * Authentifie un utilisateur à partir d'un token d'accès.
+
+     * Authenticates a user using an access token.
      *
-     * Cette méthode est appelée automatiquement par le firewall 'main' (via access_token)
-     * à chaque requête contenant un header "Authorization: Bearer ...".
+     * This method is automatically called by the 'main' firewall (via access_token)
+     * on every request containing an "Authorization: Bearer..." header.
+     * Workflow:
+     * 1. Retrieves the exact token from the database.
+     * 2. Checks its validity (token not found or expired = rejection).
+     * 3. Dynamically injects the token's scopes (roles) into the User entity.
+     * 4. Creates the UserBadge, allowing Symfony to load the user.
+     * @param string $accessToken The raw token extracted from the request.
+     * The #[\SensitiveParameter] attribute prevents this token from appearing
+     * in error logs (stack trace) in case of a crash.
+     * @return UserBadge The object containing the user's unique identifier (email).
      *
-     * Workflow :
-     * 1. Recherche du token exact en base de données.
-     * 2. Vérification de la validité (token non trouvé ou expiré = rejet).
-     * 3. Injection dynamique des scopes (rôles) du token dans l'entité User.
-     * 4. Création du UserBadge permettant à Symfony de charger l'utilisateur.
-     *
-     * @param string $accessToken Le jeton brut extrait de la requête.
-     * L'attribut #[\SensitiveParameter] empêche ce token d'apparaître
-     * dans les logs d'erreurs (stack trace) en cas de crash.
-     *
-     * @return UserBadge L'objet contenant l'identifiant unique (email) de l'utilisateur.
-     *
-     * @throws BadCredentialsException Si le token n'existe pas ou n'est plus valide (401 Unauthorized).
+     * @throws BadCredentialsException if the token does not exist or is no longer valid (401 Unauthorized).
      */
     public function getUserBadgeFrom(#[\SensitiveParameter] string $accessToken): UserBadge
     {

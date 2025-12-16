@@ -8,38 +8,38 @@ use Zenstruck\Foundry\Test\ResetDatabase;
 
 class DatabaseTest extends KernelTestCase
 {
-    // On garde le nettoyage automatique
+    // We keep automatic cleanup
     use ResetDatabase;
 
     public function testUserPersistence(): void
     {
-        // 1. Démarrage du noyau
+        // 1. Boot the kernel
         self::bootKernel();
         $container = static::getContainer();
         $em = $container->get('doctrine')->getManager();
 
-        // 2. Création de l'objet
+        // 2. Object creation
         $user = new User();
         $user->setEmail('dbtest@example.com');
-        $user->setUsername('DbUser'); // C'est lui qu'on veut vérifier
+        $user->setUsername('DbUser'); // This is the one we want to verify
         $user->setPassword('password');
 
-        // 3. Sauvegarde
+        // 3. Save
         $em->persist($user);
         $em->flush();
 
-        // 4. On vide la mémoire de Doctrine pour forcer une relecture BDD
+        // 4. Clear Doctrine memory to force a DB re-read
         $userId = $user->getId();
         $em->clear();
 
-        // 5. Vérification
-        $this->assertNotNull($userId, "L'ID ne doit pas être null après le flush");
+        // 5. Verification
+        $this->assertNotNull($userId, "The ID should not be null after flush");
 
         $savedUser = $em->getRepository(User::class)->find($userId);
 
-        $this->assertNotNull($savedUser, "L'utilisateur doit être trouvé en base");
-        $this->assertEquals('DbUser', $savedUser->getUsername(), "Le username doit être sauvegardé en base");
+        $this->assertNotNull($savedUser, "The user must be found in the database");
+        $this->assertEquals('DbUser', $savedUser->getUsername(), "The username must be saved in the database");
 
-        echo "\nSUCCÈS : La base de données fonctionne correctement !\n";
+        echo "\nSUCCESS: The database is working correctly!\n";
     }
 }

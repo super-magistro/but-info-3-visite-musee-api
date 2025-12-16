@@ -9,7 +9,7 @@ use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
 use App\Repository\ImageRepository;
-use App\Security\VoterRules;
+use App\Security\SecureRules;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
@@ -20,24 +20,24 @@ use Symfony\Component\Serializer\Attribute\Groups;
     description: "Les images",
     operations: [
         new Get(
-            security: VoterRules::USER_READ,
-            securityMessage: VoterRules::MSG_USER_READ
+            security: SecureRules::USER_READ,
+            securityMessage: SecureRules::MSG_USER_READ
         ),
         new GetCollection(
-            security: VoterRules::USER_READ,
-            securityMessage: VoterRules::MSG_USER_READ
+            security: SecureRules::USER_READ,
+            securityMessage: SecureRules::MSG_USER_READ
         ),
         new Post(
-            security: VoterRules::PARCOURS_CREATE,
-            securityMessage: VoterRules::MSG_PARCOURS_CREATE
+            security: SecureRules::PARCOURS_CREATE,
+            securityMessage: SecureRules::MSG_PARCOURS_CREATE
         ),
         new Patch(
-            security: VoterRules::PARCOURS_EDIT,
-            securityMessage: VoterRules::MSG_PARCOURS_EDIT
+            security: SecureRules::PARCOURS_EDIT,
+            securityMessage: SecureRules::MSG_PARCOURS_EDIT
         ),
         new Delete(
-            security: VoterRules::ADMIN_ONLY,
-            securityMessage: VoterRules::MSG_ADMIN_ONLY
+            security: SecureRules::ADMIN_ONLY,
+            securityMessage: SecureRules::MSG_ADMIN_ONLY
         )
     ],
     normalizationContext: [
@@ -152,11 +152,9 @@ class Image
 
     public function removeContenu(Contenu $contenu): static
     {
-        if ($this->contenus->removeElement($contenu)) {
+        if ($this->contenus->removeElement($contenu) and $contenu->getImage() === $this) {
             // set the owning side to null (unless already changed)
-            if ($contenu->getImage() === $this) {
-                $contenu->setImage(null);
-            }
+            $contenu->setImage(null);
         }
 
         return $this;

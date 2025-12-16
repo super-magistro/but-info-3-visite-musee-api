@@ -10,13 +10,14 @@ use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\Put;
 use App\Repository\UserRepository;
-use App\Security\VoterRules;
+use App\Security\SecureRules;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
-// ✅ Import vital pour éviter l'erreur "LoaderLoadException"
 use Symfony\Component\Serializer\Annotation\Groups;
 use Symfony\Component\Validator\Constraints as Assert;
+
+// ✅ Import vital pour éviter l'erreur "LoaderLoadException"
 
 // Configuration API Platform
 #[ApiResource(
@@ -24,25 +25,25 @@ use Symfony\Component\Validator\Constraints as Assert;
         new Get(),
         new GetCollection(),
         new Post(
-            security: VoterRules::PUBLIC_ACCESS,
+            security: SecureRules::PUBLIC_ACCESS,
             validationContext: ['groups' => ['Default', 'user:create']]
         ),
         new Put(
-            security: VoterRules::USER_EDIT,
-            securityMessage: VoterRules::MSG_USER_EDIT
+            security: SecureRules::USER_EDIT,
+            securityMessage: SecureRules::MSG_USER_EDIT
         ),
         new Patch(
-            security: VoterRules::USER_EDIT,
-            securityMessage: VoterRules::MSG_USER_EDIT
+            security: SecureRules::USER_EDIT,
+            securityMessage: SecureRules::MSG_USER_EDIT
         ),
         new Delete(
-            security: VoterRules::ADMIN_ONLY,
-            securityMessage: VoterRules::MSG_ADMIN_ONLY
+            security: SecureRules::ADMIN_ONLY,
+            securityMessage: SecureRules::MSG_ADMIN_ONLY
         )
     ],
     normalizationContext: ['groups' => ['user:read']],
     denormalizationContext: ['groups' => ['user:write']],
-    security: VoterRules::USER_READ,
+    security: SecureRules::USER_READ,
 )]
 #[ORM\Entity(repositoryClass: UserRepository::class)]
 #[ORM\UniqueConstraint(name: 'UNIQ_IDENTIFIER_EMAIL', fields: ['email'])]
@@ -57,7 +58,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(length: 180)]
     #[Assert\NotBlank]
     #[Assert\Email]
-    // ✅ CORRECTION : Une seule ligne Groups ici (fusion des droits lecture/écriture)
     #[Groups(['user:read', 'user:write', 'user:create'])]
     private ?string $email = null;
 
@@ -72,19 +72,19 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
      * @var string The hashed password
      */
     #[ORM\Column]
-    #[Groups(['user:write', 'user:create'])] // Pas de lecture par sécurité
+    #[Groups(['user:write', 'user:create'])] // No lecture for the security
     private ?string $password = null;
 
     #[ORM\Column(length: 255)]
-    #[Groups(['user:read', 'user:write', 'user:create'])] // ✅ Indispensable pour le test
+    #[Groups(['user:read', 'user:write', 'user:create'])]
     private ?string $username = null;
 
-    // Propriété non stockée en BDD pour gérer les tokens
+    // Property who's not persisted in the database to manage tokens
     private ?array $accessTokenScopes = null;
 
     public function __construct()
     {
-        // On force le rôle par défaut dès la création de l'objet
+        // Force the 'ROLE_USER' role as this is the lowest security role for a user
         $this->roles = ['ROLE_USER'];
     }
 
@@ -120,13 +120,13 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
      */
     public function getRoles(): array
     {
-        // Si on est connecté via un Token API, on privilégie les scopes du token
+        // If the user has logged in via an API token, prioritize the scopes of the token
         if (null !== $this->accessTokenScopes) {
-            // On ajoute ROLE_USER pour garantir le minimum syndical
+            // adding ROLE_USER to ensure the minimum
             return array_unique(array_merge(['ROLE_USER'], $this->accessTokenScopes));
         }
 
-        // Sinon comportement standard
+        // else return ['ROLE_USER'];
         $roles = $this->roles;
         $roles[] = 'ROLE_USER';
 

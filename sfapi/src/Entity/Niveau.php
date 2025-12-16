@@ -9,35 +9,37 @@ use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
 use App\Repository\NiveauRepository;
-use App\Security\VoterRules; // ✅ Import des règles de sécurité
+use App\Security\SecureRules;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Serializer\Attribute\Groups;
+
+// ✅ Import des règles de sécurité
 
 #[ORM\Entity(repositoryClass: NiveauRepository::class)]
 #[ApiResource(
     description: "Les niveaux (étages) des salles",
     operations: [
         new Get(
-            security: VoterRules::USER_READ,
-            securityMessage: VoterRules::MSG_USER_READ
+            security: SecureRules::USER_READ,
+            securityMessage: SecureRules::MSG_USER_READ
         ),
         new GetCollection(
-            security: VoterRules::USER_READ,
-            securityMessage: VoterRules::MSG_USER_READ
+            security: SecureRules::USER_READ,
+            securityMessage: SecureRules::MSG_USER_READ
         ),
         new Post(
-            security: VoterRules::PARCOURS_CREATE,
-            securityMessage: VoterRules::MSG_PARCOURS_CREATE
+            security: SecureRules::PARCOURS_CREATE,
+            securityMessage: SecureRules::MSG_PARCOURS_CREATE
         ),
         new Patch(
-            security: VoterRules::PARCOURS_EDIT,
-            securityMessage: VoterRules::MSG_PARCOURS_EDIT
+            security: SecureRules::PARCOURS_EDIT,
+            securityMessage: SecureRules::MSG_PARCOURS_EDIT
         ),
         new Delete(
-            security: VoterRules::ADMIN_ONLY,
-            securityMessage: VoterRules::MSG_ADMIN_ONLY
+            security: SecureRules::ADMIN_ONLY,
+            securityMessage: SecureRules::MSG_ADMIN_ONLY
         )
     ],
     normalizationContext: [
@@ -104,11 +106,9 @@ class Niveau
 
     public function removeSalle(Salle $salle): static
     {
-        if ($this->salles->removeElement($salle)) {
+        if ($this->salles->removeElement($salle) and $salle->getNiveau() === $this) {
             // set the owning side to null (unless already changed)
-            if ($salle->getNiveau() === $this) {
-                $salle->setNiveau(null);
-            }
+            $salle->setNiveau(null);
         }
 
         return $this;

@@ -8,7 +8,7 @@ use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Post;
 use App\Repository\ApiTokenRepository;
-use App\Security\VoterRules;
+use App\Security\SecureRules;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Serializer\Attribute\Groups;
 
@@ -17,20 +17,20 @@ use Symfony\Component\Serializer\Attribute\Groups;
     description: "Gestion des tokens API (Accès Admin uniquement)",
     operations: [
         new Get(
-            security: VoterRules::ADMIN_ONLY,
-            securityMessage: VoterRules::MSG_ADMIN_ONLY
+            security: SecureRules::ADMIN_ONLY,
+            securityMessage: SecureRules::MSG_ADMIN_ONLY
         ),
         new GetCollection(
-            security: VoterRules::ADMIN_ONLY,
-            securityMessage: VoterRules::MSG_ADMIN_ONLY
+            security: SecureRules::ADMIN_ONLY,
+            securityMessage: SecureRules::MSG_ADMIN_ONLY
         ),
         new Post(
-            security: VoterRules::ADMIN_ONLY,
-            securityMessage: VoterRules::MSG_ADMIN_ONLY
+            security: SecureRules::ADMIN_ONLY,
+            securityMessage: SecureRules::MSG_ADMIN_ONLY
         ),
         new Delete(
-            security: VoterRules::ADMIN_ONLY,
-            securityMessage: VoterRules::MSG_ADMIN_ONLY
+            security: SecureRules::ADMIN_ONLY,
+            securityMessage: SecureRules::MSG_ADMIN_ONLY
         )
     ],
     normalizationContext: [
@@ -46,7 +46,7 @@ class ApiToken
     private ?int $id = null;
 
     #[ORM\Column(length: 68)]
-    #[Groups(["api_token:read"])] // Attention : le token est visible ici. À masquer si nécessaire.
+    #[Groups(["api_token:read"])] // Attention : here the token is visible. We need to make it private if needed.
     private ?string $token = null;
 
     #[ORM\Column]
@@ -62,7 +62,7 @@ class ApiToken
     #[Groups(["api_token:read"])]
     private ?User $ownedBy = null;
 
-    // Constantes pour les Scopes (Rôles)
+    // const for the scopes
     public const SCOPE_USER_EDIT = 'ROLE_USER_EDIT';
     public const SCOPE_PARCOURS_CREATE = 'ROLE_PARCOURS_CREATE';
     public const SCOPE_PARCOURS_EDIT = 'ROLE_PARCOURS_EDIT';
@@ -70,7 +70,7 @@ class ApiToken
 
     public function __construct(string $tokenType = 'TCP_')
     {
-        // Génération automatique du token à la création
+        // Generation of unique token
         $this->token = $tokenType.bin2hex(random_bytes(32));
         $this->expiresAt = new \DateTimeImmutable('+1 year');
     }
