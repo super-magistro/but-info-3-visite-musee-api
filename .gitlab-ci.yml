@@ -92,9 +92,6 @@ test:
   tags : 
     - docker 
   script:
-    - docker compose up --build
-    - docker compose exec sfapi bash
-    - cd sfapi
     - pecl install xdebug && docker-php-ext-enable xdebug
     - php -d xdebug.mode=coverage bin/phpunit --coverage-xml /coverage
   artifacts:
