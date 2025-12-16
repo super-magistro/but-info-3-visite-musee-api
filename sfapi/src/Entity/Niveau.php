@@ -9,6 +9,7 @@ use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
 use App\Repository\NiveauRepository;
+use App\Security\SecureRules;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
@@ -18,11 +19,26 @@ use Symfony\Component\Serializer\Attribute\Groups;
 #[ApiResource(
     description: "Les niveaux (étages) des salles",
     operations: [
-        new Get(),
-        new GetCollection(),
-        new Post(),
-        new Patch(),
-        new Delete()
+        new Get(
+            security: SecureRules::USER_READ,
+            securityMessage: SecureRules::MSG_USER_READ
+        ),
+        new GetCollection(
+            security: SecureRules::USER_READ,
+            securityMessage: SecureRules::MSG_USER_READ
+        ),
+        new Post(
+            security: SecureRules::PARCOURS_CREATE,
+            securityMessage: SecureRules::MSG_PARCOURS_CREATE
+        ),
+        new Patch(
+            security: SecureRules::PARCOURS_EDIT,
+            securityMessage: SecureRules::MSG_PARCOURS_EDIT
+        ),
+        new Delete(
+            security: SecureRules::ADMIN_ONLY,
+            securityMessage: SecureRules::MSG_ADMIN_ONLY
+        )
     ],
     normalizationContext: [
         "groups" => ["niveau:read"]
@@ -88,11 +104,9 @@ class Niveau
 
     public function removeSalle(Salle $salle): static
     {
-        if ($this->salles->removeElement($salle)) {
+        if ($this->salles->removeElement($salle) and $salle->getNiveau() === $this) {
             // set the owning side to null (unless already changed)
-            if ($salle->getNiveau() === $this) {
-                $salle->setNiveau(null);
-            }
+            $salle->setNiveau(null);
         }
 
         return $this;

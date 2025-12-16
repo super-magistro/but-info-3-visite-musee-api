@@ -9,6 +9,7 @@ use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
 use App\Repository\EtapeRepository;
+use App\Security\SecureRules;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Serializer\Attribute\SerializedName;
@@ -17,15 +18,29 @@ use Symfony\Component\Serializer\Attribute\SerializedName;
 #[ApiResource(
     description: "Les étapes d'un parcours",
     operations: [
-        new Get(),
-        new GetCollection(),
-        new Post(),
-        new Patch(),
-        new Delete()
+        new Get(
+            security: SecureRules::USER_READ,
+            securityMessage: SecureRules::MSG_USER_READ
+        ),
+        new GetCollection(
+            security: SecureRules::USER_READ,
+            securityMessage: SecureRules::MSG_USER_READ
+        ),
+        new Post(
+        //  We consider creating an etape to be editing an existing parcours
+            security: SecureRules::PARCOURS_EDIT,
+            securityMessage: SecureRules::MSG_PARCOURS_EDIT
+        ),
+        new Patch(
+            security: SecureRules::PARCOURS_EDIT,
+            securityMessage: SecureRules::MSG_PARCOURS_EDIT
+        ),
+        new Delete(
+            security: SecureRules::PARCOURS_EDIT,
+            securityMessage: SecureRules::MSG_PARCOURS_EDIT
+        )
     ],
-    normalizationContext: [
-        "groups" => ["etape:read"]
-    ]
+    normalizationContext: ["groups" => ["etape:read"]]
 )]
 class Etape
 {
@@ -99,7 +114,7 @@ class Etape
 
     #[Groups(["etape:read"])]
     #[SerializedName("premiereAnecdote")]
-    public function getPremiereAnecdoteId(): int
+    public function getPremiereAnecdoteId(): ?int
     {
         return $this->premiereAnecdote?->getId();
     }
@@ -111,14 +126,14 @@ class Etape
 
     #[Groups(["etape:read"])]
     #[SerializedName("etapeSuivante")]
-    public function getEtapeSuivanteId(): int
+    public function getEtapeSuivanteId(): ?int
     {
         return $this->etapeSuivante?->getId();
     }
 
     #[Groups(["etape:read"])]
     #[SerializedName("salle")]
-    public function getSalleeId(): int
+    public function getSalleeId(): ?int
     {
         return $this->salle?->getId();
     }

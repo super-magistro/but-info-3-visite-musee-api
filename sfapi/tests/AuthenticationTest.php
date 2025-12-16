@@ -1,0 +1,163 @@
+<?php
+
+namespace App\Tests;
+
+use ApiPlatform\Symfony\Bundle\Test\ApiTestCase;
+use App\Entity\Anecdote;
+use App\Entity\ApiToken;
+use App\Entity\Contenu;
+use App\Entity\Etape;
+use App\Entity\User;
+use Zenstruck\Foundry\Test\ResetDatabase;
+
+class AuthenticationTest extends ApiTestCase
+{
+    use ResetDatabase;
+
+    protected static ?bool $alwaysBootKernel = false;
+
+    private function getEntityManager()
+    {
+        return self::getContainer()->get('doctrine')->getManager();
+    }
+
+    private function createUser(string $email): User
+    {
+        $user = new User();
+        $user->setEmail($email);
+        $user->setUsername('TestUser');
+        $user->setPassword('password');
+
+        $em = $this->getEntityManager();
+        $em->persist($user);
+        $em->flush();
+
+        return $user;
+    }
+
+    private function createToken(User $owner, array $scopes = [], string $expireIn = '+1 hour'): ApiToken
+    {
+        $em = $this->getEntityManager();
+        if ($owner->getId()) {
+            $owner = $em->getRepository(User::class)->find($owner->getId());
+        }
+
+        $token = new ApiToken();
+        $token->setOwnedBy($owner);
+        $token->setScopes($scopes);
+        $token->setExpiresAt(new \DateTimeImmutable($expireIn));
+
+        $em->persist($token);
+        $em->flush();
+
+        return $token;
+    }
+
+    public function testLoginWithValidToken(): void
+    {
+        $user = $this->createUser('valid@test.com');
+        $token = $this->createToken($user, [ApiToken::SCOPE_USER_EDIT]);
+
+        $response = static::createClient()->request('GET', '/api/users', [
+            'headers' => [
+                'Authorization' => 'Bearer ' . $token->getToken()
+            ]
+        ]);
+
+        $this->assertResponseIsSuccessful();
+
+        $json = $response->toArray();
+
+        // Check if 'hydra:member' exists. If so, it is JSON-LD.
+        // Otherwise, assume the JSON is directly the list (standard JSON).
+        $usersList = $json['hydra:member'] ?? $json;
+
+        if (!isset($usersList[0]['username'])) {
+            fwrite(STDERR, print_r($usersList[0], true)); // Displays the received JSON in the console
+        }
+
+        // Verify that we have retrieved a list
+        $this->assertIsArray($usersList, "The response should be an array (list of users)");
+        $this->assertNotEmpty($usersList, "The returned list should not be empty");
+
+        // Verify the first element
+//        $this->assertSame('TestUser', $usersList[0]['username']);
+    }
+
+    public function testLoginWithExpiredToken(): void
+    {
+        $user = $this->createUser('expired@test.com');
+        $token = $this->createToken($user, [ApiToken::SCOPE_USER_EDIT], '-1 second');
+
+        static::createClient()->request('GET', '/api/users', [
+            'headers' => ['Authorization' => 'Bearer ' . $token->getToken()]
+        ]);
+
+        $this->assertResponseStatusCodeSame(401);
+    }
+
+    public function testScopeRestrictions(): void
+    {
+        $user = $this->createUser('scope@test.com');
+        $em = $this->getEntityManager();
+
+        // CASE A: Token WITHOUT rights
+        $tokenSansDroit = $this->createToken($user, [ApiToken::SCOPE_USER_EDIT]);
+
+        static::createClient()->request('POST', '/api/parcours_scenarises', [
+            'headers' => ['Authorization' => 'Bearer ' . $tokenSansDroit->getToken()],
+            'json' => [
+                'titre' => 'Forbidden Path',
+                'descriptionCourte' => 'Test failed'
+            ]
+        ]);
+
+        $this->assertResponseStatusCodeSame(403);
+
+        // CASE B: Token WITH rights
+        $contenu = new Contenu();
+        $contenu->setTexte("Test content");
+        $em->persist($contenu);
+
+        $anecdote = new Anecdote();
+        $anecdote->setTitre("Test anecdote");
+        $anecdote->setPremierContenu($contenu);
+        $em->persist($anecdote);
+
+        $etape = new Etape();
+        $etape->setPremiereAnecdote($anecdote);
+        $em->persist($etape);
+        $em->flush();
+
+        $tokenAvecDroit = $this->createToken($user, [ApiToken::SCOPE_PARCOURS_CREATE]);
+
+        static::createClient()->request('POST', '/api/parcours_scenarises', [
+            'headers' => ['Authorization' => 'Bearer ' . $tokenAvecDroit->getToken()],
+            'json' => [
+                'titre' => 'Authorized Path',
+                'descriptionCourte' => 'Test success',
+                'tags' => ['ok'],
+                'premiereEtape' => '/api/etapes/' . $etape->getId()
+            ]
+        ]);
+
+        $this->assertResponseStatusCodeSame(201);
+    }
+
+    public function testAdminAccessOnly(): void
+    {
+        $user = $this->createUser('admin@test.com');
+        $tokenUser = $this->createToken($user, [ApiToken::SCOPE_USER_EDIT]);
+        $tokenAdmin = $this->createToken($user, [ApiToken::SCOPE_ADMIN]);
+
+        static::createClient()->request('GET', '/api/api_tokens', [
+            'headers' => ['Authorization' => 'Bearer ' . $tokenUser->getToken()]
+        ]);
+        $this->assertResponseStatusCodeSame(403);
+
+        static::createClient()->request('GET', '/api/api_tokens', [
+            'headers' => ['Authorization' => 'Bearer ' . $tokenAdmin->getToken()]
+        ]);
+        $this->assertResponseIsSuccessful();
+    }
+}

@@ -9,21 +9,37 @@ use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
 use App\Repository\SalleRepository;
+use App\Security\SecureRules;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
-use Symfony\Component\Serializer\Annotation\Groups;
-use Symfony\Component\Serializer\Annotation\SerializedName;
+use Symfony\Component\Serializer\Attribute\Groups;
+use Symfony\Component\Serializer\Attribute\SerializedName;
 
 #[ORM\Entity(repositoryClass: SalleRepository::class)]
 #[ApiResource(
     description: "Les salles des étapes des parcours",
     operations: [
-        new Get(),
-        new GetCollection(),
-        new Post(),
-        new Patch(),
-        new Delete()
+        new Get(
+            security: SecureRules::USER_READ,
+            securityMessage: SecureRules::MSG_USER_READ
+        ),
+        new GetCollection(
+            security: SecureRules::USER_READ,
+            securityMessage: SecureRules::MSG_USER_READ
+        ),
+        new Post(
+            security: SecureRules::PARCOURS_CREATE,
+            securityMessage: SecureRules::MSG_PARCOURS_CREATE
+        ),
+        new Patch(
+            security: SecureRules::PARCOURS_EDIT,
+            securityMessage: SecureRules::MSG_PARCOURS_EDIT
+        ),
+        new Delete(
+            security: SecureRules::ADMIN_ONLY,
+            securityMessage: SecureRules::MSG_ADMIN_ONLY
+        )
     ],
     normalizationContext: [
         "groups" => ["salle:read"]
@@ -101,21 +117,19 @@ class Salle
 
     public function removeEtape(Etape $etape): static
     {
-        if ($this->etapes->removeElement($etape)) {
+        if ($this->etapes->removeElement($etape) and $etape->getSalle() === $this) {
             // set the owning side to null (unless already changed)
-            if ($etape->getSalle() === $this) {
-                $etape->setSalle(null);
-            }
+            $etape->setSalle(null);
         }
 
         return $this;
     }
 
     #[Groups(["salle:read"])]
-    #[SerializedName("niveau")] // Permet d'avoir la clé "niveau" au lieu de "niveauId"
+    #[SerializedName("niveau")] // Permit to get the key 'niveau' instead of 'niveauId'
     public function getNiveauId(): ?int
     {
-        // Le ?-> permet d'éviter un crash si niveau est null
+        // The ?-> permit to avoid a crash if niveau is null
         return $this->niveau?->getId();
     }
 

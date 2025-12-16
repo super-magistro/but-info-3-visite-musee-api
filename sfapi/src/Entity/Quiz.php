@@ -9,21 +9,37 @@ use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
 use App\Repository\QuizRepository;
+use App\Security\SecureRules;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
-use Symfony\Component\Serializer\Annotation\Groups;
+use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Serializer\Attribute\SerializedName;
 
 #[ORM\Entity(repositoryClass: QuizRepository::class)]
 #[ApiResource(
     description: "Les quiz",
     operations: [
-        new Get(),
-        new GetCollection(),
-        new Post(),
-        new Patch(),
-        new Delete()
+        new Get(
+            security: SecureRules::USER_READ,
+            securityMessage: SecureRules::MSG_USER_READ
+        ),
+        new GetCollection(
+            security: SecureRules::USER_READ,
+            securityMessage: SecureRules::MSG_USER_READ
+        ),
+        new Post(
+            security: SecureRules::PARCOURS_CREATE,
+            securityMessage: SecureRules::MSG_PARCOURS_CREATE
+        ),
+        new Patch(
+            security: SecureRules::PARCOURS_EDIT,
+            securityMessage: SecureRules::MSG_PARCOURS_EDIT
+        ),
+        new Delete(
+            security: SecureRules::ADMIN_ONLY,
+            securityMessage: SecureRules::MSG_ADMIN_ONLY
+        )
     ],
     normalizationContext: [
         "groups" => ["quiz:read"]
@@ -125,11 +141,9 @@ class Quiz
 
     public function removeIndicesBonu(Indice $indicesBonus): static
     {
-        if ($this->indicesBonus->removeElement($indicesBonus)) {
+        if ($this->indicesBonus->removeElement($indicesBonus) and $indicesBonus->getQuiz() === $this) {
             // set the owning side to null (unless already changed)
-            if ($indicesBonus->getQuiz() === $this) {
-                $indicesBonus->setQuiz(null);
-            }
+            $indicesBonus->setQuiz(null);
         }
 
         return $this;
@@ -155,11 +169,9 @@ class Quiz
 
     public function removeReponse(Reponse $reponse): static
     {
-        if ($this->reponses->removeElement($reponse)) {
+        if ($this->reponses->removeElement($reponse) and $reponse->getQuiz() === $this) {
             // set the owning side to null (unless already changed)
-            if ($reponse->getQuiz() === $this) {
-                $reponse->setQuiz(null);
-            }
+            $reponse->setQuiz(null);
         }
 
         return $this;
