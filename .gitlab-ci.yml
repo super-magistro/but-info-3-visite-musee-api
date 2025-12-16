@@ -88,7 +88,7 @@ deploy:
 # Run the test of the project
 test:
   stage: test
-  image: $HARBOR_REGISTRY/$HARBOR_NAMESPACE/$HARBOR_APPNAME:latest
+  image: $HARBOR_REGISTRY/$HARBOR_NAMESPACE/sfapi:$CI_COMMIT_SHA
   tags : 
     - docker 
   script:
