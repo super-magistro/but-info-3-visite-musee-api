@@ -15,6 +15,7 @@ RUN groupadd -r nginx_user && useradd -r -g nginx_user -m nginx_user
 RUN mkdir -p /app \
     && mkdir -p /var/cache/nginx /var/log/nginx /usr/share/nginx/html/bundles /var/run/nginx \
     && chown -R nginx_user:nginx_user /var/cache/nginx /var/log/nginx /var/run/nginx /usr/share/nginx/html/bundles
+RUN touch /var/run/nginx.pid && chown -R nginx_user:nginx_user /var/run/nginx.pid
 
 COPY ./build/nginx/conf/default_prod.conf /etc/nginx/conf.d/default.conf
 
