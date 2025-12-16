@@ -95,6 +95,7 @@ test:
   tags: 
     - docker
   script:
+    - cd sfapi
     - ls -al
     - composer install --no-interaction
     - pecl install xdebug && docker-php-ext-enable xdebug
