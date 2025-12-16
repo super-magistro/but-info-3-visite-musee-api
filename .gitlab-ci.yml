@@ -1,5 +1,4 @@
 stages:
-   - docker
    - build
    - deploy
    - test
@@ -16,17 +15,6 @@ variables:
 .kube-context:
   before_script:
   - if [ -n "$KUBE_CONTEXT" ]; then kubectl config use-context "$KUBE_CONTEXT"; fi
-
-# To connect to docker without build or deploy
-docker-connexion:
-  stage: docker
-  tags : 
-    - docker 
-  script:
-    - docker login -u $HARBOR_USER -p $HARBOR_TOKEN $HARBOR_REGISTRY/$HARBOR_NAMESPACE
-    - docker info
-  only:
-    - dev
 
 # Build the database image
 build-database:
@@ -101,16 +89,18 @@ deploy:
 test:
   stage: test
   image: $HARBOR_REGISTRY/$HARBOR_NAMESPACE/sfapi:latest
-  tags : 
-    - docker 
+  tags: 
+    - docker
+  before_script:
+    - docker login -u $HARBOR_USER -p $HARBOR_TOKEN $HARBOR_REGISTRY/$HARBOR_NAMESPACE
   script:
     - pwd
     - pecl install xdebug && docker-php-ext-enable xdebug
     - php -d xdebug.mode=coverage bin/phpunit --coverage-xml /coverage
   artifacts:
     paths:
-    - coverage/
-    expire_in: 1h 
+      - coverage/
+    expire_in: 1h
   only:
     - dev
     - main
