@@ -13,7 +13,6 @@ use App\Entity\ParcoursScenarise;
 use App\Entity\Quiz;
 use App\Entity\Reponse;
 use App\Entity\Salle;
-use App\Entity\User;
 use App\Factory\ApiTokenFactory;
 use App\Factory\UserFactory;
 use Doctrine\Bundle\FixturesBundle\Fixture;
@@ -23,35 +22,35 @@ class AppFixtures extends Fixture
 {
     public function load(ObjectManager $manager): void
     {
-        // On orchestre les appels ici
+        // Orchestrate calls here
         $salles = $this->loadInfrastructure($manager);
         $images = $this->loadImages($manager);
 
-        // On charge le quiz en premier car les anecdotes en ont besoin
+        // Load the quiz first because anecdotes need it
         $quiz = $this->loadQuizAndIndices($manager, $images);
 
-        // On charge les chaînes de contenus
+        // Load content chains
         $chainesContenus = $this->loadContenus($manager, $images);
 
-        // On charge les anecdotes (qui lient quiz et contenus)
+        // Load anecdotes (which link quizzes and content)
         $anecdotes = $this->loadAnecdotes($manager, $chainesContenus, $quiz);
 
-        // On finit par le parcours (qui lie salles et anecdotes)
+        // Finish with the path (which links rooms and anecdotes)
         $this->loadParcoursEtapes($manager, $salles, $anecdotes);
 
-        // Gestion des utilisateurs à part
-        $this->loadUsersAndTokens($manager);
+        // Manage users separately using Factories
+        $this->loadUsersAndTokens();
 
         $manager->flush();
     }
 
     /**
-     * Crée les Niveaux et les Salles.
-     * @return array<string, Salle> Retourne les salles indexées pour usage ultérieur
+     * Creates Levels and Rooms.
+     * @return array<string, Salle> Returns indexed rooms for later use
      */
     private function loadInfrastructure(ObjectManager $manager): array
     {
-        // Niveaux
+        // Levels
         $niveauRDC = new Niveau();
         $niveauRDC->setNom("Rez-de-chaussée");
         $manager->persist($niveauRDC);
@@ -60,7 +59,7 @@ class AppFixtures extends Fixture
         $niveau1->setNom("1er étage");
         $manager->persist($niveau1);
 
-        // Salles
+        // Rooms
         $salleS1 = (new Salle())->setNom("Hall")->setNiveau($niveauRDC);
         $manager->persist($salleS1);
 
@@ -78,7 +77,7 @@ class AppFixtures extends Fixture
     }
 
     /**
-     * Crée les Images.
+     * Creates Images.
      * @return array<string, Image>
      */
     private function loadImages(ObjectManager $manager): array
@@ -92,17 +91,17 @@ class AppFixtures extends Fixture
         $manager->persist($imageC7);
 
         return [
-            'C10' => $imageC10, // Empreinte
-            'C7'  => $imageC7,  // Gant
+            'C10' => $imageC10, // Footprint
+            'C7'  => $imageC7,  // Glove
         ];
     }
 
     /**
-     * Crée les Indices, le Quiz et les Réponses.
+     * Creates Clues, Quiz, and Answers.
      */
     private function loadQuizAndIndices(ObjectManager $manager, array $images): Quiz
     {
-        // 1. Contenus des indices
+        // 1. Content of clues
         $contenuIndice1 = (new Contenu())
             ->setTexte("Trouvés près de Baptiste. Nécessite des mains pour être portés.")
             ->setImage($images['C7']);
@@ -117,7 +116,7 @@ class AppFixtures extends Fixture
             ->setTexte("Souviens-toi, l'ours a des pattes palmées !");
         $manager->persist($contenuBonus);
 
-        // 2. Indices
+        // 2. Clues
         $indice1 = (new Indice())->setTitre("Paire de Gants")->setContenu($contenuIndice1);
         $manager->persist($indice1);
 
@@ -135,7 +134,7 @@ class AppFixtures extends Fixture
             ->addIndicesBonus($indiceBonus);
         $manager->persist($quiz);
 
-        // 4. Réponses
+        // 4. Answers
         $reponsesData = [
             ["Le Loup", false],
             ["L'Ours Hugo", false],
@@ -152,12 +151,12 @@ class AppFixtures extends Fixture
     }
 
     /**
-     * Crée les chaînes de contenus (Hugo, Baptiste, Zarafa).
-     * @return array<string, Contenu> Retourne les têtes de liste (les premiers contenus)
+     * Creates content chains (Hugo, Baptiste, Zarafa).
+     * @return array<string, Contenu> Returns the heads of the lists (the first contents)
      */
     private function loadContenus(ObjectManager $manager, array $images): array
     {
-        // --- Chaîne 3 : Hugo l'Ours (C8 -> C9 -> C10) ---
+        // --- Chain 3: Hugo the Bear (C8 -> C9 -> C10) ---
         $contenu10 = (new Contenu())
             ->setTexte("Regarde l'empreinte du voleur sur ton écran : elle a des doigts fins. Ce n'est pas un ours !")
             ->setImage($images['C10']);
@@ -173,7 +172,7 @@ class AppFixtures extends Fixture
             ->setContenuSuivant($contenu9);
         $manager->persist($contenu8);
 
-        // --- Chaîne 2 : Baptiste l'Orang-outan (C4 -> C5 -> C6 -> C7) ---
+        // --- Chain 2: Baptiste the Orangutan (C4 -> C5 -> C6 -> C7) ---
         $contenu7 = (new Contenu())
             ->setTexte("C'est une paire de GANTS. Prends-la, ça servira de preuve !")
             ->setImage($images['C7']);
@@ -194,7 +193,7 @@ class AppFixtures extends Fixture
             ->setContenuSuivant($contenu5);
         $manager->persist($contenu4);
 
-        // --- Chaîne 1 : Zarafa la Girafe (C1 -> C2 -> C3) ---
+        // --- Chain 1: Zarafa the Giraffe (C1 -> C2 -> C3) ---
         $contenu3 = (new Contenu())
             ->setTexte("Mais là, je ne peux pas bouger. Va voir Baptiste l'Orang-outan, il a vu le voleur passer !");
         $manager->persist($contenu3);
@@ -217,7 +216,7 @@ class AppFixtures extends Fixture
     }
 
     /**
-     * Crée les anecdotes en liant les contenus et le quiz.
+     * Creates anecdotes by linking content and the quiz.
      * @return array<string, Anecdote>
      */
     private function loadAnecdotes(ObjectManager $manager, array $contenus, Quiz $quiz): array
@@ -251,18 +250,18 @@ class AppFixtures extends Fixture
     }
 
     /**
-     * Crée les étapes et le parcours final.
+     * Creates stages and the final path.
      */
     private function loadParcoursEtapes(ObjectManager $manager, array $salles, array $anecdotes): void
     {
-        // Etape 3 (Hugo + Quiz)
+        // Stage 3 (Hugo + Quiz)
         $etape3 = (new Etape())
             ->setOeuvreId(2)
             ->setPremiereAnecdote($anecdotes['A3'])
             ->setSalle($salles['S3']);
         $manager->persist($etape3);
 
-        // Etape 2 (Baptiste)
+        // Stage 2 (Baptiste)
         $etape2 = (new Etape())
             ->setOeuvreId(1)
             ->setPremiereAnecdote($anecdotes['A2'])
@@ -270,7 +269,7 @@ class AppFixtures extends Fixture
             ->setEtapeSuivante($etape3);
         $manager->persist($etape2);
 
-        // Etape 1 (Zarafa)
+        // Stage 1 (Zarafa)
         $etape1 = (new Etape())
             ->setOeuvreId(0)
             ->setPremiereAnecdote($anecdotes['A1'])
@@ -278,7 +277,7 @@ class AppFixtures extends Fixture
             ->setEtapeSuivante($etape2);
         $manager->persist($etape1);
 
-        // Parcours
+        // Path (Scenario)
         $parcours = (new ParcoursScenarise())
             ->setTitre("Enquête au Muséum")
             ->setDescriptionCourte("Aide Zarafa à retrouver Wilson !")
@@ -288,73 +287,59 @@ class AppFixtures extends Fixture
     }
 
     /**
-     * Génère les utilisateurs et les tokens.
+     * Generates users and tokens using Factories.
      */
-    /**
-     * Génère les utilisateurs et les tokens manuellement (sans Factory)
-     */
-    private function loadUsersAndTokens(ObjectManager $manager): void
+    private function loadUsersAndTokens(): void
     {
-        $users = []; // Tableau pour stocker tous les utilisateurs créés
-
         // =====================================================================
-        // 1. CRÉATION DE L'ADMIN (Michel Mouton)
+        // 1. ADMIN CREATION (Michel Mouton)
         // =====================================================================
-        $admin = new User();
-        $admin->setEmail("michel.mouton@groupB.com");
-        $admin->setUsername("VolcanNoir");
-        $admin->setPassword("IDontFeelAtAll"); // Pas de hashage comme demandé
-        $admin->setRoles(['ROLE_ADMIN']); // On lui donne le rôle Admin
-        $manager->persist($admin);
-
-        $users[] = $admin; // On l'ajoute à la liste des users potentiels pour les tokens random
-
-        // On lui crée un TOKEN SPÉCIAL ADMIN (pour pouvoir tout tester facilement)
-        $adminToken = new ApiToken('TCP_ADMIN_'); // Token fixe : TCP_ADMIN_...
-        $adminToken->setOwnedBy($admin);
-        $adminToken->setScopes([
-            // Il a besoin de ce scope pour accéder aux routes ADMIN_ONLY
-            ApiToken::SCOPE_ADMIN,
-            ApiToken::SCOPE_USER_EDIT,
-            ApiToken::SCOPE_PARCOURS_CREATE,
-            ApiToken::SCOPE_PARCOURS_EDIT
+        $admin = UserFactory::createOne([
+            'email' => 'michel.mouton@groupB.com',
+            'username' => 'VolcanNoir',
+            'password' => 'IDontFeelAtAll', // No hashing as requested
+            'roles' => ['ROLE_ADMIN']
         ]);
-        $manager->persist($adminToken);
 
-
-        // =====================================================================
-        // 2. CRÉATION DE 29 UTILISATEURS LAMBDA
-        // =====================================================================
-        for ($i = 1; $i <= 29; $i++) {
-            $user = new User();
-            $user->setEmail("user{$i}@groupB.com");
-            $user->setUsername("User{$i}");
-            $user->setPassword("password");
-            // Roles par défaut = ROLE_USER
-
-            $manager->persist($user);
-            $users[] = $user; // Ajout au tableau
-        }
-
-        // =====================================================================
-        // 3. CRÉATION DE 30 TOKENS ALÉATOIRES
-        // =====================================================================
-        // Correspond à : ApiTokenFactory::createMany(30, ...)
-        for ($i = 0; $i < 30; $i++) {
-            $token = new ApiToken();
-
-            // 'ownedBy' => UserFactory::random()
-            // On prend un utilisateur au hasard dans le tableau $users
-            $randomUser = $users[array_rand($users)];
-            $token->setOwnedBy($randomUser);
-
-            // 'scopes' => [...]
-            $token->setScopes([
+        // Create a SPECIAL ADMIN TOKEN
+        ApiTokenFactory::createOne([
+            'token' => 'TCP_ADMIN_',
+            'ownedBy' => $admin,
+            'scopes' => [
+                ApiToken::SCOPE_ADMIN,
                 ApiToken::SCOPE_USER_EDIT,
-                ApiToken::SCOPE_PARCOURS_CREATE
-            ]);
+                ApiToken::SCOPE_PARCOURS_CREATE,
+                ApiToken::SCOPE_PARCOURS_EDIT
+            ]
+        ]);
 
-            $manager->persist($token);
-        }
+        // =====================================================================
+        // 2. CREATION OF 29 REGULAR USERS
+        // =====================================================================
+        // Uses the factory logic to generate user1...user29
+        UserFactory::createMany(29, function(int $i) {
+            return [
+                'email' => "user{$i}@groupB.com",
+                'username' => "User{$i}",
+                'password' => 'password',
+                // Roles are usually empty by default in the Factory (implying ROLE_USER via Entity logic),
+                // but we can enforce it here if needed.
+            ];
+        });
+
+        // =====================================================================
+        // 3. CREATION OF 30 RANDOM TOKENS
+        // =====================================================================
+        // Corresponding to: ApiTokenFactory::createMany(30, ...)
+        // UserFactory::random() picks any user created so far (Admin + the 29 users)
+        ApiTokenFactory::createMany(30, function() {
+            return [
+                'ownedBy' => UserFactory::random(),
+                'scopes' => [
+                    ApiToken::SCOPE_USER_EDIT,
+                    ApiToken::SCOPE_PARCOURS_CREATE
+                ]
+            ];
+        });
     }
 }
