@@ -14,8 +14,9 @@ use App\Security\VoterRules;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
+// ✅ Import vital pour éviter l'erreur "LoaderLoadException"
+use Symfony\Component\Serializer\Annotation\Groups;
 use Symfony\Component\Validator\Constraints as Assert;
-use Symfony\Component\Serializer\Attribute\Groups;
 
 // Configuration API Platform
 #[ApiResource(
@@ -23,7 +24,7 @@ use Symfony\Component\Serializer\Attribute\Groups;
         new Get(),
         new GetCollection(),
         new Post(
-            security: VoterRules::PUBLIC_ACCESS, // Pas de message nécessaire (c'est public)
+            security: VoterRules::PUBLIC_ACCESS,
             validationContext: ['groups' => ['Default', 'user:create']]
         ),
         new Put(
@@ -54,9 +55,9 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     private ?int $id = null;
 
     #[ORM\Column(length: 180)]
-    #[Groups(['user:read'])]
     #[Assert\NotBlank]
     #[Assert\Email]
+    // ✅ CORRECTION : Une seule ligne Groups ici (fusion des droits lecture/écriture)
     #[Groups(['user:read', 'user:write', 'user:create'])]
     private ?string $email = null;
 
@@ -71,14 +72,21 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
      * @var string The hashed password
      */
     #[ORM\Column]
-    #[Groups(['user:write', 'user:create'])]
+    #[Groups(['user:write', 'user:create'])] // Pas de lecture par sécurité
     private ?string $password = null;
 
     #[ORM\Column(length: 255)]
-    #[Groups(['user:read', 'user:write', 'user:create'])]
+    #[Groups(['user:read', 'user:write', 'user:create'])] // ✅ Indispensable pour le test
     private ?string $username = null;
 
+    // Propriété non stockée en BDD pour gérer les tokens
     private ?array $accessTokenScopes = null;
+
+    public function __construct()
+    {
+        // On force le rôle par défaut dès la création de l'objet
+        $this->roles = ['ROLE_USER'];
+    }
 
     public function getId(): ?int
     {
@@ -112,16 +120,14 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
      */
     public function getRoles(): array
     {
-        // Si on est connecté via un Token API avec des scopes précis
+        // Si on est connecté via un Token API, on privilégie les scopes du token
         if (null !== $this->accessTokenScopes) {
-            $roles = $this->accessTokenScopes;
-        } else {
-            // Sinon (connexion classique ou token sans restriction), on donne les rôles stockés en base + FULL USER
-            $roles = $this->roles;
-            $roles[] = 'ROLE_FULL_USER';
+            // On ajoute ROLE_USER pour garantir le minimum syndical
+            return array_unique(array_merge(['ROLE_USER'], $this->accessTokenScopes));
         }
 
-        // guarantee every user at least has ROLE_USER
+        // Sinon comportement standard
+        $roles = $this->roles;
         $roles[] = 'ROLE_USER';
 
         return array_unique($roles);
@@ -152,10 +158,9 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this;
     }
 
-    #[\Deprecated]
     public function eraseCredentials(): void
     {
-        // @deprecated, to be removed when upgrading to Symfony 8
+        // If you store any temporary, sensitive data on the user, clear it here
     }
 
     public function getUsername(): ?string
