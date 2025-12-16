@@ -95,7 +95,7 @@ test:
   tags: 
     - docker
   script:
-    - pwd
+    - docker compose exec sfapi bash
     - composer install --no-interaction
     - pecl install xdebug && docker-php-ext-enable xdebug
     - php -d xdebug.mode=coverage bin/phpunit --coverage-xml /coverage
