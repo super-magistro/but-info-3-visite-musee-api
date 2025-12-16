@@ -91,11 +91,12 @@ deploy:
 # Run the test of the project
 test:
   stage: test
-  image: $HARBOR_REGISTRY/$HARBOR_NAMESPACE/sfapi:latest
+  image: $HARBOR_REGISTRY/$HARBOR_NAMESPACE/sfapi:$CI_COMMIT_SHA
   tags: 
     - docker
   script:
-    - pwd
+    - cd sfapi
+    - ls -al
     - composer install --no-interaction
     - pecl install xdebug && docker-php-ext-enable xdebug
     - php -d xdebug.mode=coverage bin/phpunit --coverage-xml /coverage
