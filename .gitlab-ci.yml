@@ -95,6 +95,7 @@ test:
   tags: 
     - docker
   script:
+    - ls -al
     - composer install --no-interaction
     - pecl install xdebug && docker-php-ext-enable xdebug
     - php -d xdebug.mode=coverage bin/phpunit --coverage-xml /coverage
