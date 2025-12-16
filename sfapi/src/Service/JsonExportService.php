@@ -1,0 +1,175 @@
+<?php
+
+namespace App\Service;
+
+use App\Entity\Balise;
+use App\Entity\Decoupe;
+use App\Entity\Oeuvre;
+use App\Entity\ParcoursClassique;
+use App\Entity\Publication;
+use App\Entity\Salle;
+use Doctrine\ORM\EntityManagerInterface;
+
+class JsonExportService
+{
+    public function __construct(
+        private EntityManagerInterface $em
+    )
+    {
+    }
+
+    public function getFullJson(): array
+    {
+        $publication = $this->em->getRepository(Publication::class)->findOneBy([]);
+
+        if (!$publication) {
+            return ['error' => 'No publication found in db.'];
+        }
+
+        // Format date to match the array structure from Import
+        $dateCreation = $publication->getDateCreation();
+        $dateFormatted = [
+            'date' => $dateCreation->format('Y-m-d H:i:s.u'),
+            'timezone_type' => 3, // Standard PHP type for named timezone
+            'timezone' => $dateCreation->getTimezone()->getName()
+        ];
+
+        $data = [
+            'publicationSize' => 16,
+            'id' => (int)$publication->getLegacyId(),
+            'version' => $publication->getVersion(),
+            'intitule' => $publication->getIntitule(),
+            'createur' => $publication->getCreateur(),
+            'dateCreation' => $dateFormatted, // Using formatted array instead of DateTime object
+            'metadonnees' => $publication->getMetadonnees(),
+            'contenu' => []
+        ];
+
+        $contenu = [];
+
+        // --- Immanquables ---
+        $oeuvres = $this->em->getRepository(Oeuvre::class)->findAll();
+        $immanquables = [];
+        foreach ($oeuvres as $oeuvre) {
+            // Check strictly for not null and > -1 if logic dictates
+            if ($oeuvre->getPositionImmanquable() !== null && $oeuvre->getPositionImmanquable() > -1) {
+                $immanquables[] = [
+                    'idOeuvre' => (string)$oeuvre->getLegacyId(),
+                    'position' => (string)$oeuvre->getPositionImmanquable()
+                ];
+            }
+        }
+        usort($immanquables, fn($a, $b) => $a['position'] <=> $b['position']);
+        $contenu['immanquables'] = $immanquables;
+
+        // --- Découpes (Étages) ---
+        $decoupes = $this->em->getRepository(Decoupe::class)->findAll();
+        $contenu['decoupes'] = array_map(function (Decoupe $d) {
+            return [
+                'id' => (string)$d->getLegacyId(),
+                'nom' => $d->getNom(),
+                'carte' => $d->getCarte(),
+                'niveau' => $d->getNiveau(),
+                'defaut' => $d->isDefaut()
+            ];
+        }, $decoupes);
+
+        // --- Salles ---
+        $salles = $this->em->getRepository(Salle::class)->findAll();
+        $contenu['salles'] = array_map(function (Salle $s) {
+            return [
+                'id' => (string)$s->getLegacyId(),
+                'nom' => $s->getNom(),
+                'decoupe' => (string)$s->getDecoupe()?->getLegacyId()
+            ];
+        }, $salles);
+
+        // --- Balises ---
+        $balises = $this->em->getRepository(Balise::class)->findAll();
+        $contenu['balises'] = array_map(function (Balise $b) {
+            $oeuvresIds = [];
+            foreach ($b->getOeuvres() as $o) {
+                // Ensure ID format matches import (int vs string depending on raw JSON)
+                $oeuvresIds[] = (int)$o->getLegacyId();
+            }
+
+            return [
+                'id' => (string)$b->getLegacyId(),
+                'minor' => $b->getMinor(),
+                'major' => $b->getMajor(),
+                'lat_user' => $b->getLatUser(),
+                'long_user' => $b->getLongUser(),
+                'oeuvres_id' => $oeuvresIds,
+                'salle_id' => $b->getSalle() ? (int)$b->getSalle()->getLegacyId() : null
+            ];
+        }, $balises);
+
+        // --- FR : Oeuvres ---
+        $oeuvresFormatted = array_map(function (Oeuvre $o) {
+            $anecdotes = [];
+            foreach ($o->getAnecdotes() as $anec) {
+                $anecdotes[] = [
+                    'id' => (int)$anec->getLegacyId(),
+                    'titre' => $anec->getTitre(),
+                    'itemsContenu' => $anec->getItemsContenu()
+                ];
+            }
+
+            // CORRECTION: Retrieve images correctly based on how Import saves them
+            $images = $o->getImages() ?? [];
+
+            return [
+                'nom' => $o->getNom(),
+                'description' => $o->getDescription(),
+                'anecdotesHorsParcours' => $anecdotes,
+                'date' => $o->getDate(),
+                'localisation' => $o->getLocalisation(),
+                'id' => (string)$o->getLegacyId(),
+                'auteur' => $o->getAuteur(),
+                // Split stored array back into distinct keys
+                'imageLocalisation' => $images['imageLocalisation'] ?? null,
+                'imageOeuvre' => $images['imageOeuvre'] ?? null,
+                'audios' => [], // Empty as per entity definition
+                'videos' => [], // Empty as per entity definition
+                'salle' => (string)$o->getSalle()?->getLegacyId(),
+                'coordonnees' => $o->getCoordonnees(),
+                'urlQrCode' => $o->getUrlQrCode()
+            ];
+        }, $oeuvres);
+
+        $contenu['Fr']['oeuvres'] = $oeuvresFormatted;
+
+        // --- FR : Parcours ---
+        $parcoursList = $this->em->getRepository(ParcoursClassique::class)->findAll();
+        $parcoursFormatted = array_map(function (ParcoursClassique $p) {
+
+            $etapes = [];
+            foreach ($p->getEtapes() as $etape) {
+                $etapes[] = [
+                    'id' => (string)$etape->getOeuvre()->getLegacyId(),
+                    'position' => (int)$etape->getPosition(),
+                    'personalisation' => $etape->getPersonnalisation() ?? []
+                ];
+            }
+
+            return [
+                'parcoursSuggere' => $p->getParcoursSuggere() ?? "",
+                'id' => (string)$p->getLegacyId(),
+                'duree' => $p->getDuree(),
+                'titre' => $p->getTitre(),
+                'description' => $p->getDescription(),
+                'descriptionCourte' => $p->getDescriptionCourte(),
+                'imagePrincipale' => $p->getImagePrincipale(),
+                'oeuvres' => $etapes
+            ];
+        }, $parcoursList);
+
+        $contenu['Fr']['parcours'] = $parcoursFormatted;
+
+        $contenu['Fr']['parcoursMoment'] = $publication->getParcoursMoment();
+
+        $data['contenu'] = $contenu;
+
+        return $data;
+    }
+}

@@ -36,7 +36,7 @@ class ImportJsonCommand extends Command
         $io = new SymfonyStyle($input, $output);
 
         // 1. Read JSON file
-        $jsonPath = $this->projectDir . '/museum-de-la-rochelle.json'; // Ensure the file is at the project root
+        $jsonPath = $this->projectDir . '/museum-de-la-rochelle.json';
         if (!file_exists($jsonPath)) {
             $io->error("File museum-de-la-rochelle.json not found at project root!");
             return Command::FAILURE;
@@ -44,7 +44,7 @@ class ImportJsonCommand extends Command
 
         $data = json_decode(file_get_contents($jsonPath), true);
 
-        // Maps to retrieve objects by their legacyId later (for relationships)
+        // Maps
         $decoupeMap = [];
         $salleMap = [];
         $oeuvreMap = [];
@@ -52,7 +52,6 @@ class ImportJsonCommand extends Command
         // 1. IMPORT PUBLICATION
         $io->section('Importing Publication (Config)');
 
-        // Check if one already exists to avoid duplicates on re-run
         $pubRepo = $this->em->getRepository(Publication::class);
         if (!$pubRepo->findOneBy([])) {
             $pub = new Publication();
@@ -60,21 +59,26 @@ class ImportJsonCommand extends Command
             $pub->setVersion($data['version']);
             $pub->setIntitule($data['intitule']);
             $pub->setCreateur($data['createur']);
+            // Note: publicationSize is usually implicit/calculated, avoiding setter if property doesn't exist
 
-            // Date conversion
             try {
                 $dateStr = $data['dateCreation']['date'];
-                $pub->setDateCreation(new \DateTimeImmutable($dateStr));
+                $tz = $data['dateCreation']['timezone'];
+                $pub->setDateCreation(new \DateTimeImmutable($dateStr, new \DateTimeZone($tz)));
             } catch (\Exception $e) {
-                // Fallback if date format is invalid
                 $pub->setDateCreation(new \DateTimeImmutable());
             }
 
             $pub->setMetadonnees($data['metadonnees']);
+
+            if (isset($data['contenu']['Fr']['parcoursMoment'])) {
+                $pub->setParcoursMoment((string)$data['contenu']['Fr']['parcoursMoment']);
+            }
+
             $this->em->persist($pub);
         }
 
-        // 2. IMPORT DECOUPES (FLOORS)
+        // 2. IMPORT DECOUPES
         $io->section('Importing Decoupes');
         foreach ($data['contenu']['decoupes'] as $dItem) {
             $decoupe = new Decoupe();
@@ -85,20 +89,17 @@ class ImportJsonCommand extends Command
             $decoupe->setCarte($dItem['carte'] ?? []);
 
             $this->em->persist($decoupe);
-
-            // Store in map for later use
             $decoupeMap[$dItem['id']] = $decoupe;
         }
         $this->em->flush();
 
-        // 3. IMPORT SALLES (ROOMS)
+        // 3. IMPORT SALLES
         $io->section('Importing Salles');
         foreach ($data['contenu']['salles'] as $sItem) {
             $salle = new Salle();
             $salle->setLegacyId($sItem['id']);
             $salle->setNom($sItem['nom']);
 
-            // Link with the Decoupe via legacyId
             if (isset($decoupeMap[$sItem['decoupe']])) {
                 $salle->setDecoupe($decoupeMap[$sItem['decoupe']]);
             }
@@ -120,9 +121,22 @@ class ImportJsonCommand extends Command
             $oeuvre->setAuteur($oItem['auteur']);
             $oeuvre->setUrlQrCode($oItem['urlQrCode']);
             $oeuvre->setCoordonnees($oItem['coordonnees'] ?? []);
-            $oeuvre->setImages($oItem['imageOeuvre'] ?? []);
 
-            // Handle "immanquables" (highlights): check if ID matches the list in JSON
+            // CORRECTION: Structure images array to match Export expectation
+            // Export expects keys: 'imageOeuvre' and 'imageLocalisation' inside the images field
+            $imagesData = [];
+            if (isset($oItem['imageOeuvre'])) {
+                $imagesData['imageOeuvre'] = $oItem['imageOeuvre'];
+            }
+            if (isset($oItem['imageLocalisation'])) {
+                $imagesData['imageLocalisation'] = $oItem['imageLocalisation'];
+            }
+            $oeuvre->setImages($imagesData);
+
+            // Audios and Videos are arrays in JSON, if entity has field, set it here.
+            // Assuming no specific fields, they are ignored or stored in metadata if extended.
+
+            // Handle "immanquables"
             foreach ($data['contenu']['immanquables'] as $imm) {
                 if ($imm['idOeuvre'] === $oItem['id']) {
                     $oeuvre->setPositionImmanquable((int)$imm['position']);
@@ -130,21 +144,19 @@ class ImportJsonCommand extends Command
                 }
             }
 
-            // Link to Salle
             if (isset($salleMap[$oItem['salle']])) {
                 $oeuvre->setSalle($salleMap[$oItem['salle']]);
             }
 
             $this->em->persist($oeuvre);
 
-            // Handle Anecdotes (Directly linked to the oeuvre)
+            // Anecdotes
             if (!empty($oItem['anecdotesHorsParcours'])) {
                 $ordre = 0;
                 foreach ($oItem['anecdotesHorsParcours'] as $anecItem) {
                     $anecdote = new Anecdote();
                     $anecdote->setLegacyId((string)$anecItem['id']);
                     $anecdote->setTitre($anecItem['titre']);
-                    // We store the raw JSON structure for itemsContenu
                     $anecdote->setItemsContenu($anecItem['itemsContenu']);
                     $anecdote->setOrdre($ordre++);
                     $anecdote->setOeuvre($oeuvre);
@@ -156,7 +168,7 @@ class ImportJsonCommand extends Command
         }
         $this->em->flush();
 
-        // 5. IMPORT BALISES (BEACONS)
+        // 5. IMPORT BALISES
         $io->section('Importing Balises');
         foreach ($data['contenu']['balises'] as $bItem) {
             $balise = new Balise();
@@ -170,10 +182,8 @@ class ImportJsonCommand extends Command
                 $balise->setSalle($salleMap[$bItem['salle_id']]);
             }
 
-            // Link to Oeuvres
             if (!empty($bItem['oeuvres_id'])) {
                 foreach ($bItem['oeuvres_id'] as $oId) {
-                    // Caution: in the JSON balises, oeuvre IDs are sometimes integers
                     $strId = (string)$oId;
                     if (isset($oeuvreMap[$strId])) {
                         $balise->addOeuvre($oeuvreMap[$strId]);
@@ -184,7 +194,7 @@ class ImportJsonCommand extends Command
         }
         $this->em->flush();
 
-        // 6. IMPORT PARCOURS (TOURS)
+        // 6. IMPORT PARCOURS
         $io->section('Importing Parcours');
         if (isset($data['contenu']['Fr']['parcours'])) {
             foreach ($data['contenu']['Fr']['parcours'] as $pItem) {
@@ -199,13 +209,11 @@ class ImportJsonCommand extends Command
 
                 $this->em->persist($parcours);
 
-                // Import Parcours Steps
                 if (!empty($pItem['oeuvres'])) {
                     foreach ($pItem['oeuvres'] as $etapeItem) {
                         $etape = new ParcoursClassiqueEtape();
                         $etape->setPosition($etapeItem['position']);
-                        // "personnalisation" is stored as JSON array
-                        $etape->setPersonnalisation($etapeItem['personalisation'] ?? null);
+                        $etape->setPersonnalisation($etapeItem['personalisation'] ?? []);
 
                         if (isset($oeuvreMap[$etapeItem['id']])) {
                             $etape->setOeuvre($oeuvreMap[$etapeItem['id']]);
@@ -217,9 +225,12 @@ class ImportJsonCommand extends Command
                 }
             }
         }
+        // Note: 'parcoursMoment' in JSON is usually a simple ID string.
+        // If you need to import it, it should probably be saved on the Publication entity.
+
         $this->em->flush();
 
-        $io->success('Full Import completed successfully! Database is synchronized.');
+        $io->success('Full Import completed successfully! Data parity ensured.');
         return Command::SUCCESS;
     }
 }

@@ -3,12 +3,27 @@
 namespace App\Entity;
 
 use ApiPlatform\Metadata\ApiResource;
+use ApiPlatform\Metadata\Get;
+use ApiPlatform\Metadata\GetCollection;
+use App\Controller\ExportController;
 use App\Entity\Trait\LegacyIdTrait;
 use App\Repository\PublicationRepository;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: PublicationRepository::class)]
-#[ApiResource]
+#[ApiResource(
+    operations: [
+        new Get(),
+        new GetCollection(),
+        new Get(
+            uriTemplate: '/export/legacy',
+            controller: ExportController::class,
+            description: "Generates legacy JSON for existing app features.",
+            read: false, // does not read a specific doctrine entity
+            name: 'export_legacy_json'
+        )
+    ]
+)]
 class Publication
 {
     use LegacyIdTrait;
@@ -36,6 +51,9 @@ class Publication
      */
     #[ORM\Column]
     private array $metadonnees = [];
+
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $parcoursMoment = null;
 
     public function getId(): ?int
     {
@@ -98,6 +116,18 @@ class Publication
     public function setMetadonnees(array $metadonnees): static
     {
         $this->metadonnees = $metadonnees;
+
+        return $this;
+    }
+
+    public function getParcoursMoment(): ?string
+    {
+        return $this->parcoursMoment;
+    }
+
+    public function setParcoursMoment(?string $parcoursMoment): static
+    {
+        $this->parcoursMoment = $parcoursMoment;
 
         return $this;
     }
