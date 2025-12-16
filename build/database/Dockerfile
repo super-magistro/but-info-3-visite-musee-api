@@ -1,4 +1,4 @@
-FROM forge-registry.iut-larochelle.fr/mariadb/mariadb-10.10.2@sha256:5877c7818cac6a63811720f92e7d4e3ad695ee55e6f0b4da87abe788a0b8619f
+FROM forge-registry.iut-larochelle.fr/mariadb/mariadb-10.10.2
 
 LABEL Maintainer="Jamal Malki <jmalki@univ-lr.fr>"
 LABEL Vendor="Jamal Malki"

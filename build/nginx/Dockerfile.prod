@@ -8,14 +8,20 @@ RUN bin/console assets:install public
 
 RUN chmod -R a+r /app/sfapi/public/bundles
 
-FROM forge-registry.iut-larochelle.fr/nginx/nginx-1.23.3@sha256:b3eb4dd6c55e845e65442cb781ef71355132cc517772190175b5e5160d3e99e7
+FROM forge-registry.iut-larochelle.fr/nginx/nginx-1.23.3
+
+RUN addgroup --system nginxgroup && adduser --system nginxuser && adduser nginxuser nginxgroup
 
 RUN mkdir -p /app
 
-COPY ./build/nginx/conf/default.conf /etc/nginx/conf.d/default.conf
+COPY ./build/nginx/conf/default_prod.conf /etc/nginx/conf.d/default.conf
 
 COPY --from=assets_builder /app/sfapi/public/bundles /usr/share/nginx/html/bundles
 
-RUN chown -R nginx:nginx /usr/share/nginx/html/bundles
+RUN chown -R nginxuser:nginxgroup /usr/share/nginx/html/bundles
+
+EXPOSE 80 443
+
+USER nginxuser
 
 CMD ["nginx", "-g", "daemon off;"]

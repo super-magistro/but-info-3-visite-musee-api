@@ -1,8 +1,8 @@
 stages:
    - build
+   - deploy
 #  - test
    - build-sonar
-   - deploy
 
 variables:  
   SONAR_USER_HOME: "${CI_PROJECT_DIR}/.sonar"  # Defines the location of the analysis task cache
@@ -11,6 +11,7 @@ variables:
   KUBECTL: "kubectl --insecure-skip-tls-verify" 
   K8S_NAMESPACE: ns-sae5-y21 # The namespace in kubernetes
 
+# Use the context for Kube
 .kube-context:
   before_script:
   - if [ -n "$KUBE_CONTEXT" ]; then kubectl config use-context "$KUBE_CONTEXT"; fi
@@ -53,7 +54,7 @@ build-sfapi:
     - docker login -u $HARBOR_USER -p $HARBOR_TOKEN $HARBOR_REGISTRY/$HARBOR_NAMESPACE
     - docker info
   script:
-    - docker build -t $HARBOR_REGISTRY/$HARBOR_NAMESPACE/sfapi:$CI_COMMIT_SHA -f ./build/sfapi/Dockerfile .
+    - docker build -t $HARBOR_REGISTRY/$HARBOR_NAMESPACE/sfapi:$CI_COMMIT_SHA -f ./build/sfapi/Dockerfile.prod  .
     - docker push $HARBOR_REGISTRY/$HARBOR_NAMESPACE/sfapi:$CI_COMMIT_SHA
   only:
     - main
@@ -75,8 +76,7 @@ deploy:
     - $KUBECTL delete --ignore-not-found=true secret gitlab-auth --namespace=$K8S_NAMESPACE
     - $KUBECTL create secret docker-registry gitlab-auth --docker-server=$HARBOR_REGISTRY --docker-username=$HARBOR_USER --docker-password=$HARBOR_TOKEN --namespace=$K8S_NAMESPACE
     - $KUBECTL delete --ignore-not-found=true secret mysql-credentials --namespace=$K8S_NAMESPACE
-    # Crée le secret générique pour les identifiants de BDD (variables stockées dans GitLab CI)
-    - $KUBECTL create secret generic mysql-credentials --from-literal=MYSQL_DATABASE="$DATABASE_NAME" --from-literal=MYSQL_USER="$DATABASE_USER" --from-literal=MYSQL_PASSWORD="$DATABASE_USER_PASSWORD" --from-literal=MYSQL_ROOT_PASSWORD="$DATABASE_ROOT_PASSWORD" --namespace=$K8S_NAMESPACE   
+    - $KUBECTL create secret generic mysql-credentials --from-literal=MYSQL_DATABASE="$DATABASE_NAME" --from-literal=MYSQL_USER="$DATABASE_USER" --from-literal=MYSQL_PASSWORD="$DATABASE_USER_PASSWORD" --from-literal=MYSQL_ROOT_PASSWORD="$DATABASE_ROOT_PASSWORD" --namespace=$K8S_NAMESPACE
     - cat k8s/deploymentDatabase.yml | envsubst | $KUBECTL apply -f -
     - cat k8s/deploymentApi.yml | envsubst | $KUBECTL apply -f -
     - cat k8s/deploymentNginx.yml | envsubst | $KUBECTL apply -f -
@@ -85,7 +85,7 @@ deploy:
   only:
     - main
 
-
+# Run the test of the project
 #test:
 #  stage: test
 #  image: $HARBOR_REGISTRY/$HARBOR_NAMESPACE/$HARBOR_APPNAME:$CI_COMMIT_SHA
@@ -119,5 +119,5 @@ build-sonar:
     - sonar-scanner -Dsonar.host.url="${SONAR_HOST_URL}"
   allow_failure: true
   rules:
-    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
-    - if: $CI_COMMIT_BRANCH == 'main'
+    - if: $CI_COMMIT_BRANCH == 'dev'
+    - if: $CI_COMMIT_BRANCH == 'main' # To test
