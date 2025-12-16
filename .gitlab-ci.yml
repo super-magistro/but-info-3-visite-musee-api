@@ -102,7 +102,7 @@ test:
     - coverage/
     expire_in: 1h 
   only:
-    - main
+    - dev
 
 # Scan the code of the project to have a quality check
 build-sonar:
