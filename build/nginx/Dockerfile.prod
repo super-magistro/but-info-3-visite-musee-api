@@ -13,6 +13,8 @@ FROM forge-registry.iut-larochelle.fr/nginx/nginx-1.23.3
 RUN groupadd -r nginx_user && useradd -r -g nginx_user -m nginx_user
 
 RUN mkdir -p /app
+RUN mkdir -p /var/cache/nginx /var/log/nginx /usr/share/nginx/html/bundles \
+    && chown -R nginx_user:nginx_user /var/cache/nginx /var/log/nginx /usr/share/nginx/html/bundles
 
 COPY ./build/nginx/conf/default_prod.conf /etc/nginx/conf.d/default.conf
 
