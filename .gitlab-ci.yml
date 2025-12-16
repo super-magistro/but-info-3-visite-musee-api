@@ -1,7 +1,7 @@
 stages:
    - build
    - deploy
-#  - test
+   - test
    - build-sonar
 
 variables:  
@@ -86,20 +86,24 @@ deploy:
     - main
 
 # Run the test of the project
-#test:
-#  stage: test
-#  image: $HARBOR_REGISTRY/$HARBOR_NAMESPACE/$HARBOR_APPNAME:$CI_COMMIT_SHA
-#  tags : 
-#    - docker 
-#  script:
-#    - docker compose up --build
-#    - docker compose exec sfapi bash
-#    - cd sfapi
-#    - bin/phpunit --coverage-text
-#  artifacts:
-#    paths:
-#    - coverage/
-#    expire_in: 1h 
+test:
+  stage: test
+  image: $HARBOR_REGISTRY/$HARBOR_NAMESPACE/$HARBOR_APPNAME:latest
+  tags : 
+    - docker 
+  script:
+    - docker compose up --build
+    - docker compose exec sfapi bash
+    - cd sfapi
+    - pecl install xdebug && docker-php-ext-enable xdebug
+    - php -d xdebug.mode=coverage bin/phpunit --coverage-xml /coverage
+  artifacts:
+    paths:
+    - coverage/
+    expire_in: 1h 
+  only:
+    - dev
+    - main
 
 # Scan the code of the project to have a quality check
 build-sonar:
