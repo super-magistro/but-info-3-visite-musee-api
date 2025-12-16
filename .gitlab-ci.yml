@@ -28,6 +28,7 @@ build-database:
     - docker build -t $HARBOR_REGISTRY/$HARBOR_NAMESPACE/database:$CI_COMMIT_SHA -f ./build/database/Dockerfile .
     - docker push $HARBOR_REGISTRY/$HARBOR_NAMESPACE/database:$CI_COMMIT_SHA
   only:
+    - dev
     - main
 
 # Build the nginx image
@@ -43,6 +44,7 @@ build-nginx:
     - docker build --build-arg SFAPI_BUILDER_IMAGE=$HARBOR_REGISTRY/$HARBOR_NAMESPACE/sfapi:$CI_COMMIT_SHA -t $HARBOR_REGISTRY/$HARBOR_NAMESPACE/nginx:$CI_COMMIT_SHA -f ./build/nginx/Dockerfile.prod .
     - docker push $HARBOR_REGISTRY/$HARBOR_NAMESPACE/nginx:$CI_COMMIT_SHA
   only:
+    - dev
     - main
 
 # Build the symfony/Api-platform image
@@ -57,6 +59,7 @@ build-sfapi:
     - docker build -t $HARBOR_REGISTRY/$HARBOR_NAMESPACE/sfapi:$CI_COMMIT_SHA -f ./build/sfapi/Dockerfile.prod  .
     - docker push $HARBOR_REGISTRY/$HARBOR_NAMESPACE/sfapi:$CI_COMMIT_SHA
   only:
+    - dev
     - main
 
 # Deploy the 3 images into kubernetes + services and ingress to access the api with an url
@@ -89,15 +92,17 @@ deploy:
 test:
   stage: test
   image: $HARBOR_REGISTRY/$HARBOR_NAMESPACE/sfapi:$CI_COMMIT_SHA
-  tags : 
-    - docker 
+  tags: 
+    - docker
   script:
+    - pwd
+    - composer install --no-interaction
     - pecl install xdebug && docker-php-ext-enable xdebug
     - php -d xdebug.mode=coverage bin/phpunit --coverage-xml /coverage
   artifacts:
     paths:
-    - coverage/
-    expire_in: 1h 
+      - coverage/
+    expire_in: 1h
   only:
     - dev
     - main
