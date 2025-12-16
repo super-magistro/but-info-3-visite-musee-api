@@ -13,6 +13,7 @@ use App\Entity\ParcoursScenarise;
 use App\Entity\Quiz;
 use App\Entity\Reponse;
 use App\Entity\Salle;
+use App\Entity\User;
 use App\Factory\ApiTokenFactory;
 use App\Factory\UserFactory;
 use Doctrine\Bundle\FixturesBundle\Fixture;
@@ -39,7 +40,7 @@ class AppFixtures extends Fixture
         $this->loadParcoursEtapes($manager, $salles, $anecdotes);
 
         // Gestion des utilisateurs à part
-        $this->loadUsersAndTokens();
+        $this->loadUsersAndTokens($manager);
 
         $manager->flush();
     }
@@ -289,23 +290,71 @@ class AppFixtures extends Fixture
     /**
      * Génère les utilisateurs et les tokens.
      */
-    private function loadUsersAndTokens(): void
+    /**
+     * Génère les utilisateurs et les tokens manuellement (sans Factory)
+     */
+    private function loadUsersAndTokens(ObjectManager $manager): void
     {
-        UserFactory::createOne([
-            "email" => "michel.mouton@groupB.com",
-            "password" => "IDontFeelAtAll",
-            "username" => "VolcanNoir"
-        ]);
-        UserFactory::createMany(29);
+        $users = []; // Tableau pour stocker tous les utilisateurs créés
 
-        ApiTokenFactory::createMany(30, function() {
-            return [
-                'ownedBy' => UserFactory::random(),
-                'scopes' => [
-                    ApiToken::SCOPE_USER_EDIT,
-                    ApiToken::SCOPE_PARCOURS_CREATE
-                ]
-            ];
-        });
+        // =====================================================================
+        // 1. CRÉATION DE L'ADMIN (Michel Mouton)
+        // =====================================================================
+        $admin = new User();
+        $admin->setEmail("michel.mouton@groupB.com");
+        $admin->setUsername("VolcanNoir");
+        $admin->setPassword("IDontFeelAtAll"); // Pas de hashage comme demandé
+        $admin->setRoles(['ROLE_ADMIN']); // On lui donne le rôle Admin
+        $manager->persist($admin);
+
+        $users[] = $admin; // On l'ajoute à la liste des users potentiels pour les tokens random
+
+        // On lui crée un TOKEN SPÉCIAL ADMIN (pour pouvoir tout tester facilement)
+        $adminToken = new ApiToken('TCP_ADMIN_'); // Token fixe : TCP_ADMIN_...
+        $adminToken->setOwnedBy($admin);
+        $adminToken->setScopes([
+            // Il a besoin de ce scope pour accéder aux routes ADMIN_ONLY
+            ApiToken::SCOPE_ADMIN,
+            ApiToken::SCOPE_USER_EDIT,
+            ApiToken::SCOPE_PARCOURS_CREATE,
+            ApiToken::SCOPE_PARCOURS_EDIT
+        ]);
+        $manager->persist($adminToken);
+
+
+        // =====================================================================
+        // 2. CRÉATION DE 29 UTILISATEURS LAMBDA
+        // =====================================================================
+        for ($i = 1; $i <= 29; $i++) {
+            $user = new User();
+            $user->setEmail("user{$i}@groupB.com");
+            $user->setUsername("User{$i}");
+            $user->setPassword("password");
+            // Roles par défaut = ROLE_USER
+
+            $manager->persist($user);
+            $users[] = $user; // Ajout au tableau
+        }
+
+        // =====================================================================
+        // 3. CRÉATION DE 30 TOKENS ALÉATOIRES
+        // =====================================================================
+        // Correspond à : ApiTokenFactory::createMany(30, ...)
+        for ($i = 0; $i < 30; $i++) {
+            $token = new ApiToken();
+
+            // 'ownedBy' => UserFactory::random()
+            // On prend un utilisateur au hasard dans le tableau $users
+            $randomUser = $users[array_rand($users)];
+            $token->setOwnedBy($randomUser);
+
+            // 'scopes' => [...]
+            $token->setScopes([
+                ApiToken::SCOPE_USER_EDIT,
+                ApiToken::SCOPE_PARCOURS_CREATE
+            ]);
+
+            $manager->persist($token);
+        }
     }
 }
