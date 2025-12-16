@@ -22,7 +22,11 @@ security:
             access_token:
                 token_handler: App\Security\ApiTokenHandler
     role_hierarchy:
-        ROLE_FULL_USER: [ ROLE_USER_EDIT, ROLE_PARCOURS_CREATE, ROLE_PARCOURS_EDIT ]
+        ROLE_ADMIN:
+            - ROLE_USER
+            - ROLE_USER_EDIT
+            - ROLE_PARCOURS_CREATE
+            - ROLE_PARCOURS_EDIT
 
             # activate different ways to authenticate
             # https://symfony.com/doc/current/security.html#the-firewall

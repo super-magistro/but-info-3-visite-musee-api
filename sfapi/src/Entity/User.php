@@ -10,11 +10,12 @@ use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\Put;
 use App\Repository\UserRepository;
+use App\Security\VoterRules;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
 use Symfony\Component\Validator\Constraints as Assert;
-use Symfony\Component\Serializer\Annotation\Groups;
+use Symfony\Component\Serializer\Attribute\Groups;
 
 // Configuration API Platform
 #[ApiResource(
@@ -22,21 +23,26 @@ use Symfony\Component\Serializer\Annotation\Groups;
         new Get(),
         new GetCollection(),
         new Post(
-            security: 'is_granted("PUBLIC_ACCESS")', // Création de compte publique
+            security: VoterRules::PUBLIC_ACCESS, // Pas de message nécessaire (c'est public)
+            validationContext: ['groups' => ['Default', 'user:create']]
         ),
         new Put(
-            security: 'is_granted("ROLE_USER_EDIT")', // Sécurisé plus tard
+            security: VoterRules::USER_EDIT,
+            securityMessage: VoterRules::MSG_USER_EDIT
         ),
         new Patch(
-            security: 'is_granted("ROLE_USER_EDIT")',
+            security: VoterRules::USER_EDIT,
+            securityMessage: VoterRules::MSG_USER_EDIT
         ),
-        new Delete()
+        new Delete(
+            security: VoterRules::ADMIN_ONLY,
+            securityMessage: VoterRules::MSG_ADMIN_ONLY
+        )
     ],
     normalizationContext: ['groups' => ['user:read']],
     denormalizationContext: ['groups' => ['user:write']],
-    security: 'is_granted("ROLE_USER")', // Par défaut, il faut être connecté
+    security: VoterRules::USER_READ,
 )]
-
 #[ORM\Entity(repositoryClass: UserRepository::class)]
 #[ORM\UniqueConstraint(name: 'UNIQ_IDENTIFIER_EMAIL', fields: ['email'])]
 class User implements UserInterface, PasswordAuthenticatedUserInterface
@@ -44,28 +50,32 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
+    #[Groups(['user:read'])]
     private ?int $id = null;
 
     #[ORM\Column(length: 180)]
     #[Groups(['user:read'])]
     #[Assert\NotBlank]
     #[Assert\Email]
+    #[Groups(['user:read', 'user:write', 'user:create'])]
     private ?string $email = null;
 
     /**
      * @var list<string> The user roles
      */
     #[ORM\Column]
+    #[Groups(['user:read'])]
     private array $roles = [];
 
     /**
      * @var string The hashed password
      */
     #[ORM\Column]
+    #[Groups(['user:write', 'user:create'])]
     private ?string $password = null;
 
     #[ORM\Column(length: 255)]
-    #[Groups(['user:read', 'user:write'])]
+    #[Groups(['user:read', 'user:write', 'user:create'])]
     private ?string $username = null;
 
     private ?array $accessTokenScopes = null;
@@ -108,7 +118,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         } else {
             // Sinon (connexion classique ou token sans restriction), on donne les rôles stockés en base + FULL USER
             $roles = $this->roles;
-            $roles[] = 'ROLE_FULL_USER'; //
+            $roles[] = 'ROLE_FULL_USER';
         }
 
         // guarantee every user at least has ROLE_USER

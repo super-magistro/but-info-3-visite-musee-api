@@ -9,6 +9,7 @@ use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
 use App\Repository\ReponseRepository;
+use App\Security\VoterRules;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Serializer\Attribute\Groups;
 
@@ -16,11 +17,26 @@ use Symfony\Component\Serializer\Attribute\Groups;
 #[ApiResource(
     description: "Les réponses à un quiz",
     operations: [
-        new Get(),
-        new GetCollection(),
-        new Post(),
-        new Patch(),
-        new Delete()
+        new Get(
+            security: VoterRules::USER_READ,
+            securityMessage: VoterRules::MSG_USER_READ
+        ),
+        new GetCollection(
+            security: VoterRules::USER_READ,
+            securityMessage: VoterRules::MSG_USER_READ
+        ),
+        new Post(
+            security: VoterRules::PARCOURS_CREATE,
+            securityMessage: VoterRules::MSG_PARCOURS_CREATE
+        ),
+        new Patch(
+            security: VoterRules::PARCOURS_EDIT,
+            securityMessage: VoterRules::MSG_PARCOURS_EDIT
+        ),
+        new Delete(
+            security: VoterRules::ADMIN_ONLY,
+            securityMessage: VoterRules::MSG_ADMIN_ONLY // ✅ Message d'erreur
+        )
     ],
     normalizationContext: [
         "groups" => ["reponse:read"]
