@@ -20,6 +20,8 @@ COPY --from=assets_builder /app/sfapi/public/bundles /usr/share/nginx/html/bundl
 
 RUN chown -R nginxuser:nginxgroup /usr/share/nginx/html/bundles
 
+RUN chown -R nginxuser:nginxgroup /var
+
 EXPOSE 80 443
 
 USER nginxuser
