@@ -25,6 +25,6 @@ COPY --from=assets_builder /app/sfapi/public/bundles /usr/share/nginx/html/bundl
 
 RUN chown -R nginx_user:root /usr/share/nginx/html/bundles
 
-USER nginx_user
+#USER nginx_user
 
 CMD ["nginx", "-g", "daemon off;"]
