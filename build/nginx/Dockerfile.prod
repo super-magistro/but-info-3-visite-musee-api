@@ -25,6 +25,6 @@ RUN chown -R nginx_user:nginx_user /usr/share/nginx/html/bundles
 
 RUN chmod -R 755 /usr/share/nginx/html/bundles /var/cache/nginx /var/log/nginx /var/run/nginx
 
-USER nginx_user
+#USER nginx_user
 
 CMD ["nginx", "-g", "daemon off;"]
