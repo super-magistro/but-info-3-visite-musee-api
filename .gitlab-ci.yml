@@ -89,13 +89,16 @@ deploy:
 # Run the test of the project
 test:
   stage: test
-  image : $HARBOR_REGISTRY/$HARBOR_NAMESPACE/sfapi:$CI_COMMIT_SHA
+  image : forge-registry.iut-larochelle.fr/php-fpm-composer/iutlr-info-php8.2-fpm-composer2
   tags:
     - docker
   script:
     - touch .env
     - cd sfapi
+    - composer update
     - composer install --no-interaction --prefer-dist
+    - bin/console d:database:create --env=test
+    - bin/console d:m:m --env=test
     #- pecl install xdebug && docker-php-ext-enable xdebug
     #- php -d xdebug.mode=coverage bin/phpunit --coverage-xml /coverage
     - php bin/phpunit
