@@ -99,10 +99,13 @@ test:
     MARIADB_DATABASE: dbsfapi_test
     MARIADB_ALLOW_EMPTY_ROOT_PASSWORD: "yes"
     DATABASE_URL: "mysql://root@database:3306/dbsfapi?serverVersion=10.10.2-MariaDB&charset=utf8mb4"
+    KERNEL_CLASS: 'App\Kernel'
+    APP_ENV: test
   script:
     - cd sfapi
     - rm -f .env .env.test
     - echo "APP_ENV=test" > .env
+    - echo "KERNEL_CLASS=App\Kernel" >> .env
     - echo "DATABASE_URL=${DATABASE_URL}" > .env.test
     - composer install --no-interaction --prefer-dist
     - bin/console d:database:create --env=test --if-not-exists
