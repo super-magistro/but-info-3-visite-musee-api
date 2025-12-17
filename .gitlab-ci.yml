@@ -105,8 +105,10 @@ test:
     - cd sfapi
     - rm -f .env .env.test
     - echo "APP_ENV=test" > .env
+    - echo "APP_SECRET=$(openssl rand -hex 16)" >> .env
+    - echo "DATABASE_URL=${DATABASE_URL}" >> .env
     - echo "KERNEL_CLASS=App\Kernel" >> .env
-    - echo "DATABASE_URL=${DATABASE_URL}" > .env.test
+    - echo "CORS_ALLOW_ORIGIN='^https?://(localhost|127\.0\.0\.1)(:[0-9]+)?$'" >> .env
     - composer install --no-interaction --prefer-dist
     - bin/console d:database:create --env=test --if-not-exists
     - bin/console d:m:m --no-interaction --env=test
