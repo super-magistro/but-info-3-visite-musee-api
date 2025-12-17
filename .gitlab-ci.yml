@@ -94,6 +94,7 @@ test:
     - docker
   script:
     - touch .env
+    - cd sfapi
     - composer install --no-interaction --prefer-dist
     #- pecl install xdebug && docker-php-ext-enable xdebug
     #- php -d xdebug.mode=coverage bin/phpunit --coverage-xml /coverage
