@@ -28,7 +28,6 @@ build-database:
     - docker build -t $HARBOR_REGISTRY/$HARBOR_NAMESPACE/database:$CI_COMMIT_SHA -f ./build/database/Dockerfile .
     - docker push $HARBOR_REGISTRY/$HARBOR_NAMESPACE/database:$CI_COMMIT_SHA
   only:
-    - dev
     - main
 
 # Build the nginx image
@@ -44,7 +43,6 @@ build-nginx:
     - docker build --build-arg SFAPI_BUILDER_IMAGE=$HARBOR_REGISTRY/$HARBOR_NAMESPACE/sfapi:$CI_COMMIT_SHA -t $HARBOR_REGISTRY/$HARBOR_NAMESPACE/nginx:$CI_COMMIT_SHA -f ./build/nginx/Dockerfile.prod .
     - docker push $HARBOR_REGISTRY/$HARBOR_NAMESPACE/nginx:$CI_COMMIT_SHA
   only:
-    - dev
     - main
 
 # Build the symfony/Api-platform image
@@ -106,7 +104,6 @@ test:
     expire_in: 1h
   only:
     - dev
-    - main
 
 # Scan the code of the project to have a quality check
 build-sonar:
