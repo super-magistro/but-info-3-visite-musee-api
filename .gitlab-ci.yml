@@ -91,14 +91,15 @@ test:
   tags:
     - docker
   script:
+    - ls -al
     - touch .env
     - docker compose up -d --build
-
-    - docker compose exec sfapi bash -c "ls -l /app/sfapi && composer install --no-interaction"
-    #- docker compose run --rm sfapi composer install --no-interaction
-    - docker compose run --rm sfapi pecl install xdebug && docker-php-ext-enable xdebug
-    - docker compose run --rm sfapi bin/console doctrine:migrations:migrate --no-interaction
-    - docker compose run --rm sfapi php -d xdebug.mode=coverage bin/phpunit --coverage-xml /coverage
+    - docker compose exec sfapi bash
+    - cd sfapi
+    - ls -al
+#    - composer install --no-interaction
+    - pecl install xdebug && docker-php-ext-enable xdebug
+    - php -d xdebug.mode=coverage bin/phpunit --coverage-xml /coverage
   artifacts:
     paths:
       - coverage/
