@@ -89,17 +89,22 @@ deploy:
 # Run the test of the project
 test:
   stage: test
-  image : forge-registry.iut-larochelle.fr/php-fpm-composer/iutlr-info-php8.2-fpm-composer2
+  image: forge-registry.iut-larochelle.fr/php-fpm-composer/iutlr-info-php8.2-fpm-composer2
   tags:
     - docker
+  services:
+    - name: mariadb:10.11
+      alias: database
+  variables:
+    MARIADB_DATABASE: dbsfapi_test
+    MARIADB_ALLOW_EMPTY_ROOT_PASSWORD: "yes"
+    DATABASE_URL: "mysql://root:rdbsfapi@database:3306/dbsfapi?serverVersion=10.10.2-MariaDB&charset=utf8mb4"
   script:
     - cd sfapi
-    - composer update
+    - echo "DATABASE_URL=${DATABASE_URL}" > .env.test
     - composer install --no-interaction --prefer-dist
-    - bin/console d:database:create --env=test
-    - bin/console d:m:m --env=test
-    #- pecl install xdebug && docker-php-ext-enable xdebug
-    #- php -d xdebug.mode=coverage bin/phpunit --coverage-xml /coverage
+    - bin/console d:database:create --env=test --if-not-exists
+    - bin/console d:m:m --no-interaction --env=test
     - php bin/phpunit
   artifacts:
     paths:
