@@ -103,6 +103,7 @@ test:
     APP_ENV: test
   script:
     - cd sfapi
+    - pecl install xdebug && docker-php-ext-enable xdebug
     - rm -f .env .env.test
     - echo "APP_ENV=test" > .env
     - echo "APP_SECRET=$(openssl rand -hex 16)" >> .env
@@ -112,7 +113,7 @@ test:
     - composer install --no-interaction --prefer-dist
     - bin/console d:database:create --env=test --if-not-exists
     - bin/console d:m:m --no-interaction --env=test
-    - php bin/phpunit
+    - XDEBUG_MODE=coverage php bin/phpunit --coverage-html ../coverage
   artifacts:
     paths:
       - coverage/
