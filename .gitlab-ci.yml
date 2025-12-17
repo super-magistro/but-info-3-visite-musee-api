@@ -92,6 +92,7 @@ test:
     - docker
   script:
     - ls -al
+    - touch .env
     - docker compose up --build
     - docker compose exec sfapi bash
     - cd sfapi
