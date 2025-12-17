@@ -95,7 +95,7 @@ test:
     - touch .env
     - docker compose up -d --build
     - docker ps
-    - docker compose exec but-info3-sae56-2526-sfapi bash
+    - docker compose exec sfapi bash
     - pwd
     - cd sfapi
     - ls -al
