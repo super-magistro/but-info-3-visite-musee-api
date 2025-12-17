@@ -4,6 +4,7 @@ namespace App\Entity;
 
 use ApiPlatform\Metadata\ApiResource;
 use App\Entity\Trait\LegacyIdTrait;
+use App\Entity\Trait\PublicationAwareTrait;
 use App\Repository\BaliseRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
@@ -14,6 +15,7 @@ use Doctrine\ORM\Mapping as ORM;
 class Balise
 {
     use LegacyIdTrait;
+    use PublicationAwareTrait;
 
     #[ORM\Id]
     #[ORM\GeneratedValue]

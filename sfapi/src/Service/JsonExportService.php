@@ -18,12 +18,12 @@ class JsonExportService
     {
     }
 
-    public function getFullJson(): array
+    public function getFullJson(string $slug): array
     {
-        $publication = $this->em->getRepository(Publication::class)->findOneBy([]);
+        $publication = $this->em->getRepository(Publication::class)->findOneBy(['slug' => $slug]);
 
         if (!$publication) {
-            return ['error' => 'No publication found in db.'];
+            return ['error' => "Museum for slug '$slug' not found."];
         }
 
         // Format date to match the array structure from Import
@@ -62,7 +62,7 @@ class JsonExportService
         usort($immanquables, fn($a, $b) => $a['position'] <=> $b['position']);
         $contenu['immanquables'] = $immanquables;
 
-        // --- Découpes (Étages) ---
+        // --- Découpes (floors) ---
         $decoupes = $this->em->getRepository(Decoupe::class)->findAll();
         $contenu['decoupes'] = array_map(function (Decoupe $d) {
             return [
@@ -115,7 +115,6 @@ class JsonExportService
                 ];
             }
 
-            // CORRECTION: Retrieve images correctly based on how Import saves them
             $images = $o->getImages() ?? [];
 
             return [
@@ -126,11 +125,10 @@ class JsonExportService
                 'localisation' => $o->getLocalisation(),
                 'id' => (string)$o->getLegacyId(),
                 'auteur' => $o->getAuteur(),
-                // Split stored array back into distinct keys
                 'imageLocalisation' => $images['imageLocalisation'] ?? null,
                 'imageOeuvre' => $images['imageOeuvre'] ?? null,
-                'audios' => [], // Empty as per entity definition
-                'videos' => [], // Empty as per entity definition
+                'audios' => [],
+                'videos' => [],
                 'salle' => (string)$o->getSalle()?->getLegacyId(),
                 'coordonnees' => $o->getCoordonnees(),
                 'urlQrCode' => $o->getUrlQrCode()

@@ -5,6 +5,7 @@ namespace App\Entity;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
+use ApiPlatform\Metadata\QueryParameter;
 use App\Controller\ExportController;
 use App\Entity\Trait\LegacyIdTrait;
 use App\Repository\PublicationRepository;
@@ -18,9 +19,17 @@ use Doctrine\ORM\Mapping as ORM;
         new Get(
             uriTemplate: '/export/legacy',
             controller: ExportController::class,
-            description: "Generates legacy JSON for existing app features.",
+            description: "Generates legacy JSON for existing app features for a given museum slug.",
             read: false, // does not read a specific doctrine entity
-            name: 'export_legacy_json'
+            name: 'export_legacy_json',
+            parameters: [
+                new QueryParameter(
+                    key: 'slug',
+                    schema: ['type' => 'string'],
+                    description: 'Unique slug identifier',
+                    required: true
+                )
+            ]
         )
     ]
 )]
@@ -54,6 +63,9 @@ class Publication
 
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $parcoursMoment = null;
+
+    #[ORM\Column(length: 255, unique: true)]
+    private ?string $slug = null;
 
     public function getId(): ?int
     {
@@ -129,6 +141,17 @@ class Publication
     {
         $this->parcoursMoment = $parcoursMoment;
 
+        return $this;
+    }
+
+    public function getSlug(): ?string
+    {
+        return $this->slug;
+    }
+
+    public function setSlug(string $slug): static
+    {
+        $this->slug = $slug;
         return $this;
     }
 }

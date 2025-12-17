@@ -13,6 +13,7 @@ use App\Entity\Salle;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
+use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
@@ -31,57 +32,75 @@ class ImportJsonCommand extends Command
         parent::__construct();
     }
 
+    protected function configure(): void
+    {
+        $this
+            ->addArgument('filename', InputArgument::REQUIRED, 'JSON file name')
+            ->addArgument('slug', InputArgument::REQUIRED, 'Museum slug (unique identifier)');
+    }
+
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $io = new SymfonyStyle($input, $output);
+        $filename = $input->getArgument('filename');
+        $slug = $input->getArgument('slug');
 
-        // 1. Read JSON file
-        $jsonPath = $this->projectDir . '/museum-de-la-rochelle.json';
+        // 1. read json
+        $jsonPath = $this->projectDir . '/' . $filename;
         if (!file_exists($jsonPath)) {
-            $io->error("File museum-de-la-rochelle.json not found at project root!");
-            return Command::FAILURE;
+            if (!file_exists($jsonPath)) {
+                $io->error("File $filename not found at project root!");
+                return Command::FAILURE;
+            }
         }
 
         $data = json_decode(file_get_contents($jsonPath), true);
 
-        // Maps
         $decoupeMap = [];
         $salleMap = [];
         $oeuvreMap = [];
 
-        // 1. IMPORT PUBLICATION
-        $io->section('Importing Publication (Config)');
+        $io->section("Configuring Museum: $slug");
 
         $pubRepo = $this->em->getRepository(Publication::class);
-        if (!$pubRepo->findOneBy([])) {
+        $pub = $pubRepo->findOneBy(['slug' => $slug]);
+
+        if (!$pub) {
+            $io->text("Creating new museum with slug: " . $slug);
             $pub = new Publication();
+            $pub->setSlug($slug);
             $pub->setLegacyId((string)$data['id']);
-            $pub->setVersion($data['version']);
-            $pub->setIntitule($data['intitule']);
-            $pub->setCreateur($data['createur']);
-            // Note: publicationSize is usually implicit/calculated, avoiding setter if property doesn't exist
-
-            try {
-                $dateStr = $data['dateCreation']['date'];
-                $tz = $data['dateCreation']['timezone'];
-                $pub->setDateCreation(new \DateTimeImmutable($dateStr, new \DateTimeZone($tz)));
-            } catch (\Exception $e) {
-                $pub->setDateCreation(new \DateTimeImmutable());
-            }
-
-            $pub->setMetadonnees($data['metadonnees']);
-
-            if (isset($data['contenu']['Fr']['parcoursMoment'])) {
-                $pub->setParcoursMoment((string)$data['contenu']['Fr']['parcoursMoment']);
-            }
-
-            $this->em->persist($pub);
+        } else {
+            $io->text("Updating existing museum for slug: " . $slug);
+            $pub->setLegacyId((string)$data['id']);
         }
+
+        $pub->setVersion($data['version']);
+        $pub->setIntitule($data['intitule']);
+        $pub->setCreateur($data['createur']);
+
+        try {
+            $dateStr = $data['dateCreation']['date'];
+            $tz = $data['dateCreation']['timezone'];
+            $pub->setDateCreation(new \DateTimeImmutable($dateStr, new \DateTimeZone($tz)));
+        } catch (\Exception $e) {
+            $pub->setDateCreation(new \DateTimeImmutable());
+        }
+
+        $pub->setMetadonnees($data['metadonnees']);
+
+        if (isset($data['contenu']['Fr']['parcoursMoment'])) {
+            $pub->setParcoursMoment((string)$data['contenu']['Fr']['parcoursMoment']);
+        }
+
+        $this->em->persist($pub);
+        $this->em->flush();
 
         // 2. IMPORT DECOUPES
         $io->section('Importing Decoupes');
         foreach ($data['contenu']['decoupes'] as $dItem) {
             $decoupe = new Decoupe();
+            $decoupe->setPublication($pub);
             $decoupe->setLegacyId($dItem['id']);
             $decoupe->setNom($dItem['nom']);
             $decoupe->setNiveau($dItem['niveau']);
@@ -97,6 +116,7 @@ class ImportJsonCommand extends Command
         $io->section('Importing Salles');
         foreach ($data['contenu']['salles'] as $sItem) {
             $salle = new Salle();
+            $salle->setPublication($pub);
             $salle->setLegacyId($sItem['id']);
             $salle->setNom($sItem['nom']);
 
@@ -113,6 +133,7 @@ class ImportJsonCommand extends Command
         $io->section('Importing Oeuvres');
         foreach ($data['contenu']['Fr']['oeuvres'] as $oItem) {
             $oeuvre = new Oeuvre();
+            $oeuvre->setPublication($pub);
             $oeuvre->setLegacyId($oItem['id']);
             $oeuvre->setNom($oItem['nom']);
             $oeuvre->setDescription($oItem['description']);
@@ -122,8 +143,6 @@ class ImportJsonCommand extends Command
             $oeuvre->setUrlQrCode($oItem['urlQrCode']);
             $oeuvre->setCoordonnees($oItem['coordonnees'] ?? []);
 
-            // CORRECTION: Structure images array to match Export expectation
-            // Export expects keys: 'imageOeuvre' and 'imageLocalisation' inside the images field
             $imagesData = [];
             if (isset($oItem['imageOeuvre'])) {
                 $imagesData['imageOeuvre'] = $oItem['imageOeuvre'];
@@ -132,9 +151,6 @@ class ImportJsonCommand extends Command
                 $imagesData['imageLocalisation'] = $oItem['imageLocalisation'];
             }
             $oeuvre->setImages($imagesData);
-
-            // Audios and Videos are arrays in JSON, if entity has field, set it here.
-            // Assuming no specific fields, they are ignored or stored in metadata if extended.
 
             // Handle "immanquables"
             foreach ($data['contenu']['immanquables'] as $imm) {
@@ -164,7 +180,7 @@ class ImportJsonCommand extends Command
                 }
             }
 
-            $oeuvreMap[$oItem['id']] = $oeuvre;
+            $oeuvreMap[(string)$oItem['id']] = $oeuvre;
         }
         $this->em->flush();
 
@@ -172,6 +188,7 @@ class ImportJsonCommand extends Command
         $io->section('Importing Balises');
         foreach ($data['contenu']['balises'] as $bItem) {
             $balise = new Balise();
+            $balise->setPublication($pub);
             $balise->setLegacyId($bItem['id']);
             $balise->setMinor($bItem['minor']);
             $balise->setMajor($bItem['major']);
@@ -199,6 +216,7 @@ class ImportJsonCommand extends Command
         if (isset($data['contenu']['Fr']['parcours'])) {
             foreach ($data['contenu']['Fr']['parcours'] as $pItem) {
                 $parcours = new ParcoursClassique();
+                $parcours->setPublication($pub);
                 $parcours->setLegacyId($pItem['id']);
                 $parcours->setTitre($pItem['titre']);
                 $parcours->setDescription($pItem['description']);
@@ -225,12 +243,9 @@ class ImportJsonCommand extends Command
                 }
             }
         }
-        // Note: 'parcoursMoment' in JSON is usually a simple ID string.
-        // If you need to import it, it should probably be saved on the Publication entity.
-
         $this->em->flush();
 
-        $io->success('Full Import completed successfully! Data parity ensured.');
+        $io->success("Import of $filename for Museum '$slug' completed successfully!");
         return Command::SUCCESS;
     }
 }
