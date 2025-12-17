@@ -58,6 +58,7 @@ build-sfapi:
     - docker push $HARBOR_REGISTRY/$HARBOR_NAMESPACE/sfapi:$CI_COMMIT_SHA
   only:
     - main
+    - dev
 
 # Deploy the 3 images into kubernetes + services and ingress to access the api with an url
 deploy:
@@ -85,24 +86,10 @@ deploy:
   only:
     - main
 
-# Build the symfony/Api-platform image for the test on dev
-build-sfapi-dev:
-  stage: build
-  tags :
-    - docker
-  before_script:
-    - docker login -u $HARBOR_USER -p $HARBOR_TOKEN $HARBOR_REGISTRY/$HARBOR_NAMESPACE
-    - docker info
-  script:
-    - docker build -t $HARBOR_REGISTRY/$HARBOR_NAMESPACE/sfapi-dev:$CI_COMMIT_SHA -f ./build/sfapi/Dockerfile  .
-    - docker push $HARBOR_REGISTRY/$HARBOR_NAMESPACE/sfapi-dev:$CI_COMMIT_SHA
-  only:
-    - dev
-
 # Run the test of the project
 test:
   stage: test
-  image : $HARBOR_REGISTRY/$HARBOR_NAMESPACE/sfapi-dev:$CI_COMMIT_SHA
+  image : $HARBOR_REGISTRY/$HARBOR_NAMESPACE/sfapi:$CI_COMMIT_SHA
   tags:
     - docker
   script:
