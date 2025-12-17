@@ -58,6 +58,7 @@ build-sfapi:
     - docker push $HARBOR_REGISTRY/$HARBOR_NAMESPACE/sfapi:$CI_COMMIT_SHA
   only:
     - main
+    - dev
 
 # Deploy the 3 images into kubernetes + services and ingress to access the api with an url
 deploy:
@@ -88,16 +89,15 @@ deploy:
 # Run the test of the project
 test:
   stage: test
+  image : $HARBOR_REGISTRY/$HARBOR_NAMESPACE/sfapi:$CI_COMMIT_SHA
   tags:
     - docker
   script:
-    - ls -al
     - touch .env
-    - docker compose up -d --build
-    - docker ps
-    - docker compose run --rm sfapi composer install --no-interaction
-    - docker compose run --rm sfapi pecl install xdebug && docker-php-ext-enable xdebug
-    - docker compose run --rm sfapi php -d xdebug.mode=coverage bin/phpunit --coverage-xml /coverage
+    - composer install --no-interaction --prefer-dist
+    #- pecl install xdebug && docker-php-ext-enable xdebug
+    #- php -d xdebug.mode=coverage bin/phpunit --coverage-xml /coverage
+    - php bin/phpunit
   artifacts:
     paths:
       - coverage/
