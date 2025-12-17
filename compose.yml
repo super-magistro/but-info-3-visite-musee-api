@@ -38,7 +38,7 @@ services:
       - .env
     networks:
       - network
-  database-service:
+  database:
     build:
       context: .
       dockerfile: ./build/database/Dockerfile

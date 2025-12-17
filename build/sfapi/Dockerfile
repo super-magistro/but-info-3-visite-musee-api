@@ -6,13 +6,18 @@ USER root
 # Symfony dev environement 
 ENV APP_ENV=dev
 
+COPY sfapi /app/sfapi
+WORKDIR /app/sfapi
+
 # Copy php default configuration
 COPY ./build/sfapi/conf/default.ini /usr/local/etc/php/conf.d/default.ini
 
-# Set working directory
-WORKDIR /app/sfapi
+RUN apt-get update && apt-get install -y \
+    default-mysql-client \
+    netcat-openbsd \
+ && rm -rf /var/lib/apt/lists/*
 
-COPY sfapi /app/sfapi
+RUN composer install --optimize-autoloader --prefer-dist
 
 # Arguments defined in compose.yml
 ARG USER_NAME
