@@ -48,7 +48,9 @@ class JsonExportService
         $contenu = [];
 
         // --- Immanquables ---
-        $oeuvres = $this->em->getRepository(Oeuvre::class)->findAll();
+        $oeuvres = $this->em->getRepository(Oeuvre::class)->findBy([
+            'publication' => $publication
+        ]);
         $immanquables = [];
         foreach ($oeuvres as $oeuvre) {
             // Check strictly for not null and > -1 if logic dictates
@@ -63,7 +65,9 @@ class JsonExportService
         $contenu['immanquables'] = $immanquables;
 
         // --- Découpes (floors) ---
-        $decoupes = $this->em->getRepository(Decoupe::class)->findAll();
+        $decoupes = $this->em->getRepository(Decoupe::class)->findBy([
+            'publication' => $publication
+        ]);
         $contenu['decoupes'] = array_map(function (Decoupe $d) {
             return [
                 'id' => (string)$d->getLegacyId(),
@@ -75,7 +79,9 @@ class JsonExportService
         }, $decoupes);
 
         // --- Salles ---
-        $salles = $this->em->getRepository(Salle::class)->findAll();
+        $salles = $this->em->getRepository(Salle::class)->findBy([
+            'publication' => $publication
+        ]);
         $contenu['salles'] = array_map(function (Salle $s) {
             return [
                 'id' => (string)$s->getLegacyId(),
@@ -85,7 +91,9 @@ class JsonExportService
         }, $salles);
 
         // --- Balises ---
-        $balises = $this->em->getRepository(Balise::class)->findAll();
+        $balises = $this->em->getRepository(Balise::class)->findBy([
+            'publication' => $publication
+        ]);
         $contenu['balises'] = array_map(function (Balise $b) {
             $oeuvresIds = [];
             foreach ($b->getOeuvres() as $o) {
@@ -138,7 +146,9 @@ class JsonExportService
         $contenu['Fr']['oeuvres'] = $oeuvresFormatted;
 
         // --- FR : Parcours ---
-        $parcoursList = $this->em->getRepository(ParcoursClassique::class)->findAll();
+        $parcoursList = $this->em->getRepository(ParcoursClassique::class)->findBy([
+            'publication' => $publication
+        ]);
         $parcoursFormatted = array_map(function (ParcoursClassique $p) {
 
             $etapes = [];

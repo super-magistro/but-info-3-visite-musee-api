@@ -33,6 +33,7 @@ use Doctrine\ORM\Mapping as ORM;
         )
     ]
 )]
+#[ORM\UniqueConstraint(name: 'uniq_decoupe_legacy_pub', columns: ['legacy_id', 'id'])]
 class Publication
 {
     use LegacyIdTrait;

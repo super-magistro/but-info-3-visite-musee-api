@@ -11,7 +11,7 @@ trait LegacyIdTrait
      * @var string|null $legacyId
      * The string ID from existing data from the JSON file (ex. : "id": "392")
      */
-    #[ORM\Column(length: 50, unique: true, nullable: true)]
+    #[ORM\Column(length: 50, nullable: true)]
     #[Groups(['read', 'write'])]
     private ?string $legacyId = null;
 

@@ -48,6 +48,7 @@ class ImportJsonCommand extends Command
         // 1. read json
         $jsonPath = $this->projectDir . '/' . $filename;
         if (!file_exists($jsonPath)) {
+            $jsonPath = $this->projectDir . '/' . $filename;
             if (!file_exists($jsonPath)) {
                 $io->error("File $filename not found at project root!");
                 return Command::FAILURE;
@@ -69,12 +70,10 @@ class ImportJsonCommand extends Command
             $io->text("Creating new museum with slug: " . $slug);
             $pub = new Publication();
             $pub->setSlug($slug);
-            $pub->setLegacyId((string)$data['id']);
         } else {
             $io->text("Updating existing museum for slug: " . $slug);
-            $pub->setLegacyId((string)$data['id']);
         }
-
+        $pub->setLegacyId((string)$data['id']);
         $pub->setVersion($data['version']);
         $pub->setIntitule($data['intitule']);
         $pub->setCreateur($data['createur']);
@@ -98,43 +97,75 @@ class ImportJsonCommand extends Command
 
         // 2. IMPORT DECOUPES
         $io->section('Importing Decoupes');
+        $decoupeRepo = $this->em->getRepository(Decoupe::class);
+
         foreach ($data['contenu']['decoupes'] as $dItem) {
-            $decoupe = new Decoupe();
-            $decoupe->setPublication($pub);
-            $decoupe->setLegacyId($dItem['id']);
+            // searches if already exists for this publication
+            $decoupe = $decoupeRepo->findOneBy([
+                'legacyId' => (string)$dItem['id'],
+                'publication' => $pub
+            ]);
+
+            if (!$decoupe) {
+                $decoupe = new Decoupe();
+                $decoupe->setLegacyId((string)$dItem['id']);
+                $decoupe->setPublication($pub);
+            }
+
             $decoupe->setNom($dItem['nom']);
             $decoupe->setNiveau($dItem['niveau']);
             $decoupe->setDefaut($dItem['defaut']);
             $decoupe->setCarte($dItem['carte'] ?? []);
 
             $this->em->persist($decoupe);
-            $decoupeMap[$dItem['id']] = $decoupe;
+            $decoupeMap[(string)$dItem['id']] = $decoupe;
         }
         $this->em->flush();
 
         // 3. IMPORT SALLES
         $io->section('Importing Salles');
+        $salleRepo = $this->em->getRepository(Salle::class);
+
         foreach ($data['contenu']['salles'] as $sItem) {
-            $salle = new Salle();
-            $salle->setPublication($pub);
-            $salle->setLegacyId($sItem['id']);
+            $salle = $salleRepo->findOneBy([
+                'legacyId' => (string)$sItem['id'],
+                'publication' => $pub
+            ]);
+
+            if (!$salle) {
+                $salle = new Salle();
+                $salle->setLegacyId((string)$sItem['id']);
+                $salle->setPublication($pub);
+            }
+
             $salle->setNom($sItem['nom']);
 
-            if (isset($decoupeMap[$sItem['decoupe']])) {
-                $salle->setDecoupe($decoupeMap[$sItem['decoupe']]);
+            if (isset($decoupeMap[(string)$sItem['decoupe']])) {
+                $salle->setDecoupe($decoupeMap[(string)$sItem['decoupe']]);
             }
 
             $this->em->persist($salle);
-            $salleMap[$sItem['id']] = $salle;
+            $salleMap[(string)$sItem['id']] = $salle;
         }
         $this->em->flush();
 
         // 4. IMPORT OEUVRES & ANECDOTES
         $io->section('Importing Oeuvres');
+        $oeuvreRepo = $this->em->getRepository(Oeuvre::class);
+        $anecdoteRepo = $this->em->getRepository(Anecdote::class);
+
         foreach ($data['contenu']['Fr']['oeuvres'] as $oItem) {
-            $oeuvre = new Oeuvre();
-            $oeuvre->setPublication($pub);
-            $oeuvre->setLegacyId($oItem['id']);
+            $oeuvre = $oeuvreRepo->findOneBy([
+                'legacyId' => (string)$oItem['id'],
+                'publication' => $pub
+            ]);
+
+            if (!$oeuvre) {
+                $oeuvre = new Oeuvre();
+                $oeuvre->setLegacyId((string)$oItem['id']);
+                $oeuvre->setPublication($pub);
+            }
+
             $oeuvre->setNom($oItem['nom']);
             $oeuvre->setDescription($oItem['description']);
             $oeuvre->setDate($oItem['date']);
@@ -153,6 +184,7 @@ class ImportJsonCommand extends Command
             $oeuvre->setImages($imagesData);
 
             // Handle "immanquables"
+            $oeuvre->setPositionImmanquable(null); // Reset
             foreach ($data['contenu']['immanquables'] as $imm) {
                 if ($imm['idOeuvre'] === $oItem['id']) {
                     $oeuvre->setPositionImmanquable((int)$imm['position']);
@@ -160,13 +192,19 @@ class ImportJsonCommand extends Command
                 }
             }
 
-            if (isset($salleMap[$oItem['salle']])) {
-                $oeuvre->setSalle($salleMap[$oItem['salle']]);
+            if (isset($salleMap[(string)$oItem['salle']])) {
+                $oeuvre->setSalle($salleMap[(string)$oItem['salle']]);
             }
 
             $this->em->persist($oeuvre);
+            $oeuvreMap[(string)$oItem['id']] = $oeuvre;
 
-            // Anecdotes
+            // --- Anecdotes ---
+            // Deletes anecdotes and recreates them because order may have changed
+            foreach ($oeuvre->getAnecdotes() as $oldAnec) {
+                $this->em->remove($oldAnec);
+            }
+
             if (!empty($oItem['anecdotesHorsParcours'])) {
                 $ordre = 0;
                 foreach ($oItem['anecdotesHorsParcours'] as $anecItem) {
@@ -179,24 +217,36 @@ class ImportJsonCommand extends Command
                     $this->em->persist($anecdote);
                 }
             }
-
-            $oeuvreMap[(string)$oItem['id']] = $oeuvre;
         }
         $this->em->flush();
 
         // 5. IMPORT BALISES
         $io->section('Importing Balises');
+        $baliseRepo = $this->em->getRepository(Balise::class);
+
         foreach ($data['contenu']['balises'] as $bItem) {
-            $balise = new Balise();
-            $balise->setPublication($pub);
-            $balise->setLegacyId($bItem['id']);
+            $balise = $baliseRepo->findOneBy([
+                'legacyId' => (string)$bItem['id'],
+                'publication' => $pub
+            ]);
+
+            if (!$balise) {
+                $balise = new Balise();
+                $balise->setLegacyId((string)$bItem['id']);
+                $balise->setPublication($pub);
+            }
+
             $balise->setMinor($bItem['minor']);
             $balise->setMajor($bItem['major']);
             $balise->setLatUser($bItem['lat_user']);
             $balise->setLongUser($bItem['long_user']);
 
-            if (isset($salleMap[$bItem['salle_id']])) {
-                $balise->setSalle($salleMap[$bItem['salle_id']]);
+            if (isset($salleMap[(string)$bItem['salle_id']])) {
+                $balise->setSalle($salleMap[(string)$bItem['salle_id']]);
+            }
+
+            foreach ($balise->getOeuvres() as $oldO) {
+                $balise->removeOeuvre($oldO);
             }
 
             if (!empty($bItem['oeuvres_id'])) {
@@ -213,11 +263,21 @@ class ImportJsonCommand extends Command
 
         // 6. IMPORT PARCOURS
         $io->section('Importing Parcours');
+        $parcoursRepo = $this->em->getRepository(ParcoursClassique::class);
+
         if (isset($data['contenu']['Fr']['parcours'])) {
             foreach ($data['contenu']['Fr']['parcours'] as $pItem) {
-                $parcours = new ParcoursClassique();
-                $parcours->setPublication($pub);
-                $parcours->setLegacyId($pItem['id']);
+                $parcours = $parcoursRepo->findOneBy([
+                    'legacyId' => (string)$pItem['id'],
+                    'publication' => $pub
+                ]);
+
+                if (!$parcours) {
+                    $parcours = new ParcoursClassique();
+                    $parcours->setLegacyId((string)$pItem['id']);
+                    $parcours->setPublication($pub);
+                }
+
                 $parcours->setTitre($pItem['titre']);
                 $parcours->setDescription($pItem['description']);
                 $parcours->setDescriptionCourte($pItem['descriptionCourte']);
@@ -227,14 +287,19 @@ class ImportJsonCommand extends Command
 
                 $this->em->persist($parcours);
 
+                // Réinitialisation des étapes (comme pour anecdotes)
+                foreach ($parcours->getEtapes() as $oldEtape) {
+                    $this->em->remove($oldEtape);
+                }
+
                 if (!empty($pItem['oeuvres'])) {
                     foreach ($pItem['oeuvres'] as $etapeItem) {
                         $etape = new ParcoursClassiqueEtape();
                         $etape->setPosition($etapeItem['position']);
                         $etape->setPersonnalisation($etapeItem['personalisation'] ?? []);
 
-                        if (isset($oeuvreMap[$etapeItem['id']])) {
-                            $etape->setOeuvre($oeuvreMap[$etapeItem['id']]);
+                        if (isset($oeuvreMap[(string)$etapeItem['id']])) {
+                            $etape->setOeuvre($oeuvreMap[(string)$etapeItem['id']]);
                         }
 
                         $etape->setParcours($parcours);

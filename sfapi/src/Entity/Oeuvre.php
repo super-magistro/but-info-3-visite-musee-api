@@ -58,7 +58,7 @@ class Oeuvre
     private ?array $images = null;
 
     #[ORM\ManyToOne(targetEntity: Salle::class, inversedBy: 'oeuvres')]
-    #[ORM\JoinColumn(nullable: false)]
+    #[ORM\JoinColumn(nullable: true)]   // Some Oeuvres for Rochefort don't have a salle
     private ?Salle $salle = null;
 
     /**
