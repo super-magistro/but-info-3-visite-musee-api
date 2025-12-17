@@ -98,7 +98,7 @@ test:
   variables:
     MARIADB_DATABASE: dbsfapi_test
     MARIADB_ALLOW_EMPTY_ROOT_PASSWORD: "yes"
-    DATABASE_URL: "mysql://root:rdbsfapi@database:3306/dbsfapi?serverVersion=10.10.2-MariaDB&charset=utf8mb4"
+    DATABASE_URL: "mysql://root@database:3306/dbsfapi?serverVersion=10.10.2-MariaDB&charset=utf8mb4"
   script:
     - cd sfapi
     - rm -f .env .env.test
