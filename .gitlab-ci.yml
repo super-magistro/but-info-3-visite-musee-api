@@ -1,26 +1,26 @@
 stages:
-   - build
-   - deploy
-   - test
-   - build-sonar
+  - build
+  - deploy
+  - test
+  - build-sonar
 
-variables:  
+variables:
   SONAR_USER_HOME: "${CI_PROJECT_DIR}/.sonar"  # Defines the location of the analysis task cache
   GIT_DEPTH: "0"  # Tells git to fetch all the branches of the project, required by the analysis task
   KUBE_CONTEXT: labs-iut-info/labsagent:labsagentiut
-  KUBECTL: "kubectl --insecure-skip-tls-verify" 
+  KUBECTL: "kubectl --insecure-skip-tls-verify"
   K8S_NAMESPACE: ns-sae5-y21 # The namespace in kubernetes
 
 # Use the context for Kube
 .kube-context:
   before_script:
-  - if [ -n "$KUBE_CONTEXT" ]; then kubectl config use-context "$KUBE_CONTEXT"; fi
+    - if [ -n "$KUBE_CONTEXT" ]; then kubectl config use-context "$KUBE_CONTEXT"; fi
 
 # Build the database image
 build-database:
   stage: build
-  tags : 
-    - docker 
+  tags :
+    - docker
   before_script:
     - docker login -u $HARBOR_USER -p $HARBOR_TOKEN $HARBOR_REGISTRY/$HARBOR_NAMESPACE
     - docker info
@@ -28,15 +28,14 @@ build-database:
     - docker build -t $HARBOR_REGISTRY/$HARBOR_NAMESPACE/database:$CI_COMMIT_SHA -f ./build/database/Dockerfile .
     - docker push $HARBOR_REGISTRY/$HARBOR_NAMESPACE/database:$CI_COMMIT_SHA
   only:
-    - dev
     - main
 
 # Build the nginx image
 build-nginx:
   stage: build
   needs: ["build-sfapi"]
-  tags : 
-    - docker 
+  tags :
+    - docker
   before_script:
     - docker login -u $HARBOR_USER -p $HARBOR_TOKEN $HARBOR_REGISTRY/$HARBOR_NAMESPACE
     - docker info
@@ -44,14 +43,13 @@ build-nginx:
     - docker build --build-arg SFAPI_BUILDER_IMAGE=$HARBOR_REGISTRY/$HARBOR_NAMESPACE/sfapi:$CI_COMMIT_SHA -t $HARBOR_REGISTRY/$HARBOR_NAMESPACE/nginx:$CI_COMMIT_SHA -f ./build/nginx/Dockerfile.prod .
     - docker push $HARBOR_REGISTRY/$HARBOR_NAMESPACE/nginx:$CI_COMMIT_SHA
   only:
-    - dev
     - main
 
 # Build the symfony/Api-platform image
 build-sfapi:
   stage: build
-  tags : 
-    - docker 
+  tags :
+    - docker
   before_script:
     - docker login -u $HARBOR_USER -p $HARBOR_TOKEN $HARBOR_REGISTRY/$HARBOR_NAMESPACE
     - docker info
@@ -59,19 +57,18 @@ build-sfapi:
     - docker build -t $HARBOR_REGISTRY/$HARBOR_NAMESPACE/sfapi:$CI_COMMIT_SHA -f ./build/sfapi/Dockerfile.prod  .
     - docker push $HARBOR_REGISTRY/$HARBOR_NAMESPACE/sfapi:$CI_COMMIT_SHA
   only:
-    - dev
     - main
 
 # Deploy the 3 images into kubernetes + services and ingress to access the api with an url
 deploy:
   stage: deploy
   extends: [.kube-context]
-  tags : 
+  tags :
     - docker
   environment:
     name: production
     url: https://ns-sae5-y21.labs.iut-larochelle.fr
-  image: 
+  image:
     name: bitnami/kubectl:latest
     entrypoint: [""]
   script:
@@ -83,7 +80,7 @@ deploy:
     - cat k8s/deploymentDatabase.yml | envsubst | $KUBECTL apply -f -
     - cat k8s/deploymentApi.yml | envsubst | $KUBECTL apply -f -
     - cat k8s/deploymentNginx.yml | envsubst | $KUBECTL apply -f -
-    - cat k8s/services.yml | $KUBECTL apply -f -     
+    - cat k8s/services.yml | $KUBECTL apply -f -
     - cat k8s/ingress.yml | $KUBECTL apply -f -
   only:
     - main
@@ -91,12 +88,13 @@ deploy:
 # Run the test of the project
 test:
   stage: test
-  image: $HARBOR_REGISTRY/$HARBOR_NAMESPACE/sfapi:$CI_COMMIT_SHA
-  tags: 
+  tags:
     - docker
   script:
-    - cd sfapi
     - ls -al
+    - docker compose up --build
+    - docker compose exec sfapi bash
+    - cd sfapi
     - composer install --no-interaction
     - pecl install xdebug && docker-php-ext-enable xdebug
     - php -d xdebug.mode=coverage bin/phpunit --coverage-xml /coverage
@@ -111,7 +109,7 @@ test:
 # Scan the code of the project to have a quality check
 build-sonar:
   stage: build-sonar
-  image: 
+  image:
     name: sonarsource/sonar-scanner-cli:11
     entrypoint: [""]
   tags :
@@ -121,8 +119,8 @@ build-sonar:
     key: "sonar-cache-$CI_COMMIT_REF_SLUG"
     paths:
       - "${SONAR_USER_HOME}/cache"
-      - sonar-scanner/   
-  script: 
+      - sonar-scanner/
+  script:
     - sonar-scanner -Dsonar.host.url="${SONAR_HOST_URL}"
   allow_failure: true
   rules:
