@@ -113,7 +113,7 @@ test:
     - composer install --no-interaction --prefer-dist
     - bin/console d:database:create --env=test --if-not-exists
     - bin/console d:m:m --no-interaction --env=test
-    - XDEBUG_MODE=coverage php bin/phpunit --coverage-clover coverage/clover.xml
+    - XDEBUG_MODE=coverage php bin/phpunit --coverage-clover ../coverage/clover.xml
   artifacts:
     paths:
       - coverage/
@@ -136,7 +136,7 @@ build-sonar:
       - "${SONAR_USER_HOME}/cache"
       - sonar-scanner/
   script:
-    - sonar-scanner -Dsonar.php.coverage.reportPaths=coverage/clover.xml
+    - sonar-scanner -Dsonar.host.url="${SONAR_HOST_URL}" -Dsonar.php.coverage.reportPaths=coverage/clover.xml -Dsonar.exclusions="vendor/**,var/**"
   allow_failure: true
   rules:
     - if: $CI_COMMIT_BRANCH == 'dev'
