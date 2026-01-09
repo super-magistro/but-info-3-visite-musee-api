@@ -103,6 +103,7 @@ class AnecdoteTest extends ApiTestCase
         $quiz1 = $this->createMock(Quiz::class);
         $quiz1->method('getId')->willReturn(1);
 
+        $this->assertNull($anecdote1->getId());
         $this->assertEquals(2, $anecdote2->getId());
         $anecdote1->setAnecdoteSuivante($anecdote2);
         $this->assertEquals(2, $anecdote1->getAnecdoteSuivanteId());
