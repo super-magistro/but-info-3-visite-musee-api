@@ -7,7 +7,6 @@ use App\Entity\ApiToken;
 use App\Entity\Contenu;
 use App\Entity\Image;
 use App\Entity\User;
-use Zenstruck\Foundry\Test\Factories;
 use Zenstruck\Foundry\Test\ResetDatabase;
 
 class ImageTest extends ApiTestCase
