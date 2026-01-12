@@ -8,22 +8,40 @@ use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
+use App\Entity\Trait\LegacyIdTrait;
+use App\Entity\Trait\PublicationAwareTrait;
 use App\Repository\SalleRepository;
+use App\Security\SecureRules;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
-use Symfony\Component\Serializer\Annotation\Groups;
-use Symfony\Component\Serializer\Annotation\SerializedName;
+use Symfony\Component\Serializer\Attribute\Groups;
+use Symfony\Component\Serializer\Attribute\SerializedName;
 
 #[ORM\Entity(repositoryClass: SalleRepository::class)]
 #[ApiResource(
     description: "Les salles des étapes des parcours",
     operations: [
-        new Get(),
-        new GetCollection(),
-        new Post(),
-        new Patch(),
-        new Delete()
+        new Get(
+            security: SecureRules::USER_READ,
+            securityMessage: SecureRules::MSG_USER_READ
+        ),
+        new GetCollection(
+            security: SecureRules::USER_READ,
+            securityMessage: SecureRules::MSG_USER_READ
+        ),
+        new Post(
+            security: SecureRules::PARCOURS_CREATE,
+            securityMessage: SecureRules::MSG_PARCOURS_CREATE
+        ),
+        new Patch(
+            security: SecureRules::PARCOURS_EDIT,
+            securityMessage: SecureRules::MSG_PARCOURS_EDIT
+        ),
+        new Delete(
+            security: SecureRules::ADMIN_ONLY,
+            securityMessage: SecureRules::MSG_ADMIN_ONLY
+        )
     ],
     normalizationContext: [
         "groups" => ["salle:read"]
@@ -31,30 +49,63 @@ use Symfony\Component\Serializer\Annotation\SerializedName;
 )]
 class Salle
 {
-    #[Groups(["salle:read"])]
+    use LegacyIdTrait;
+    use PublicationAwareTrait;
+
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
     private ?int $id = null;
 
-    #[Groups(["salle:read"])]
     #[ORM\Column(length: 255)]
     private ?string $nom = null;
 
-    #[Groups(["salle:read"])]
     #[ORM\ManyToOne(inversedBy: 'salles')]
     #[ORM\JoinColumn(nullable: false)]
-    private ?Niveau $niveau = null;
+    private ?Decoupe $decoupe = null;
 
     /**
-     * @var Collection<int, Etape>
+     * @var Collection<int, self>
      */
-    #[ORM\OneToMany(targetEntity: Etape::class, mappedBy: 'salle')]
-    private Collection $etapes;
+    #[ORM\OneToMany(targetEntity: Oeuvre::class, mappedBy: 'salle')]
+    private Collection $oeuvres;
 
     public function __construct()
     {
-        $this->etapes = new ArrayCollection();
+        $this->oeuvres = new ArrayCollection();
+    }
+
+    /**
+     * @return Collection<int, self>
+     */
+    public function getOeuvres(): Collection
+    {
+        return $this->oeuvres;
+    }
+
+    public function addOeuvre(self $oeuvre): static
+    {
+        if (!$this->oeuvres->contains($oeuvre)) {
+            $this->oeuvres->add($oeuvre);
+        }
+        return $this;
+    }
+
+    public function removeOeuvre(self $oeuvre): static
+    {
+        if ($this->oeuvres->removeElement($oeuvre)) {
+            // set the owning side to null (unless already changed)
+            if ($oeuvre->getSalle() === $this) {
+                $oeuvre->setSalle(null);
+            }
+        }
+
+        return $this;
+    }
+
+    public function getId(): ?int
+    {
+        return $this->id;
     }
 
     public function getNom(): ?string
@@ -69,14 +120,14 @@ class Salle
         return $this;
     }
 
-    public function getNiveau(): ?Niveau
+    public function getDecoupe(): ?Decoupe
     {
-        return $this->niveau;
+        return $this->decoupe;
     }
 
-    public function setNiveau(?Niveau $niveau): static
+    public function setDecoupe(?Decoupe $decoupe): static
     {
-        $this->niveau = $niveau;
+        $this->decoupe = $decoupe;
 
         return $this;
     }
@@ -101,26 +152,19 @@ class Salle
 
     public function removeEtape(Etape $etape): static
     {
-        if ($this->etapes->removeElement($etape)) {
+        if ($this->etapes->removeElement($etape) and $etape->getSalle() === $this) {
             // set the owning side to null (unless already changed)
-            if ($etape->getSalle() === $this) {
-                $etape->setSalle(null);
-            }
+            $etape->setSalle(null);
         }
 
         return $this;
     }
 
     #[Groups(["salle:read"])]
-    #[SerializedName("niveau")] // Permet d'avoir la clé "niveau" au lieu de "niveauId"
+    #[SerializedName("niveau")] // Permit to get the key 'niveau' instead of 'niveauId'
     public function getNiveauId(): ?int
     {
-        // Le ?-> permet d'éviter un crash si niveau est null
+        // The ?-> permit to avoid a crash if niveau is null
         return $this->niveau?->getId();
-    }
-
-    public function getId(): ?int
-    {
-        return $this->id;
     }
 }

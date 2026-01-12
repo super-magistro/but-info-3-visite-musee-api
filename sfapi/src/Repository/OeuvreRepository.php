@@ -2,39 +2,39 @@
 
 namespace App\Repository;
 
-use App\Entity\Indice;
+use App\Entity\Oeuvre;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
- * @extends ServiceEntityRepository<Indice>
+ * @extends ServiceEntityRepository<Oeuvre>
  */
-class IndiceRepository extends ServiceEntityRepository
+class OeuvreRepository extends ServiceEntityRepository
 {
     public function __construct(ManagerRegistry $registry)
     {
-        parent::__construct($registry, Indice::class);
+        parent::__construct($registry, Oeuvre::class);
     }
 
     //    /**
-    //     * @return Indice[] Returns an array of Indice objects
+    //     * @return Oeuvre[] Returns an array of Oeuvre objects
     //     */
     //    public function findByExampleField($value): array
     //    {
-    //        return $this->createQueryBuilder('i')
-    //            ->andWhere('i.exampleField = :val')
+    //        return $this->createQueryBuilder('o')
+    //            ->andWhere('o.exampleField = :val')
     //            ->setParameter('val', $value)
-    //            ->orderBy('i.id', 'ASC')
+    //            ->orderBy('o.id', 'ASC')
     //            ->setMaxResults(10)
     //            ->getQuery()
     //            ->getResult()
     //        ;
     //    }
 
-    //    public function findOneBySomeField($value): ?Indice
+    //    public function findOneBySomeField($value): ?Oeuvre
     //    {
-    //        return $this->createQueryBuilder('i')
-    //            ->andWhere('i.exampleField = :val')
+    //        return $this->createQueryBuilder('o')
+    //            ->andWhere('o.exampleField = :val')
     //            ->setParameter('val', $value)
     //            ->getQuery()
     //            ->getOneOrNullResult()

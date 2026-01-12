@@ -9,6 +9,10 @@ api_platform:
     jsonld: [ 'application/ld+json' ]
     json: [ 'application/json' ]
   swagger:
-    versions: 3
+    versions: [ 3 ]
+    api_keys:
+      apiKey:
+        name: Authorization
+        type: header
     swagger_ui_extra_configuration:
       docExpansion: 'none'
