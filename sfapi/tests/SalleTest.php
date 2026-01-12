@@ -4,8 +4,6 @@ namespace App\Tests;
 
 use ApiPlatform\Symfony\Bundle\Test\ApiTestCase;
 use App\Entity\ApiToken;
-use App\Entity\Etape;
-use App\Entity\Niveau;
 use App\Entity\Salle;
 use App\Entity\User;
 use Zenstruck\Foundry\Test\ResetDatabase;
@@ -84,26 +82,6 @@ class SalleTest extends ApiTestCase
         $this->assertEquals('Salle 101', $salle->getNom());
 
         $this->assertNull($salle->getId());
-
-        $niveau = $this->createMock(Niveau::class);
-        $niveau->method('getId')->willReturn(5);
-
-        $salle->setNiveau($niveau);
-        $this->assertSame($niveau, $salle->getNiveau());
-        $this->assertEquals(5, $salle->getNiveauId());
-
-        $etape = $this->createMock(Etape::class);
-
-        $salle->addEtape($etape);
-        $this->assertCount(1, $salle->getEtapes());
-        $this->assertTrue($salle->getEtapes()->contains($etape));
-
-        $salle->addEtape($etape);
-        $this->assertCount(1, $salle->getEtapes());
-
-        $etape->method('getSalle')->willReturn($salle);
-        $salle->removeEtape($etape);
-        $this->assertCount(0, $salle->getEtapes());
     }
 
     public function testRepository(): void

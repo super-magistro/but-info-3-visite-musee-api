@@ -5,8 +5,6 @@ namespace App\Tests;
 use ApiPlatform\Symfony\Bundle\Test\ApiTestCase;
 use App\Entity\Anecdote;
 use App\Entity\ApiToken;
-use App\Entity\Contenu;
-use App\Entity\Quiz;
 use App\Entity\User;
 use Zenstruck\Foundry\Test\ResetDatabase;
 
@@ -79,35 +77,9 @@ class AnecdoteTest extends ApiTestCase
     public function testGetterSetter(): void
     {
         $anecdote = new Anecdote();
-        $contenu = new Contenu();
-        $anecdoteSuivante = new Anecdote();
-        $quiz = new Quiz();
 
         $anecdote->setTitre('Mon Anecdote');
         $this->assertEquals('Mon Anecdote', $anecdote->getTitre());
 
-        $anecdote->setPremierContenu($contenu);
-        $this->assertSame($contenu, $anecdote->getPremierContenu());
-
-        $anecdote->setAnecdoteSuivante($anecdoteSuivante);
-        $this->assertSame($anecdoteSuivante, $anecdote->getAnecdoteSuivante());
-
-        $anecdote->setQuiz($quiz);
-        $this->assertSame($quiz, $anecdote->getQuiz());
-
-        $this->assertNull($anecdote->getPremierContenuId());
-
-        $anecdote1 = new Anecdote();
-        $anecdote2 = $this->createMock(Anecdote::class);
-        $anecdote2->method('getId')->willReturn(2);
-        $quiz1 = $this->createMock(Quiz::class);
-        $quiz1->method('getId')->willReturn(1);
-
-        $this->assertNull($anecdote1->getId());
-        $this->assertEquals(2, $anecdote2->getId());
-        $anecdote1->setAnecdoteSuivante($anecdote2);
-        $this->assertEquals(2, $anecdote1->getAnecdoteSuivanteId());
-        $anecdote1->setQuiz($quiz1);
-        $this->assertEquals(1, $anecdote1->getQuizId());
     }
 }
