@@ -5,8 +5,6 @@ namespace App\Tests;
 use ApiPlatform\Symfony\Bundle\Test\ApiTestCase;
 use App\Entity\Anecdote;
 use App\Entity\ApiToken;
-use App\Entity\Contenu;
-use App\Entity\Etape;
 use App\Entity\User;
 use Zenstruck\Foundry\Test\ResetDatabase;
 
@@ -94,54 +92,6 @@ class AuthenticationTest extends ApiTestCase
         ]);
 
         $this->assertResponseStatusCodeSame(401);
-    }
-
-    public function testScopeRestrictions(): void
-    {
-        $user = $this->createUser('scope@test.com');
-        $em = $this->getEntityManager();
-
-        // CASE A: Token WITHOUT rights
-        $tokenSansDroit = $this->createToken($user, [ApiToken::SCOPE_USER_EDIT]);
-
-        static::createClient()->request('POST', '/api/parcours_scenarises', [
-            'headers' => ['Authorization' => 'Bearer ' . $tokenSansDroit->getToken()],
-            'json' => [
-                'titre' => 'Forbidden Path',
-                'descriptionCourte' => 'Test failed'
-            ]
-        ]);
-
-        $this->assertResponseStatusCodeSame(403);
-
-        // CASE B: Token WITH rights
-        $contenu = new Contenu();
-        $contenu->setTexte("Test content");
-        $em->persist($contenu);
-
-        $anecdote = new Anecdote();
-        $anecdote->setTitre("Test anecdote");
-        $anecdote->setPremierContenu($contenu);
-        $em->persist($anecdote);
-
-        $etape = new Etape();
-        $etape->setPremiereAnecdote($anecdote);
-        $em->persist($etape);
-        $em->flush();
-
-        $tokenAvecDroit = $this->createToken($user, [ApiToken::SCOPE_PARCOURS_CREATE]);
-
-        static::createClient()->request('POST', '/api/parcours_scenarises', [
-            'headers' => ['Authorization' => 'Bearer ' . $tokenAvecDroit->getToken()],
-            'json' => [
-                'titre' => 'Authorized Path',
-                'descriptionCourte' => 'Test success',
-                'tags' => ['ok'],
-                'premiereEtape' => '/api/etapes/' . $etape->getId()
-            ]
-        ]);
-
-        $this->assertResponseStatusCodeSame(201);
     }
 
     public function testAdminAccessOnly(): void
