@@ -5,10 +5,40 @@ namespace App\Entity;
 use ApiPlatform\Metadata\ApiResource;
 use App\Entity\Trait\LegacyIdTrait;
 use App\Repository\AnecdoteRepository;
+use App\Security\SecureRules;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Serializer\Attribute\Groups;
+use Symfony\Component\Serializer\Attribute\SerializedName;
 
 #[ORM\Entity(repositoryClass: AnecdoteRepository::class)]
-#[ApiResource]
+#[ApiResource(
+    description: "Les anecdotes des étapes",
+    operations: [
+        new Get(
+            security: SecureRules::USER_READ,
+            securityMessage: SecureRules::MSG_USER_READ
+        ),
+        new GetCollection(
+            security: SecureRules::USER_READ,
+            securityMessage: SecureRules::MSG_USER_READ
+        ),
+        new Post(
+            security: SecureRules::PARCOURS_CREATE,
+            securityMessage: SecureRules::MSG_PARCOURS_CREATE
+        ),
+        new Patch(
+            security: SecureRules::PARCOURS_EDIT,
+            securityMessage: SecureRules::MSG_PARCOURS_EDIT
+        ),
+        new Delete(
+            security: SecureRules::ADMIN_ONLY,
+            securityMessage: SecureRules::MSG_ADMIN_ONLY
+        )
+    ],
+    normalizationContext: [
+        "groups" => ["anecdote:read"]
+    ]
+)]
 class Anecdote
 {
     use LegacyIdTrait;

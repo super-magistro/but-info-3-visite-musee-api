@@ -6,12 +6,45 @@ use ApiPlatform\Metadata\ApiResource;
 use App\Entity\Trait\LegacyIdTrait;
 use App\Entity\Trait\PublicationAwareTrait;
 use App\Repository\DecoupeRepository;
+use ApiPlatform\Metadata\Delete;
+use ApiPlatform\Metadata\Get;
+use ApiPlatform\Metadata\GetCollection;
+use ApiPlatform\Metadata\Patch;
+use ApiPlatform\Metadata\Post;
+use App\Security\SecureRules;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: DecoupeRepository::class)]
-#[ApiResource]
+#[ApiResource(
+    description: "Les niveaux (étages) des salles",
+    operations: [
+        new Get(
+            security: SecureRules::USER_READ,
+            securityMessage: SecureRules::MSG_USER_READ
+        ),
+        new GetCollection(
+            security: SecureRules::USER_READ,
+            securityMessage: SecureRules::MSG_USER_READ
+        ),
+        new Post(
+            security: SecureRules::PARCOURS_CREATE,
+            securityMessage: SecureRules::MSG_PARCOURS_CREATE
+        ),
+        new Patch(
+            security: SecureRules::PARCOURS_EDIT,
+            securityMessage: SecureRules::MSG_PARCOURS_EDIT
+        ),
+        new Delete(
+            security: SecureRules::ADMIN_ONLY,
+            securityMessage: SecureRules::MSG_ADMIN_ONLY
+        )
+    ],
+    normalizationContext: [
+        "groups" => ["niveau:read"]
+    ]
+)]
 class Decoupe
 {
     use LegacyIdTrait;
@@ -118,7 +151,7 @@ class Decoupe
 
     public function removeSalle(Salle $salle): static
     {
-        if ($this->salles->removeElement($salle)) {
+        if ($this->salles->removeElement($salle) and $salle->getNiveau() === $this) {
             // set the owning side to null (unless already changed)
             if ($salle->getDecoupe() === $this) {
                 $salle->setDecoupe(null);

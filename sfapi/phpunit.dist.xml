@@ -11,6 +11,7 @@
          cacheDirectory=".phpunit.cache"
 >
     <php>
+        <env name="APP_ENV" value="test" force="true" />
         <ini name="display_errors" value="1" />
         <ini name="error_reporting" value="-1" />
         <server name="APP_ENV" value="test" force="true" />
@@ -31,6 +32,13 @@
         <include>
             <directory>src</directory>
         </include>
+
+        <exclude>
+            <directory>src/DataFixtures</directory>
+            <directory>migrations</directory>
+            <directory>tests</directory>
+            <file>src/Kernel.php</file>
+        </exclude>
 
         <deprecationTrigger>
             <method>Doctrine\Deprecations\Deprecation::trigger</method>
