@@ -15,12 +15,7 @@ spec:
     spec:
       containers:
         - name: api-container
-
           image: $HARBOR_REGISTRY/$HARBOR_NAMESPACE/sfapi:$CI_COMMIT_SHA
-
-          securityContext:
-            readOnlyRootFilesystem: true
-            allowPrivilegeEscalation: false
           resources:
             limits:
               memory: 100Mi
@@ -33,7 +28,6 @@ spec:
           command: [ "/bin/sh", "-c" ]
           args:
             - |
-              
               echo "Database is reachable. Running migrations..."
               php bin/console doctrine:migrations:migrate --no-interaction
               
@@ -45,33 +39,23 @@ spec:
               exec php-fpm
           ports:
             - containerPort: 9000
-          volumeMounts:
-              - name: symfony-var
-                mountPath: /app/sfapi/var  # Symfony cache and logs here
-              - name: tmp-volume
-                mountPath: /tmp        # Temporary files here
           env:
             - name: DATABASE_URL
               value: "${DATABASE_URL}"
-
             - name: DATABASE_HOST
               value: database-service
-
             - name: DATABASE_PORT
               value: "3306"
-
             - name: MYSQL_DATABASE
               valueFrom:
                 secretKeyRef:
                   name: mysql-credentials
                   key: MYSQL_DATABASE
-
             - name: MYSQL_USER
               valueFrom:
                 secretKeyRef:
                   name: mysql-credentials
                   key: MYSQL_USER
-
             - name: MYSQL_PASSWORD
               valueFrom:
                 secretKeyRef:
@@ -80,4 +64,3 @@ spec:
       automountServiceAccountToken: false
       imagePullSecrets:
         - name: gitlab-auth
-
