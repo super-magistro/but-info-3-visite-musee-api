@@ -59,7 +59,6 @@ build-sfapi:
   only:
     - dev
     - main
-    - dev
 
 # Deploy the 3 images into kubernetes + services and ingress to access the api with an url
 deploy:
@@ -121,6 +120,7 @@ test:
     expire_in: 1h
   only:
     - dev
+    - main
 
 # Scan the code of the project to have a quality check
 build-sonar:
