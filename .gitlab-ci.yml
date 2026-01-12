@@ -57,6 +57,7 @@ build-sfapi:
     - docker build -t $HARBOR_REGISTRY/$HARBOR_NAMESPACE/sfapi:$CI_COMMIT_SHA -f ./build/sfapi/Dockerfile.prod  .
     - docker push $HARBOR_REGISTRY/$HARBOR_NAMESPACE/sfapi:$CI_COMMIT_SHA
   only:
+    - dev
     - main
     - dev
 
