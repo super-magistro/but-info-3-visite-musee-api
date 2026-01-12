@@ -8,6 +8,8 @@ use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
+use App\Entity\Trait\LegacyIdTrait;
+use App\Entity\Trait\PublicationAwareTrait;
 use App\Repository\SalleRepository;
 use App\Security\SecureRules;
 use Doctrine\Common\Collections\ArrayCollection;
@@ -47,30 +49,63 @@ use Symfony\Component\Serializer\Attribute\SerializedName;
 )]
 class Salle
 {
-    #[Groups(["salle:read"])]
+    use LegacyIdTrait;
+    use PublicationAwareTrait;
+
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
     private ?int $id = null;
 
-    #[Groups(["salle:read"])]
     #[ORM\Column(length: 255)]
     private ?string $nom = null;
 
-    #[Groups(["salle:read"])]
     #[ORM\ManyToOne(inversedBy: 'salles')]
     #[ORM\JoinColumn(nullable: false)]
-    private ?Niveau $niveau = null;
+    private ?Decoupe $decoupe = null;
 
     /**
-     * @var Collection<int, Etape>
+     * @var Collection<int, self>
      */
-    #[ORM\OneToMany(targetEntity: Etape::class, mappedBy: 'salle')]
-    private Collection $etapes;
+    #[ORM\OneToMany(targetEntity: Oeuvre::class, mappedBy: 'salle')]
+    private Collection $oeuvres;
 
     public function __construct()
     {
-        $this->etapes = new ArrayCollection();
+        $this->oeuvres = new ArrayCollection();
+    }
+
+    /**
+     * @return Collection<int, self>
+     */
+    public function getOeuvres(): Collection
+    {
+        return $this->oeuvres;
+    }
+
+    public function addOeuvre(self $oeuvre): static
+    {
+        if (!$this->oeuvres->contains($oeuvre)) {
+            $this->oeuvres->add($oeuvre);
+        }
+        return $this;
+    }
+
+    public function removeOeuvre(self $oeuvre): static
+    {
+        if ($this->oeuvres->removeElement($oeuvre)) {
+            // set the owning side to null (unless already changed)
+            if ($oeuvre->getSalle() === $this) {
+                $oeuvre->setSalle(null);
+            }
+        }
+
+        return $this;
+    }
+
+    public function getId(): ?int
+    {
+        return $this->id;
     }
 
     public function getNom(): ?string
@@ -85,14 +120,14 @@ class Salle
         return $this;
     }
 
-    public function getNiveau(): ?Niveau
+    public function getDecoupe(): ?Decoupe
     {
-        return $this->niveau;
+        return $this->decoupe;
     }
 
-    public function setNiveau(?Niveau $niveau): static
+    public function setDecoupe(?Decoupe $decoupe): static
     {
-        $this->niveau = $niveau;
+        $this->decoupe = $decoupe;
 
         return $this;
     }
@@ -131,10 +166,5 @@ class Salle
     {
         // The ?-> permit to avoid a crash if niveau is null
         return $this->niveau?->getId();
-    }
-
-    public function getId(): ?int
-    {
-        return $this->id;
     }
 }

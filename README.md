@@ -27,3 +27,15 @@ docker compose down -v
 ```
 
 Cela réinitialise les volumes, car Docker ne crée la base de données qu'au tout premier démarrage du conteneur.
+
+# Importer un JSON de data existantes
+
+1. Mettre le fichier dans `/src/sfapi`
+
+2. Lancer la stack
+
+3. Exécuter les migrations `php bin/console d:m:m`
+
+    4. Exécuter la commande d'import
+        * LR : `php bin/console app:import-json museum-de-la-rochelle.json museum-de-la-rochelle`
+        * Rochefort : `php bin/console app:import-json musee-hebre-rochefort.json musee-hebre-rochefort`
