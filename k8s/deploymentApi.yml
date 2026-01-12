@@ -16,9 +16,6 @@ spec:
       containers:
         - name: api-container
           image: $HARBOR_REGISTRY/$HARBOR_NAMESPACE/sfapi:$CI_COMMIT_SHA
-          securityContext:
-            readOnlyRootFilesystem: true
-            allowPrivilegeEscalation: false
           resources:
             limits:
               memory: 100Mi
@@ -38,11 +35,6 @@ spec:
               exec php-fpm
           ports:
             - containerPort: 9000
-          volumeMounts:
-            - name: symfony-var
-              mountPath: /app/sfapi/var
-            - name: tmp-volume
-              mountPath: /tmp
           env:
             - name: DATABASE_URL
               value: "${DATABASE_URL}"
