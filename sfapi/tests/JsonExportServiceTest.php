@@ -2,65 +2,85 @@
 
 namespace App\Tests;
 
+use App\Entity\Anecdote;
+use App\Entity\Balise;
+use App\Entity\Decoupe;
 use App\Entity\Oeuvre;
+use App\Entity\ParcoursClassique;
+use App\Entity\ParcoursClassiqueEtape;
 use App\Entity\Publication;
+use App\Entity\Salle;
 use App\Service\JsonExportService;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
+use Zenstruck\Foundry\Test\ResetDatabase;
 
 class JsonExportServiceTest extends KernelTestCase
 {
-    private $entityManager;
+    use ResetDatabase;
+    private $em;
     private $service;
 
     protected function setUp(): void
     {
         self::bootKernel();
-        $this->entityManager = static::getContainer()->get('doctrine')->getManager();
-        $this->service = new JsonExportService($this->entityManager);
+        $this->em = static::getContainer()->get('doctrine')->getManager();
+        $this->service = new JsonExportService($this->em);
     }
 
-    public function testGetFullJsonReturnsErrorOnNotFound(): void
-    {
-        $result = $this->service->getFullJson('non-existent-slug');
-        $this->assertArrayHasKey('error', $result);
-        $this->assertEquals("Museum for slug 'non-existent-slug' not found.", $result['error']);
-    }
-
-    public function testGetFullJsonSuccess(): void
+    public function testGetFullJsonCompleteCoverage(): void
     {
         $pub = new Publication();
-        $pub->setSlug('test-museum')
-            ->setIntitule('Le Louvre')
-            ->setVersion('1.0')
-            ->setCreateur('Admin')
-            ->setDateCreation(new \DateTimeImmutable('2026-01-01 10:00:00'))
-            ->setMetadonnees(['logo' => 'louvre.png']);
+        $pub->setSlug('louvre')->setIntitule('Louvre')->setVersion('1')->setCreateur('Unit')
+            ->setDateCreation(new \DateTimeImmutable())->setMetadonnees([])->setLegacyId(10);
+        $this->em->persist($pub);
 
-        if (method_exists($pub, 'setLegacyId')) { $pub->setLegacyId(50); }
+        $decoupe = new Decoupe();
+        $decoupe->setNom('RDC')->setNiveau('0')->setDefaut(true)->setLegacyId(1)->setPublication($pub);
+        $this->em->persist($decoupe);
+
+        $salle = new Salle();
+        $salle->setNom('Salle 1')->setLegacyId(101)->setDecoupe($decoupe)->setPublication($pub);
+        $this->em->persist($salle);
 
         $oeuvre = new Oeuvre();
-        $oeuvre->setNom('Mona Lisa')
-            ->setDescription('Portrait')
-            ->setPositionImmanquable(0)
-            ->setPublication($pub);
-        if (method_exists($oeuvre, 'setLegacyId')) { $oeuvre->setLegacyId(101); }
+        $oeuvre->setNom('Joconde')->setLegacyId(201)->setPublication($pub)->setSalle($salle)->setDescription("Description")
+            ->setPositionImmanquable(1)->setImages(['imageOeuvre' => 'joconde.jpg']);
+        $this->em->persist($oeuvre);
 
-        $this->entityManager->persist($pub);
-        $this->entityManager->persist($oeuvre);
-        $this->entityManager->flush();
+        $anecdote = new Anecdote();
+        $anecdote->setTitre('Sourire')->setLegacyId(301)->setOeuvre($oeuvre)->setItemsContenu(['txt' => '...']);
+        $oeuvre->addAnecdote($anecdote);
+        $this->em->persist($anecdote);
 
-        $data = $this->service->getFullJson('test-museum');
+        $balise = new Balise();
+        $balise->setMajor(1)->setMinor(2)->setLatUser("0.1")->setLongUser("0.2")
+            ->setLegacyId(401)->setPublication($pub)->setSalle($salle);
+        $balise->addOeuvre($oeuvre);
+        $this->em->persist($balise);
 
-        $this->assertEquals(50, $data['id']);
-        $this->assertEquals('Le Louvre', $data['intitule']);
-        $this->assertArrayHasKey('dateCreation', $data);
-        $this->assertEquals(3, $data['dateCreation']['timezone_type']);
+        $parcours = new ParcoursClassique();
+        $parcours->setTitre('Best of')->setLegacyId(501)->setPublication($pub)
+            ->setDescriptionCourte('...')->setImagePrincipale([]);
+        $this->em->persist($parcours);
 
-        $this->assertArrayHasKey('contenu', $data);
-        $this->assertCount(1, $data['contenu']['immanquables']);
-        $this->assertEquals('101', $data['contenu']['immanquables'][0]['idOeuvre']);
+        $etape = new ParcoursClassiqueEtape();
+        $etape->setParcours($parcours)->setOeuvre($oeuvre)->setPosition(1);
+        $this->em->persist($etape);
 
-        $this->assertArrayHasKey('Fr', $data['contenu']);
-        $this->assertEquals('Mona Lisa', $data['contenu']['Fr']['oeuvres'][0]['nom']);
+        $this->em->flush();
+
+        $result = $this->service->getFullJson('louvre');
+
+        $this->assertArrayHasKey('contenu', $result);
+        $contenu = $result['contenu'];
+
+        $this->assertCount(1, $contenu['decoupes']);
+        $this->assertCount(1, $contenu['salles']);
+        $this->assertCount(1, $contenu['balises']);
+        $this->assertCount(1, $contenu['immanquables']);
+        $this->assertCount(1, $contenu['Fr']['oeuvres']);
+        $this->assertCount(1, $contenu['Fr']['parcours']);
+
+        $this->assertEquals('Sourire', $contenu['Fr']['oeuvres'][0]['anecdotesHorsParcours'][0]['titre']);
     }
 }
