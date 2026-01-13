@@ -47,6 +47,9 @@ class ParcoursClassique
     #[ORM\OrderBy(['position' => 'ASC'])]
     private Collection $etapes;
 
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $cadrePhoto = null;
+
     public function __construct()
     {
         $this->etapes = new ArrayCollection();
@@ -155,6 +158,18 @@ class ParcoursClassique
                 $etape->setParcours(null);
             }
         }
+
+        return $this;
+    }
+
+    public function getCadrePhoto(): ?string
+    {
+        return $this->cadrePhoto;
+    }
+
+    public function setCadrePhoto(?string $cadrePhoto): static
+    {
+        $this->cadrePhoto = $cadrePhoto;
 
         return $this;
     }
