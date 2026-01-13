@@ -35,17 +35,22 @@ use Doctrine\ORM\Mapping as ORM;
         ),
         new Post(
             uriTemplate: '/api/publications',
-            controller: ImportController::class,
-            description: "For parcoursScenarisee purpose only",
+            shortName: "Create a publication or copy another and change the parcours",
             name: 'api_import',
             parameters: [
                 new QueryParameter(
                     key: 'slug',
-                    schema: ['string' => 'type'],
-                    description: 'Unique slug identifier',
+                    schema: ['type' => 'string'],
+                    description: 'Unique slug identifier for the NEW publication',
                     required: true
+                ),
+                new QueryParameter(
+                    key: 'legacyId',
+                    schema: ['type' => 'integer'],
+                    description: 'If set, copies content from this ID (excluding parcours) instead of using body',
+                    required: false
                 )
-            ]
+            ],
         )
     ]
 )]

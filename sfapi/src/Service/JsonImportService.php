@@ -12,12 +12,36 @@ use App\Entity\Publication;
 use App\Entity\Salle;
 use DateTime;
 use Doctrine\ORM\EntityManagerInterface;
+use Exception;
 
 class JsonImportService
 {
+
     public function __construct(
-        private EntityManagerInterface $em
+        private EntityManagerInterface $em,
+        private JsonExportService $jsonExportService
     ) {
+    }
+
+    public function copyFromLegacyId(int $sourceLegacyId, string $targetSlug): void
+    {
+        $sourcePublication = $this->em->getRepository(Publication::class)->findOneBy(['legacyId' => $sourceLegacyId]);
+
+        if (!$sourcePublication) {
+            throw new Exception("Source publication with legacyId '$sourceLegacyId' not found.");
+        }
+
+        $data = $this->jsonExportService->getFullJson($sourcePublication->getSlug());
+
+        if (isset($data['error'])) {
+            throw new Exception($data['error']);
+        }
+
+        if (isset($data['contenu']['Fr']['parcours'])) {
+            unset($data['contenu']['Fr']['parcours']);
+        }
+
+        $this->importFullJson($data, $targetSlug);
     }
 
     /**
