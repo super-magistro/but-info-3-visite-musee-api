@@ -4,9 +4,11 @@ namespace App\Entity;
 
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Get;
+use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\QueryParameter;
 use App\Controller\ExportController;
+use App\Controller\ImportController;
 use App\Entity\Trait\LegacyIdTrait;
 use App\Repository\PublicationRepository;
 use Doctrine\ORM\Mapping as ORM;
@@ -26,6 +28,20 @@ use Doctrine\ORM\Mapping as ORM;
                 new QueryParameter(
                     key: 'slug',
                     schema: ['type' => 'string'],
+                    description: 'Unique slug identifier',
+                    required: true
+                )
+            ]
+        ),
+        new Post(
+            uriTemplate: '/api/publications',
+            controller: ImportController::class,
+            description: "For parcoursScenarisee purpose only",
+            name: 'api_import',
+            parameters: [
+                new QueryParameter(
+                    key: 'slug',
+                    schema: ['string' => 'type'],
                     description: 'Unique slug identifier',
                     required: true
                 )
