@@ -36,17 +36,22 @@ use Doctrine\ORM\Mapping as ORM;
         new Post(
             uriTemplate: '/api/publications',
             controller: ImportController::class,
-            description: "For parcoursScenarisee purpose only",
             name: 'api_import',
             parameters: [
                 new QueryParameter(
                     key: 'slug',
-                    schema: ['string' => 'type'],
-                    description: 'Unique slug identifier',
+                    schema: ['type' => 'string'],
+                    description: 'Unique slug identifier for the NEW publication',
                     required: true
+                ),
+                new QueryParameter(
+                    key: 'legacyId',
+                    schema: ['type' => 'integer'],
+                    description: 'If set, copies content from this ID (excluding parcours) instead of using body',
+                    required: false
                 )
-            ]
-        )
+            ],
+        ),
     ]
 )]
 #[ORM\UniqueConstraint(name: 'uniq_decoupe_legacy_pub', columns: ['legacy_id', 'id'])]
