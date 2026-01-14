@@ -35,16 +35,9 @@ class ImportController extends AbstractController
 
         try {
             if ($legacyId) {
-                $this->jsonImportService->copyFromLegacyId((int)$legacyId, $slug);
+                $this->jsonImportService->copyFromLegacyId($body, $slug, (int)$legacyId);
                 $message = "The publication has been copied from legacyId $legacyId (parcours excluded).";
             } else {
-                $content = $request->getContent();
-                $body = json_decode($content, true);
-
-                if (json_last_error() !== JSON_ERROR_NONE || !is_array($body)) {
-                    return new JsonResponse(['error' => 'Invalid JSON body'], 400);
-                }
-
                 $this->jsonImportService->importFullJson($body, $slug);
                 $message = 'The publication has been imported from JSON.';
             }

@@ -35,7 +35,7 @@ use Doctrine\ORM\Mapping as ORM;
         ),
         new Post(
             uriTemplate: '/api/publications',
-            shortName: "Create a publication or copy another and change the parcours",
+            controller: ImportController::class,
             name: 'api_import',
             parameters: [
                 new QueryParameter(
@@ -51,7 +51,7 @@ use Doctrine\ORM\Mapping as ORM;
                     required: false
                 )
             ],
-        )
+        ),
     ]
 )]
 #[ORM\UniqueConstraint(name: 'uniq_decoupe_legacy_pub', columns: ['legacy_id', 'id'])]
