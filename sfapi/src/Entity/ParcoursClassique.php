@@ -40,12 +40,6 @@ class ParcoursClassique
     #[ORM\Column]
     private array $imagePrincipale = [];
 
-    #[ORM\Column(type: 'json', options: ['default' => '[]'])]
-    private array $tags = [];
-
-    #[ORM\Column(type: 'json', nullable: true)]
-    private ?array $questions = null;
-
     /**
      * @var Collection<int, ParcoursClassiqueEtape>
      */
@@ -134,30 +128,6 @@ class ParcoursClassique
     public function setImagePrincipale(array $imagePrincipale): static
     {
         $this->imagePrincipale = $imagePrincipale;
-
-        return $this;
-    }
-
-    public function getTags(): array
-    {
-        return $this->tags;
-    }
-
-    public function setTags(?array $tags): static
-    {
-        $this->tags = $tags;
-
-        return $this;
-    }
-
-    public function getQuestions(): ?array
-    {
-        return $this->questions;
-    }
-
-    public function setQuestions(?array $questions): static
-    {
-        $this->questions = $questions;
 
         return $this;
     }
