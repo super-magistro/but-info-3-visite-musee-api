@@ -145,12 +145,16 @@ class JsonExportService
 
         $contenu['Fr']['oeuvres'] = $oeuvresFormatted;
 
-        // --- FR : Parcours ---
-        $parcoursList = $this->em->getRepository(ParcoursClassique::class)->findBy([
+        // --- FR : Parcours (Classiques et Scénarisés) ---
+        $parcoursEntities = $this->em->getRepository(ParcoursClassique::class)->findBy([
             'publication' => $publication
         ]);
-        $parcoursFormatted = array_map(function (ParcoursClassique $p) {
 
+        $parcoursClassiques = [];
+        $parcoursScenarises = [];
+
+        foreach ($parcoursEntities as $p) {
+            // Préparation des étapes (commune aux deux types)
             $etapes = [];
             foreach ($p->getEtapes() as $etape) {
                 $etapes[] = [
@@ -160,9 +164,10 @@ class JsonExportService
                 ];
             }
 
-            return [
+            // Construction du tableau de base
+            $pData = [
                 'parcoursSuggere' => $p->getParcoursSuggere() ?? "",
-                'id' => (string)$p->getLegacyId(),
+                'id' => $p->getLegacyId(), // Cast en int pour correspondre au JSON Flutter
                 'duree' => $p->getDuree(),
                 'titre' => $p->getTitre(),
                 'description' => $p->getDescription(),
@@ -170,9 +175,22 @@ class JsonExportService
                 'imagePrincipale' => $p->getImagePrincipale(),
                 'oeuvres' => $etapes
             ];
-        }, $parcoursList);
 
-        $contenu['Fr']['parcours'] = $parcoursFormatted;
+            // Distribution selon le type (présence de questions)
+            if ($p->getQuestions() !== null && !empty($p->getQuestions())) {
+                // C'est un parcours scénarisé : on ajoute les champs spécifiques
+                $pData['tags'] = $p->getTags() ?? [];
+                $pData['questions'] = $p->getQuestions();
+                $parcoursScenarises[] = $pData;
+            } else {
+                // C'est un parcours classique
+                $parcoursClassiques[] = $pData;
+            }
+        }
+
+        // Ajout dans l'arborescence finale
+        $contenu['Fr']['parcours'] = $parcoursClassiques;
+        $contenu['Fr']['parcoursScenarise'] = $parcoursScenarises;
 
         $contenu['Fr']['parcoursMoment'] = $publication->getParcoursMoment();
 
