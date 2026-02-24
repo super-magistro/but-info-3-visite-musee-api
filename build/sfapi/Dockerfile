@@ -20,12 +20,14 @@ ARG USER_ID
 ARG GROUP_NAME
 ARG GROUP_ID
 
+RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/*
+
 # Create system user to run Composer and PHP Commands
 RUN if [ ! -z ${USER_NAME} ] && [ ! -z ${GROUP_NAME} ] && [ ${USER_ID:-0} -ne 0 ] && [ ${GROUP_ID:-0} -ne 0 ] ; then \
     useradd -G www-data,root -u ${USER_ID} -d /home/${USER_NAME} ${USER_NAME} && \
     mkdir -p /home/${USER_NAME}/.composer  && \
     chown -Rf ${USER_NAME}:${GROUP_NAME} /home/${USER_NAME}  && \
     chown -R ${USER_NAME}:${GROUP_NAME} /app \
-    ; fi && composer install --optimize-autoloader --prefer-dist
+    ; fi && composer install --optimize-autoloader --prefer-dist --ignore-platform-req=ext-http
 # Login to container as non-root user 
 USER ${USER_ID:-0}:${GROUP_ID:-0}
