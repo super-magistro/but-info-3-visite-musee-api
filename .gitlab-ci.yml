@@ -57,23 +57,17 @@ build-sfapi:
     - docker login -u $HARBOR_USER -p $HARBOR_TOKEN $HARBOR_REGISTRY/$HARBOR_NAMESPACE
     - docker info
   script:
-    - docker build -t $HARBOR_REGISTRY/$HARBOR_NAMESPACE/sfapi:$CI_COMMIT_SHA -f ./build/sfapi/Dockerfile.prod  .
+    - |
+      if [ "$CI_COMMIT_BRANCH" == "main" ]; then
+        DOCKERFILE="./build/sfapi/Dockerfile.prod"
+      else
+        DOCKERFILE="./build/sfapi/Dockerfile.staging"
+      fi
+    - docker build -t $HARBOR_REGISTRY/$HARBOR_NAMESPACE/sfapi:$CI_COMMIT_SHA -f $DOCKERFILE .
     - docker push $HARBOR_REGISTRY/$HARBOR_NAMESPACE/sfapi:$CI_COMMIT_SHA
-  only:
-    - main
-
-build-sfapi-staging:
-  stage: build
-  tags :
-    - docker
-  before_script:
-    - docker login -u $HARBOR_USER -p $HARBOR_TOKEN $HARBOR_REGISTRY/$HARBOR_NAMESPACE
-    - docker info
-  script:
-    - docker build -t $HARBOR_REGISTRY/$HARBOR_NAMESPACE/sfapi:$CI_COMMIT_SHA -f ./build/sfapi/Dockerfile.staging  .
-    - docker push $HARBOR_REGISTRY/$HARBOR_NAMESPACE/sfapi:$CI_COMMIT_SHA
-  only:
-    - staging
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+    - if: $CI_COMMIT_BRANCH == "staging"
 
 # Deploy the 3 images into kubernetes + services and ingress to access the api with an url
 deploy:
