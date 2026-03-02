@@ -43,7 +43,7 @@ build-nginx:
     - buildah login -u $HARBOR_USER -p $HARBOR_TOKEN $HARBOR_REGISTRY
   script:
     - buildah bud --build-arg SFAPI_BUILDER_IMAGE=$HARBOR_REGISTRY/$HARBOR_NAMESPACE/sfapi:$CI_COMMIT_SHA -t $HARBOR_REGISTRY/$HARBOR_NAMESPACE/nginx:$CI_COMMIT_SHA -f ./build/nginx/Dockerfile.prod .
-    - buildah push -tls-verify=false $HARBOR_REGISTRY/$HARBOR_NAMESPACE/nginx:$CI_COMMIT_SHA
+    - buildah push --tls-verify=false $HARBOR_REGISTRY/$HARBOR_NAMESPACE/nginx:$CI_COMMIT_SHA
   only:
     - main
     - staging
@@ -58,7 +58,7 @@ build-sfapi:
     - buildah login -u $HARBOR_USER -p $HARBOR_TOKEN $HARBOR_REGISTRY
   script:
     - buildah bud -t $HARBOR_REGISTRY/$HARBOR_NAMESPACE/sfapi:$CI_COMMIT_SHA -f ./build/sfapi/Dockerfile.prod  .
-    - buildah push $HARBOR_REGISTRY/$HARBOR_NAMESPACE/sfapi:$CI_COMMIT_SHA
+    - buildah push --tls-verify=false $HARBOR_REGISTRY/$HARBOR_NAMESPACE/sfapi:$CI_COMMIT_SHA
   only:
     - main
     - staging
