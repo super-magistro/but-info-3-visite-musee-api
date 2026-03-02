@@ -10,6 +10,7 @@ variables:
   KUBE_CONTEXT: labs-iut-info/labsagent:labsagentiut
   KUBECTL: "kubectl --insecure-skip-tls-verify"
   K8S_NAMESPACE: ns-sae5-y21 # The namespace in kubernetes
+  K8S_NAMESPACE_STAGING: ns-sae5-y21-staging # The staging namespace in kubernetes
 
 # Use the context for Kube
 .kube-context:
@@ -29,6 +30,7 @@ build-database:
     - docker push $HARBOR_REGISTRY/$HARBOR_NAMESPACE/database:$CI_COMMIT_SHA
   only:
     - main
+    - staging
 
 # Build the nginx image
 build-nginx:
@@ -44,6 +46,7 @@ build-nginx:
     - docker push $HARBOR_REGISTRY/$HARBOR_NAMESPACE/nginx:$CI_COMMIT_SHA
   only:
     - main
+    - staging
 
 # Build the symfony/Api-platform image
 build-sfapi:
@@ -54,10 +57,13 @@ build-sfapi:
     - docker login -u $HARBOR_USER -p $HARBOR_TOKEN $HARBOR_REGISTRY/$HARBOR_NAMESPACE
     - docker info
   script:
-    - docker build -t $HARBOR_REGISTRY/$HARBOR_NAMESPACE/sfapi:$CI_COMMIT_SHA -f ./build/sfapi/Dockerfile.prod  .
+    - |
+      DOCKERFILE="./build/sfapi/Dockerfile.prod"
+    - docker build -t $HARBOR_REGISTRY/$HARBOR_NAMESPACE/sfapi:$CI_COMMIT_SHA -f $DOCKERFILE .
     - docker push $HARBOR_REGISTRY/$HARBOR_NAMESPACE/sfapi:$CI_COMMIT_SHA
-  only:
-    - main
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+    - if: $CI_COMMIT_BRANCH == "staging"
 
 # Deploy the 3 images into kubernetes + services and ingress to access the api with an url
 deploy:
@@ -77,13 +83,38 @@ deploy:
     - $KUBECTL create secret docker-registry gitlab-auth --docker-server=$HARBOR_REGISTRY --docker-username=$HARBOR_USER --docker-password=$HARBOR_TOKEN --namespace=$K8S_NAMESPACE
     - $KUBECTL delete --ignore-not-found=true secret mysql-credentials --namespace=$K8S_NAMESPACE
     - $KUBECTL create secret generic mysql-credentials --from-literal=MYSQL_DATABASE="$DATABASE_NAME" --from-literal=MYSQL_USER="$DATABASE_USER" --from-literal=MYSQL_PASSWORD="$DATABASE_USER_PASSWORD" --from-literal=MYSQL_ROOT_PASSWORD="$DATABASE_ROOT_PASSWORD" --namespace=$K8S_NAMESPACE
-    - cat k8s/deploymentDatabase.yml | envsubst | $KUBECTL apply -f -
-    - cat k8s/deploymentApi.yml | envsubst | $KUBECTL apply -f -
-    - cat k8s/deploymentNginx.yml | envsubst | $KUBECTL apply -f -
-    - cat k8s/services.yml | $KUBECTL apply -f -
-    - cat k8s/ingress.yml | $KUBECTL apply -f -
+    - cat k8s/prod/deploymentDatabase.yml | envsubst | $KUBECTL apply -f -
+    - cat k8s/prod/deploymentApi.yml | envsubst | $KUBECTL apply -f -
+    - cat k8s/prod/deploymentNginx.yml | envsubst | $KUBECTL apply -f -
+    - cat k8s/prod/services.yml | $KUBECTL apply -f -
+    - cat k8s/prod/ingress.yml | $KUBECTL apply -f -
   only:
     - main
+
+deploy-staging:
+  stage: deploy
+  extends: [.kube-context]
+  tags :
+    - docker
+  environment:
+    name: staging
+    url: https://ns-sae5-y21-staging.labs.iut-larochelle.fr
+  image:
+    name: bitnami/kubectl:latest
+    entrypoint: [""]
+  script:
+    - if ! $KUBECTL get ns | grep $K8S_NAMESPACE_STAGING ; then $KUBECTL create namespace $K8S_NAMESPACE_STAGING ; fi
+    - $KUBECTL delete --ignore-not-found=true secret gitlab-auth --namespace=$K8S_NAMESPACE_STAGING
+    - $KUBECTL create secret docker-registry gitlab-auth --docker-server=$HARBOR_REGISTRY --docker-username=$HARBOR_USER --docker-password=$HARBOR_TOKEN --namespace=$K8S_NAMESPACE_STAGING
+    - $KUBECTL delete --ignore-not-found=true secret mysql-credentials --namespace=$K8S_NAMESPACE_STAGING
+    - $KUBECTL create secret generic mysql-credentials --from-literal=MYSQL_DATABASE="$DATABASE_NAME" --from-literal=MYSQL_USER="$DATABASE_USER" --from-literal=MYSQL_PASSWORD="$DATABASE_USER_PASSWORD" --from-literal=MYSQL_ROOT_PASSWORD="$DATABASE_ROOT_PASSWORD" --namespace=$K8S_NAMESPACE_STAGING
+    - cat k8s/staging/deploymentDatabase.yml | envsubst | $KUBECTL apply -f -
+    - cat k8s/staging/deploymentApi.yml | envsubst | $KUBECTL apply -f -
+    - cat k8s/staging/deploymentNginx.yml | envsubst | $KUBECTL apply -f -
+    - cat k8s/staging/services.yml | $KUBECTL apply -f -
+    - cat k8s/staging/ingress.yml | $KUBECTL apply -f -
+  only:
+    - staging
 
 # Run the test of the project
 test:

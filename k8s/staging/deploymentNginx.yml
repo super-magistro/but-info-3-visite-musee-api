@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-image
+  namespace: ns-sae5-y21-staging
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      component: nginx
+  template:
+    metadata:
+      labels:
+        component: nginx
+    spec:
+      containers:
+        - name: nginx-container
+          image: $HARBOR_REGISTRY/$HARBOR_NAMESPACE/nginx:$CI_COMMIT_SHA
+          resources:
+            limits:
+              memory: 100Mi
+            requests:
+              memory: 100Mi
+              cpu: 0.5
+              ephemeral-storage: "1Gi"
+          ports:
+            - containerPort: 80
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: gitlab-auth
