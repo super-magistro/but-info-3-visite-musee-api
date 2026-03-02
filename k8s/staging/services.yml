@@ -1,0 +1,48 @@
+# Services pour exposer les conteneurs
+
+# Service pour API Symfony
+apiVersion: v1
+kind: Service
+metadata:
+  name: sfapi
+  namespace: ns-sae5-y21-staging
+spec:
+  selector:
+    component: api
+  ports:
+    - protocol: TCP
+      port: 9000
+      targetPort: 9000
+  type: ClusterIP
+
+---
+# Service pour la base de données
+apiVersion: v1
+kind: Service
+metadata:
+  name: database-service
+  namespace: ns-sae5-y21-staging
+spec:
+  selector:
+    component: database
+  ports:
+    - protocol: TCP
+      port: 3306
+      targetPort: 3306
+  type: ClusterIP
+
+---
+# Service pour Nginx
+apiVersion: v1
+kind: Service
+metadata:
+  name: nginx-service
+  namespace: ns-sae5-y21-staging
+spec:
+  selector:
+    component: nginx
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 80
+  type: LoadBalancer
