@@ -58,11 +58,7 @@ build-sfapi:
     - docker info
   script:
     - |
-      if [ "$CI_COMMIT_BRANCH" == "main" ]; then
-        DOCKERFILE="./build/sfapi/Dockerfile.prod"
-      else
-        DOCKERFILE="./build/sfapi/Dockerfile.staging"
-      fi
+      DOCKERFILE="./build/sfapi/Dockerfile.prod"
     - docker build -t $HARBOR_REGISTRY/$HARBOR_NAMESPACE/sfapi:$CI_COMMIT_SHA -f $DOCKERFILE .
     - docker push $HARBOR_REGISTRY/$HARBOR_NAMESPACE/sfapi:$CI_COMMIT_SHA
   rules:
