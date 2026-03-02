@@ -6,7 +6,7 @@ metadata:
 spec:
   ingressClassName: nginx
   rules:
-    - host: ns-sae5-y21.labs.iut-larochelle.fr
+    - host: ns-sae5-y21-staging.labs.iut-larochelle.fr
       http:
         paths:
           - path: /
