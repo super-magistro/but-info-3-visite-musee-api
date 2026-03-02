@@ -20,14 +20,14 @@ variables:
 # Build the database image
 build-database:
   stage: build
+  image: quay.io/containers/buildah:latest
   tags :
-    - docker
+    - k8s
   before_script:
-    - docker login -u $HARBOR_USER -p $HARBOR_TOKEN $HARBOR_REGISTRY/$HARBOR_NAMESPACE
-    - docker info
+    - buildah login -u $HARBOR_USER -p $HARBOR_TOKEN $HARBOR_REGISTRY
   script:
-    - docker build -t $HARBOR_REGISTRY/$HARBOR_NAMESPACE/database:$CI_COMMIT_SHA -f ./build/database/Dockerfile .
-    - docker push $HARBOR_REGISTRY/$HARBOR_NAMESPACE/database:$CI_COMMIT_SHA
+    - buildah bud -t $HARBOR_REGISTRY/$HARBOR_NAMESPACE/database:$CI_COMMIT_SHA -f ./build/database/Dockerfile .
+    - buildah push --tls-verify=false $HARBOR_REGISTRY/$HARBOR_NAMESPACE/database:$CI_COMMIT_SHA
   only:
     - main
     - staging
@@ -35,15 +35,15 @@ build-database:
 # Build the nginx image
 build-nginx:
   stage: build
+  image: quay.io/containers/buildah:latest
   needs: ["build-sfapi"]
   tags :
-    - docker
+    - k8s
   before_script:
-    - docker login -u $HARBOR_USER -p $HARBOR_TOKEN $HARBOR_REGISTRY/$HARBOR_NAMESPACE
-    - docker info
+    - buildah login -u $HARBOR_USER -p $HARBOR_TOKEN $HARBOR_REGISTRY
   script:
-    - docker build --build-arg SFAPI_BUILDER_IMAGE=$HARBOR_REGISTRY/$HARBOR_NAMESPACE/sfapi:$CI_COMMIT_SHA -t $HARBOR_REGISTRY/$HARBOR_NAMESPACE/nginx:$CI_COMMIT_SHA -f ./build/nginx/Dockerfile.prod .
-    - docker push $HARBOR_REGISTRY/$HARBOR_NAMESPACE/nginx:$CI_COMMIT_SHA
+    - buildah bud -t $HARBOR_REGISTRY/$HARBOR_NAMESPACE/nginx:$CI_COMMIT_SHA -f ./build/nginx/Dockerfile.prod .
+    - buildah push -tls-verify=false $HARBOR_REGISTRY/$HARBOR_NAMESPACE/nginx:$CI_COMMIT_SHA
   only:
     - main
     - staging
@@ -51,19 +51,17 @@ build-nginx:
 # Build the symfony/Api-platform image
 build-sfapi:
   stage: build
+  image: quay.io/containers/buildah:latest
   tags :
-    - docker
+    - k8s
   before_script:
-    - docker login -u $HARBOR_USER -p $HARBOR_TOKEN $HARBOR_REGISTRY/$HARBOR_NAMESPACE
-    - docker info
+    - buildah login -u $HARBOR_USER -p $HARBOR_TOKEN $HARBOR_REGISTRY
   script:
-    - |
-      DOCKERFILE="./build/sfapi/Dockerfile.prod"
-    - docker build -t $HARBOR_REGISTRY/$HARBOR_NAMESPACE/sfapi:$CI_COMMIT_SHA -f $DOCKERFILE .
-    - docker push $HARBOR_REGISTRY/$HARBOR_NAMESPACE/sfapi:$CI_COMMIT_SHA
-  rules:
-    - if: $CI_COMMIT_BRANCH == "main"
-    - if: $CI_COMMIT_BRANCH == "staging"
+    - buildah bud -t $HARBOR_REGISTRY/$HARBOR_NAMESPACE/sfapi:$CI_COMMIT_SHA -f ./build/sfapi/Dockerfile.prod  .
+    - buildah push $HARBOR_REGISTRY/$HARBOR_NAMESPACE/sfapi:$CI_COMMIT_SHA
+  only:
+    - main
+    - staging
 
 # Deploy the 3 images into kubernetes + services and ingress to access the api with an url
 deploy:
