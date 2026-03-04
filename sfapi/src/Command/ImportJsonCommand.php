@@ -32,38 +32,29 @@ class ImportJsonCommand extends Command
 
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
-        $io = new SymfonyStyle($input, $output);
         $filename = $input->getArgument('filename');
         $slug = $input->getArgument('slug');
 
         $jsonPath = $this->projectDir . '/' . $filename;
 
         if (!file_exists($jsonPath)) {
-            $io->error("File $filename not found at path: $jsonPath");
             return Command::FAILURE;
         }
-
-        $io->title("Starting Import: $slug");
 
         try {
             $jsonContent = file_get_contents($jsonPath);
             $data = json_decode($jsonContent, true);
 
             if (json_last_error() !== JSON_ERROR_NONE) {
-                $io->error("Invalid JSON format: " . json_last_error_msg());
                 return Command::FAILURE;
             }
-
-            $io->text("Processing data and persisting to database...");
 
             // Appel au service
             $this->jsonImportService->importFullJson($data, $slug);
 
-            $io->success("Import of '$filename' for Museum '$slug' completed successfully!");
             return Command::SUCCESS;
 
         } catch (\Exception $e) {
-            $io->error("An error occurred during import: " . $e->getMessage());
             return Command::FAILURE;
         }
     }
