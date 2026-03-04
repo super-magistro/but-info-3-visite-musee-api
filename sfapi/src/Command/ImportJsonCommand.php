@@ -32,7 +32,6 @@ class ImportJsonCommand extends Command
 
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
-        $io = new SymfonyStyle($input, $output);
         $filename = $input->getArgument('filename');
         $slug = $input->getArgument('slug');
 
@@ -53,7 +52,6 @@ class ImportJsonCommand extends Command
             // Appel au service
             $this->jsonImportService->importFullJson($data, $slug);
 
-            $io->success("Import of '$filename' for Museum '$slug' completed successfully!");
             return Command::SUCCESS;
 
         } catch (\Exception $e) {
