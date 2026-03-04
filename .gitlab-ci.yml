@@ -93,7 +93,8 @@ deploy-staging:
   stage: deploy
   extends: [.kube-context]
   tags :
-    - docker
+    - k8s
+  dependencies: []
   environment:
     name: staging
     url: https://ns-sae5-y21-staging.labs.iut-larochelle.fr
