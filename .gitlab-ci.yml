@@ -160,6 +160,7 @@ build-sonar:
     entrypoint: [""]
   tags :
     - docker
+  dependencies: []
   cache:
     policy: pull-push
     key: "sonar-cache-$CI_COMMIT_REF_SLUG"
