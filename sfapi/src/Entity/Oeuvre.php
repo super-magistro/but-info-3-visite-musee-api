@@ -73,6 +73,9 @@ class Oeuvre
     #[ORM\ManyToMany(targetEntity: Balise::class, mappedBy: 'oeuvres')]
     private Collection $balises;
 
+    #[ORM\OneToOne(mappedBy: 'oeuvre', cascade: ['persist', 'remove'])]
+    private ?Quiz $quiz = null;
+
     public function __construct()
     {
         $this->anecdotes = new ArrayCollection();
@@ -257,6 +260,28 @@ class Oeuvre
         if ($this->balises->removeElement($balise)) {
             $balise->removeOeuvre($this);
         }
+
+        return $this;
+    }
+
+    public function getQuiz(): ?Quiz
+    {
+        return $this->quiz;
+    }
+
+    public function setQuiz(?Quiz $quiz): static
+    {
+        // unset the owning side of the relation if necessary
+        if ($quiz === null && $this->quiz !== null) {
+            $this->quiz->setOeuvre(null);
+        }
+
+        // set the owning side of the relation if necessary
+        if ($quiz !== null && $quiz->getOeuvre() !== $this) {
+            $quiz->setOeuvre($this);
+        }
+
+        $this->quiz = $quiz;
 
         return $this;
     }
