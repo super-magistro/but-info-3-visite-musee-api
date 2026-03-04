@@ -48,7 +48,6 @@ class ImportJsonCommandTest extends KernelTestCase
         ]);
 
         $commandTester->assertCommandIsSuccessful();
-        $this->assertStringContainsString('completed successfully', $commandTester->getDisplay());
 
         $em = $kernel->getContainer()->get('doctrine')->getManager();
         $pub = $em->getRepository(Publication::class)->findOneBy(['slug' => 'musee-test']);

@@ -56,6 +56,18 @@ class ParcoursClassique
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $cadrePhoto = null;
 
+    #[ORM\Column(nullable: true)]
+    private ?int $notation = null;
+
+    #[ORM\Column]
+    private ?int $nbNotation = 0;
+
+    #[ORM\Column(nullable: true)]
+    private ?int $temps = null;
+
+    #[ORM\Column]
+    private ?int $nbChrono = 0;
+
     public function __construct()
     {
         $this->etapes = new ArrayCollection();
@@ -200,6 +212,64 @@ class ParcoursClassique
     public function setCadrePhoto(?string $cadrePhoto): static
     {
         $this->cadrePhoto = $cadrePhoto;
+
+        return $this;
+    }
+
+    public function getNotation(): ?int
+    {
+        return $this->notation;
+    }
+
+    public function setNotation(?int $notation): static
+    {
+        if($this->notation == null) {
+            $this->notation = $notation;
+        } else {
+            $this->notation = ($this->notation * $this->nbNotation + $notation) / $this->nbNotation + 1;
+        }
+        $this->setNbNotation($this->nbNotation + 1);
+
+        return $this;
+    }
+
+    public function getNbNotation(): ?int
+    {
+        return $this->nbNotation;
+    }
+
+    public function setNbNotation(int $nbNotation): static
+    {
+        $this->nbNotation = $nbNotation;
+
+        return $this;
+    }
+
+    public function getTemps(): ?int
+    {
+        return $this->temps;
+    }
+
+    public function setTemps(?int $temps): static
+    {
+        if($this->temps == null) {
+            $this->temps = $temps;
+        } else {
+            $this->temps = ($this->temps * $this->nbChrono + $temps) / $this->nbChrono + 1;
+        }
+        $this->setNbChrono($this->nbChrono + 1);
+
+        return $this;
+    }
+
+    public function getNbChrono(): ?int
+    {
+        return $this->nbChrono;
+    }
+
+    public function setNbChrono(int $nbChrono): static
+    {
+        $this->nbChrono = $nbChrono;
 
         return $this;
     }
