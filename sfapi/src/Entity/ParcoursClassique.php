@@ -50,6 +50,15 @@ class ParcoursClassique
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $cadrePhoto = null;
 
+    #[ORM\Column(nullable: true)]
+    private ?float $notation = null;
+
+    #[ORM\Column]
+    private ?int $nbNotation = null;
+
+    #[ORM\Column(nullable: true)]
+    private ?float $temps = null;
+
     public function __construct()
     {
         $this->etapes = new ArrayCollection();
@@ -170,6 +179,42 @@ class ParcoursClassique
     public function setCadrePhoto(?string $cadrePhoto): static
     {
         $this->cadrePhoto = $cadrePhoto;
+
+        return $this;
+    }
+
+    public function getNotation(): ?float
+    {
+        return $this->notation;
+    }
+
+    public function setNotation(?float $notation): static
+    {
+        $this->notation = $notation;
+
+        return $this;
+    }
+
+    public function getNbNotation(): ?int
+    {
+        return $this->nbNotation;
+    }
+
+    public function setNbNotation(int $nbNotation): static
+    {
+        $this->nbNotation = $nbNotation;
+
+        return $this;
+    }
+
+    public function getTemps(): ?float
+    {
+        return $this->temps;
+    }
+
+    public function setTemps(?float $temps): static
+    {
+        $this->temps = $temps;
 
         return $this;
     }
