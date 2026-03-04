@@ -23,7 +23,7 @@ DATABASE_PORT=
 3. Si pour une raison ou pour une autre il y a eu une erreur dans votre premier lancement de la stack, effectuer :
 
 ```bash
-docker compose down -v 
+docker compose down -v
 ```
 
 Cela réinitialise les volumes, car Docker ne crée la base de données qu'au tout premier démarrage du conteneur.
