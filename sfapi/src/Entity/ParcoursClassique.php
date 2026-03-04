@@ -60,7 +60,7 @@ class ParcoursClassique
     private ?float $notation = null;
 
     #[ORM\Column]
-    private ?int $nbNotation = null;
+    private ?int $nbNotation = 0;
 
     #[ORM\Column(nullable: true)]
     private ?float $temps = null;
