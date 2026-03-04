@@ -68,7 +68,8 @@ deploy:
   stage: deploy
   extends: [.kube-context]
   tags :
-    - docker
+    - k8s
+  dependencies: []
   environment:
     name: production
     url: https://ns-sae5-y21.labs.iut-larochelle.fr
