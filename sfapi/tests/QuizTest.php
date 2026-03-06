@@ -91,4 +91,11 @@ class QuizTest extends ApiTestCase
         $quiz->setOeuvre($oeuvre);
         $this->assertSame($oeuvre, $quiz->getOeuvre());
     }
+
+    public function testRepositoryCount(): void
+    {
+        self::bootKernel();
+        $repo = static::getContainer()->get('doctrine')->getRepository(Quiz::class);
+        $this->assertIsInt($repo->count([]));
+    }
 }
