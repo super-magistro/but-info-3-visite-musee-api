@@ -3,15 +3,34 @@
 namespace App\Entity;
 
 use ApiPlatform\Metadata\ApiResource;
+use ApiPlatform\Metadata\Get;
+use ApiPlatform\Metadata\GetCollection;
+use ApiPlatform\Metadata\Post;
+use App\Controller\infoParcoursScenariseController;
 use App\Entity\Trait\LegacyIdTrait;
 use App\Entity\Trait\PublicationAwareTrait;
 use App\Repository\ParcoursRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Serializer\Annotation\Groups;
 
 #[ORM\Entity(repositoryClass: ParcoursRepository::class)]
-#[ApiResource]
+#[ApiResource(
+    operations: [
+        new Get(),
+        new GetCollection(),
+        new Get(
+            uriTemplate: '/parcours/{id}/note',
+            normalizationContext: ['groups' => ['parcours:read']]
+        ),
+        new Post(
+            uriTemplate: '/parcours/{id}/noter',
+            controller: infoParcoursScenariseController::class,
+            denormalizationContext: ['groups' => ['parcours:write:info']],
+        )
+    ]
+)]
 class ParcoursClassique
 {
     use LegacyIdTrait;
@@ -57,15 +76,19 @@ class ParcoursClassique
     private ?string $cadrePhoto = null;
 
     #[ORM\Column(nullable: true)]
-    private ?int $notation = null;
+    #[Groups(['parcours:read', 'parcours:write:info'])]
+    private ?float $notation = null;
 
     #[ORM\Column]
+    #[Groups(['parcours:read'])]
     private ?int $nbNotation = 0;
 
     #[ORM\Column(nullable: true)]
+    #[Groups(['parcours:read', 'parcours:write:info'])]
     private ?int $temps = null;
 
     #[ORM\Column]
+    #[Groups(['parcours:read'])]
     private ?int $nbChrono = 0;
 
     public function __construct()
@@ -216,19 +239,21 @@ class ParcoursClassique
         return $this;
     }
 
-    public function getNotation(): ?int
+    public function getNotation(): ?float
     {
         return $this->notation;
     }
 
-    public function setNotation(?int $notation): static
+    public function setNotation(?float $notation): static
     {
-        if($this->notation == null) {
+        if ($this->notation === null || $this->nbNotation === 0) {
             $this->notation = $notation;
+            $this->nbNotation = 1;
         } else {
-            $this->notation = ($this->notation * $this->nbNotation + $notation) / $this->nbNotation + 1;
+            $nouvelleSomme = ($this->notation * $this->nbNotation) + $notation;
+            $this->nbNotation++;
+            $this->notation = $nouvelleSomme / $this->nbNotation;
         }
-        $this->setNbNotation($this->nbNotation + 1);
 
         return $this;
     }
@@ -252,12 +277,14 @@ class ParcoursClassique
 
     public function setTemps(?int $temps): static
     {
-        if($this->temps == null) {
+        if ($this->temps === null || $this->nbChrono === 0) {
             $this->temps = $temps;
+            $this->nbChrono = 1;
         } else {
-            $this->temps = ($this->temps * $this->nbChrono + $temps) / $this->nbChrono + 1;
+            $nouvelleSomme = ($this->temps * $this->nbChrono) + $temps;
+            $this->nbChrono++;
+            $this->temps = (int) round($nouvelleSomme / $this->nbChrono);
         }
-        $this->setNbChrono($this->nbChrono + 1);
 
         return $this;
     }
