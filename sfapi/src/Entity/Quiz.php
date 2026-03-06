@@ -96,22 +96,22 @@ class Quiz
         return $this->indices_bonus;
     }
 
-    public function addIndicesBonu(Indice $indicesBonu): static
+    public function addIndicesBonus(Indice $indicesBonus): static
     {
-        if (!$this->indices_bonus->contains($indicesBonu)) {
-            $this->indices_bonus->add($indicesBonu);
-            $indicesBonu->setQuiz($this);
+        if (!$this->indices_bonus->contains($indicesBonus)) {
+            $this->indices_bonus->add($indicesBonus);
+            $indicesBonus->setQuiz($this);
         }
 
         return $this;
     }
 
-    public function removeIndicesBonu(Indice $indicesBonu): static
+    public function removeIndicesBonus(Indice $indicesBonus): static
     {
-        if ($this->indices_bonus->removeElement($indicesBonu)) {
+        if ($this->indices_bonus->removeElement($indicesBonus)) {
             // set the owning side to null (unless already changed)
-            if ($indicesBonu->getQuiz() === $this) {
-                $indicesBonu->setQuiz(null);
+            if ($indicesBonus->getQuiz() === $this) {
+                $indicesBonus->setQuiz(null);
             }
         }
 
