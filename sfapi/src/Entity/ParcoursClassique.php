@@ -71,7 +71,7 @@ class ParcoursClassique
 
     #[ORM\Column(nullable: true)]
     #[Groups(['parcours:read', 'parcours:write:info'])]
-    private ?int $notation = null;
+    private ?float $notation = null;
 
     #[ORM\Column]
     #[Groups(['parcours:read'])]
@@ -233,12 +233,12 @@ class ParcoursClassique
         return $this;
     }
 
-    public function getNotation(): ?int
+    public function getNotation(): ?float
     {
         return $this->notation;
     }
 
-    public function setNotation(?int $notation): static
+    public function setNotation(?float $notation): static
     {
         if ($this->notation === null || $this->nbNotation === 0) {
             $this->notation = $notation;
