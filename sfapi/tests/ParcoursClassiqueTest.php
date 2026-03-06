@@ -102,6 +102,40 @@ class ParcoursClassiqueTest extends ApiTestCase
         $this->assertCount(0, $parcours->getEtapes());
     }
 
+    public function testNotationLogic(): void
+    {
+        $parcours = new ParcoursClassique();
+
+        $parcours->setNotation(5.0);
+        $this->assertEquals(5.0, $parcours->getNotation());
+        $this->assertEquals(1, $parcours->getNbNotation());
+
+        $parcours->setNotation(3.0);
+        $this->assertEquals(4.0, $parcours->getNotation());
+        $this->assertEquals(2, $parcours->getNbNotation());
+
+        $parcours->setNotation(1.0);
+        $this->assertEquals(3.0, $parcours->getNotation());
+        $this->assertEquals(3, $parcours->getNbNotation());
+
+        $parcours->setNotation(1.0);
+        $this->assertEquals(2.5, $parcours->getNotation());
+        $this->assertEquals(4, $parcours->getNbNotation());
+    }
+
+    public function testTempsLogic(): void
+    {
+        $parcours = new ParcoursClassique();
+
+        $parcours->setTemps(30);
+        $this->assertEquals(30, $parcours->getTemps());
+        $this->assertEquals(1, $parcours->getNbChrono());
+
+        $parcours->setTemps(60);
+        $this->assertEquals(45, $parcours->getTemps());
+        $this->assertEquals(2, $parcours->getNbChrono());
+    }
+
     public function testRepositoryCount(): void
     {
         self::bootKernel();

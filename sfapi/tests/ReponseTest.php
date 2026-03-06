@@ -52,4 +52,11 @@ class ReponseTest extends ApiTestCase
         $this->assertSame($reponse, $reponse->setQuiz($quiz));
         $this->assertSame($quiz, $reponse->getQuiz());
     }
+
+    public function testRepositoryCount(): void
+    {
+        self::bootKernel();
+        $repo = static::getContainer()->get('doctrine')->getRepository(Reponse::class);
+        $this->assertIsInt($repo->count([]));
+    }
 }

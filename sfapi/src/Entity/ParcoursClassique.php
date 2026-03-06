@@ -246,7 +246,7 @@ class ParcoursClassique
         } else {
             $nouvelleSomme = ($this->notation * $this->nbNotation) + $notation;
             $this->nbNotation++;
-            $this->notation = (int) round($nouvelleSomme / $this->nbNotation);
+            $this->notation = $nouvelleSomme / $this->nbNotation;
         }
 
         return $this;

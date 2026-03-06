@@ -54,4 +54,11 @@ class IndiceTest extends ApiTestCase
         $indice = new Indice();
         $this->assertNull($indice->getId());
     }
+
+    public function testRepositoryCount(): void
+    {
+        self::bootKernel();
+        $repo = static::getContainer()->get('doctrine')->getRepository(Indice::class);
+        $this->assertIsInt($repo->count([]));
+    }
 }
