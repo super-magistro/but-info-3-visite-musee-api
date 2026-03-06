@@ -68,7 +68,8 @@ deploy:
   stage: deploy
   extends: [.kube-context]
   tags :
-    - docker
+    - k8s
+  dependencies: []
   environment:
     name: production
     url: https://ns-sae5-y21.labs.iut-larochelle.fr
@@ -93,7 +94,8 @@ deploy-staging:
   stage: deploy
   extends: [.kube-context]
   tags :
-    - docker
+    - k8s
+  dependencies: []
   environment:
     name: staging
     url: https://ns-sae5-y21-staging.labs.iut-larochelle.fr
@@ -120,6 +122,7 @@ test:
   image: forge-registry.iut-larochelle.fr/php-fpm-composer/iutlr-info-php8.2-fpm-composer2
   tags:
     - docker
+  dependencies: []
   services:
     - name: mariadb:10.11
       alias: database

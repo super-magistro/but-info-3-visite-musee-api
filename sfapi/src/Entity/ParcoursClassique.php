@@ -3,15 +3,34 @@
 namespace App\Entity;
 
 use ApiPlatform\Metadata\ApiResource;
+use ApiPlatform\Metadata\Get;
+use ApiPlatform\Metadata\GetCollection;
+use ApiPlatform\Metadata\Post;
+use App\Controller\infoParcoursScenariseController;
 use App\Entity\Trait\LegacyIdTrait;
 use App\Entity\Trait\PublicationAwareTrait;
 use App\Repository\ParcoursRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Serializer\Annotation\Groups;
 
 #[ORM\Entity(repositoryClass: ParcoursRepository::class)]
-#[ApiResource]
+#[ApiResource(
+    operations: [
+        new Get(),
+        new GetCollection(),
+        new Get(
+            uriTemplate: '/parcours/{id}/note',
+            normalizationContext: ['groups' => ['parcours:read']]
+        ),
+        new Post(
+            uriTemplate: '/parcours/{id}/noter',
+            controller: infoParcoursScenariseController::class,
+            denormalizationContext: ['groups' => ['parcours:write:info']],
+        )
+    ]
+)]
 class ParcoursClassique
 {
     use LegacyIdTrait;
@@ -49,6 +68,22 @@ class ParcoursClassique
 
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $cadrePhoto = null;
+
+    #[ORM\Column(nullable: true)]
+    #[Groups(['parcours:read', 'parcours:write:info'])]
+    private ?float $notation = null;
+
+    #[ORM\Column]
+    #[Groups(['parcours:read'])]
+    private ?int $nbNotation = 0;
+
+    #[ORM\Column(nullable: true)]
+    #[Groups(['parcours:read', 'parcours:write:info'])]
+    private ?int $temps = null;
+
+    #[ORM\Column]
+    #[Groups(['parcours:read'])]
+    private ?int $nbChrono = 0;
 
     public function __construct()
     {
@@ -170,6 +205,68 @@ class ParcoursClassique
     public function setCadrePhoto(?string $cadrePhoto): static
     {
         $this->cadrePhoto = $cadrePhoto;
+
+        return $this;
+    }
+
+    public function getNotation(): ?float
+    {
+        return $this->notation;
+    }
+
+    public function setNotation(?float $notation): static
+    {
+        if ($this->notation === null || $this->nbNotation === 0) {
+            $this->notation = $notation;
+            $this->nbNotation = 1;
+        } else {
+            $nouvelleSomme = ($this->notation * $this->nbNotation) + $notation;
+            $this->nbNotation++;
+            $this->notation = $nouvelleSomme / $this->nbNotation;
+        }
+
+        return $this;
+    }
+
+    public function getNbNotation(): ?int
+    {
+        return $this->nbNotation;
+    }
+
+    public function setNbNotation(int $nbNotation): static
+    {
+        $this->nbNotation = $nbNotation;
+
+        return $this;
+    }
+
+    public function getTemps(): ?int
+    {
+        return $this->temps;
+    }
+
+    public function setTemps(?int $temps): static
+    {
+        if ($this->temps === null || $this->nbChrono === 0) {
+            $this->temps = $temps;
+            $this->nbChrono = 1;
+        } else {
+            $nouvelleSomme = ($this->temps * $this->nbChrono) + $temps;
+            $this->nbChrono++;
+            $this->temps = (int) round($nouvelleSomme / $this->nbChrono);
+        }
+
+        return $this;
+    }
+
+    public function getNbChrono(): ?int
+    {
+        return $this->nbChrono;
+    }
+
+    public function setNbChrono(int $nbChrono): static
+    {
+        $this->nbChrono = $nbChrono;
 
         return $this;
     }
