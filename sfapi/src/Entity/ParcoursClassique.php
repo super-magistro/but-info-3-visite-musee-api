@@ -51,7 +51,7 @@ class ParcoursClassique
     private ?string $cadrePhoto = null;
 
     #[ORM\Column(nullable: true)]
-    private ?int $notation = null;
+    private ?float $notation = null;
 
     #[ORM\Column]
     private ?int $nbNotation = 0;
@@ -186,12 +186,12 @@ class ParcoursClassique
         return $this;
     }
 
-    public function getNotation(): ?int
+    public function getNotation(): ?float
     {
         return $this->notation;
     }
 
-    public function setNotation(?int $notation): static
+    public function setNotation(?float $notation): static
     {
         if($this->notation == null) {
             $this->notation = $notation;
