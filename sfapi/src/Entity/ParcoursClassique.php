@@ -4,6 +4,7 @@ namespace App\Entity;
 
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Get;
+use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Post;
 use App\Controller\infoParcoursScenariseController;
 use App\Entity\Trait\LegacyIdTrait;
@@ -17,7 +18,12 @@ use Symfony\Component\Serializer\Annotation\Groups;
 #[ORM\Entity(repositoryClass: ParcoursRepository::class)]
 #[ApiResource(
     operations: [
-        new Get(normalizationContext: ['groups' => ['parcours:read']]),
+        new Get(),
+        new GetCollection(),
+        new Get(
+            uriTemplate: '/parcours/{id}/note',
+            normalizationContext: ['groups' => ['parcours:read']]
+        ),
         new Post(
             uriTemplate: '/parcours/{id}/noter',
             controller: infoParcoursScenariseController::class,
