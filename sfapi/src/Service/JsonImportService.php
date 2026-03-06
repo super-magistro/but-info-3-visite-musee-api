@@ -5,10 +5,13 @@ namespace App\Service;
 use App\Entity\Anecdote;
 use App\Entity\Balise;
 use App\Entity\Decoupe;
+use App\Entity\Indice;
 use App\Entity\Oeuvre;
 use App\Entity\ParcoursClassique;
 use App\Entity\ParcoursClassiqueEtape;
 use App\Entity\Publication;
+use App\Entity\Quiz;
+use App\Entity\Reponse;
 use App\Entity\Salle;
 use DateTime;
 use Doctrine\ORM\EntityManagerInterface;
@@ -286,6 +289,41 @@ class JsonImportService
 
                     if (isset($pItem['questions'])) {
                         $parcours->setQuestions($pItem['questions']);
+
+                        // Pour récupérer les indices
+                        if (isset($pItem['questions']['enigme_finale']['indices'])) {
+                            foreach ($pItem['questions']['enigme_finale']['indices'] as $indiceData) {
+                                $indice = new Indice();
+                                $indice->setTitre($indiceData['value']);
+                                $this->em->persist($indice);
+                            }
+                        }
+
+                        if (isset($pItem['questions']['dialogues_par_oeuvre'])) {
+                            foreach ($pItem['questions']['dialogues_par_oeuvre'] as $idOeuvre => $contenu) {
+
+                                if (isset($contenu['quiz'])) {
+                                    $quizData = $contenu['quiz'];
+
+                                    $quiz = new Quiz();
+                                    $quiz->setTitre($quizData['titre']);
+                                    $quiz->setQuestion($quizData['question']);
+
+                                    $this->em->persist($quiz);
+
+                                    if (isset($quizData['reponses'])) {
+                                        foreach ($quizData['reponses'] as $reponseData) {
+                                            $reponse = new Reponse();
+                                            $reponse->setTitre($reponseData['titre']);
+                                            $reponse->setBonneReponse($reponseData['bonne_reponse'] ? 1 : 0);
+                                            $reponse->setQuiz($quiz);
+
+                                            $this->em->persist($reponse);
+                                        }
+                                    }
+                                }
+                            }
+                        }
                     } else {
                         $parcours->setQuestions(null); // Reset si classique
                     }

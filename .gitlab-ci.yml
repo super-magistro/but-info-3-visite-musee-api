@@ -122,6 +122,7 @@ test:
   image: forge-registry.iut-larochelle.fr/php-fpm-composer/iutlr-info-php8.2-fpm-composer2
   tags:
     - docker
+  dependencies: []
   services:
     - name: mariadb:10.11
       alias: database
