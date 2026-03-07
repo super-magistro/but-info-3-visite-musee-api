@@ -77,13 +77,17 @@ class ParcoursClassiqueTest extends ApiTestCase
             ->setDescription('Un résumé assez long')
             ->setDescriptionCourte('Un résumé court')
             ->setDuree('45 min')
-            ->setParcoursSuggere('Parcours');
+            ->setParcoursSuggere('Parcours')
+            ->setCadrePhoto('chemin/vers/cadrePhoto.png')
+            ->setTags(['Famille', 'Animaux']);
 
         $this->assertEquals('Parcours des Chefs d\'œuvre', $parcours->getTitre());
         $this->assertEquals('Un résumé assez long', $parcours->getDescription());
         $this->assertEquals('Un résumé court', $parcours->getDescriptionCourte());
         $this->assertEquals('45 min', $parcours->getDuree());
         $this->assertEquals('Parcours', $parcours->getParcoursSuggere());
+        $this->assertEquals('chemin/vers/cadrePhoto.png', $parcours->getCadrePhoto());
+        $this->assertEquals(['Famille', 'Animaux'], $parcours->getTags());
 
         $imageData = ['url' => 'header.jpg', 'alt' => 'Vue du musée'];
         $parcours->setImagePrincipale($imageData);
@@ -121,6 +125,9 @@ class ParcoursClassiqueTest extends ApiTestCase
         $parcours->setNotation(1.0);
         $this->assertEquals(2.5, $parcours->getNotation());
         $this->assertEquals(4, $parcours->getNbNotation());
+
+        $parcours->setNbNotation(8);
+        $this->assertEquals(8, $parcours->getNbNotation());
     }
 
     public function testTempsLogic(): void
@@ -134,6 +141,9 @@ class ParcoursClassiqueTest extends ApiTestCase
         $parcours->setTemps(60);
         $this->assertEquals(45, $parcours->getTemps());
         $this->assertEquals(2, $parcours->getNbChrono());
+
+        $parcours->setNbChrono(6);
+        $this->assertEquals(6, $parcours->getNbChrono());
     }
 
     public function testRepositoryCount(): void

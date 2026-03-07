@@ -4,6 +4,8 @@ namespace App\Tests;
 
 use ApiPlatform\Symfony\Bundle\Test\ApiTestCase;
 use App\Entity\ApiToken;
+use App\Entity\Decoupe;
+use App\Entity\Oeuvre;
 use App\Entity\Salle;
 use App\Entity\User;
 use Zenstruck\Foundry\Test\ResetDatabase;
@@ -74,6 +76,11 @@ class SalleTest extends ApiTestCase
         ]);
     }
 
+    private function getSalle(): Salle
+    {
+        return new Salle();
+    }
+
     public function testSalleGettersSettersAndCollections(): void
     {
         $salle = new Salle();
@@ -82,6 +89,41 @@ class SalleTest extends ApiTestCase
         $this->assertEquals('Salle 101', $salle->getNom());
 
         $this->assertNull($salle->getId());
+    }
+
+    public function testRelationDecoupe(): void
+    {
+        $salle = $this->getSalle();
+        $decoupe = $this->createMock(Decoupe::class);
+
+        $salle->setDecoupe($decoupe);
+        $this->assertSame($decoupe, $salle->getDecoupe());
+    }
+
+    public function testOeuvresCollection(): void
+    {
+        $salle = $this->getSalle();
+        $oeuvre = $this->createMock(Oeuvre::class);
+
+        $salle->addOeuvre($oeuvre);
+        $this->assertTrue($salle->getOeuvres()->contains($oeuvre));
+
+        $oeuvre->method('getSalle')->willReturn($salle);
+        $oeuvre->expects($this->once())->method('setSalle')->with(null);
+
+        $salle->removeOeuvre($oeuvre);
+        $this->assertFalse($salle->getOeuvres()->contains($oeuvre));
+    }
+
+
+    public function testTraits(): void
+    {
+        $salle = $this->getSalle();
+
+        if (method_exists($salle, 'setLegacyId')) {
+            $salle->setLegacyId('OLD_123');
+            $this->assertEquals('OLD_123', $salle->getLegacyId());
+        }
     }
 
     public function testRepository(): void
