@@ -83,7 +83,7 @@ class Salle
         return $this->oeuvres;
     }
 
-    public function addOeuvre(self $oeuvre): static
+    public function addOeuvre(Oeuvre $oeuvre): static
     {
         if (!$this->oeuvres->contains($oeuvre)) {
             $this->oeuvres->add($oeuvre);
@@ -91,7 +91,7 @@ class Salle
         return $this;
     }
 
-    public function removeOeuvre(self $oeuvre): static
+    public function removeOeuvre(Oeuvre $oeuvre): static
     {
         if ($this->oeuvres->removeElement($oeuvre)) {
             // set the owning side to null (unless already changed)
