@@ -15,12 +15,40 @@ use App\Entity\Reponse;
 use App\Entity\Salle;
 use DateTime;
 use Doctrine\ORM\EntityManagerInterface;
+use Exception;
 
 class JsonImportService
 {
+
     public function __construct(
-        private EntityManagerInterface $em
+        private EntityManagerInterface $em,
+        private JsonExportService $jsonExportService
     ) {
+    }
+
+    public function copyFromLegacyId(array $data, string $slug, int $sourceLegacyId): void
+    {
+        $sourcePublication = $this->em->getRepository(Publication::class)->findOneBy(['legacyId' => $sourceLegacyId]);
+
+        if (!$sourcePublication) {
+            throw new Exception("Source publication with legacyId '$sourceLegacyId' not found.");
+        }
+
+        $publicationJson = $this->jsonExportService->getFullJson($sourcePublication->getSlug());
+
+        if (isset($publicationJson['error'])) {
+            throw new Exception($publicationJson['error']);
+        }
+
+        if (isset($publicationJson['contenu']['Fr']['parcoursScenarise'])) {
+            unset($publicationJson['contenu']['Fr']['parcoursScenarise']);
+        }
+
+
+        if (isset($data['parcoursScenarise'])) {
+            $publicationJson['contenu']['Fr']['parcoursScenarise'] = $data['parcoursScenarise'];
+            $this->importFullJson($publicationJson, $slug);
+        }
     }
 
     /**
@@ -224,28 +252,33 @@ class JsonImportService
         }
         $this->em->flush();
 
-        // 6. IMPORT PARCOURS
+        // 6. IMPORT PARCOURS (CLASSIQUES ET SCENARISES)
         $parcoursRepo = $this->em->getRepository(ParcoursClassique::class);
 
-        if (isset($data['contenu']['Fr']['parcours'])) {
-            foreach ($data['contenu']['Fr']['parcours'] as $pItem) {
-                $parcours = $parcoursRepo->findOneBy([
-                    'legacyId' => (string)$pItem['id'],
-                    'publication' => $pub
-                ]);
+        // On définit les clés à parcourir dans le JSON
+        $typesParcours = ['parcours', 'parcoursScenarise'];
 
-                if (!$parcours) {
-                    $parcours = new ParcoursClassique();
-                    $parcours->setLegacyId((string)$pItem['id']);
-                    $parcours->setPublication($pub);
-                }
+        foreach ($typesParcours as $typeKey) {
+            if (isset($data['contenu']['Fr'][$typeKey])) {
+                foreach ($data['contenu']['Fr'][$typeKey] as $pItem) {
+                    $parcours = $parcoursRepo->findOneBy([
+                        'legacyId' => (string)$pItem['id'],
+                        'publication' => $pub
+                    ]);
 
-                $parcours->setTitre($pItem['titre']);
-                $parcours->setDescription($pItem['description']);
-                $parcours->setDescriptionCourte($pItem['descriptionCourte']);
-                $parcours->setDuree($pItem['duree']);
-                $parcours->setParcoursSuggere($pItem['parcoursSuggere']);
-                $parcours->setImagePrincipale($pItem['imagePrincipale']);
+                    if (!$parcours) {
+                        $parcours = new ParcoursClassique();
+                        $parcours->setLegacyId((string)$pItem['id']);
+                        $parcours->setPublication($pub);
+                    }
+
+                    // Champs communs
+                    $parcours->setTitre($pItem['titre']);
+                    $parcours->setDescription($pItem['description']);
+                    $parcours->setDescriptionCourte($pItem['descriptionCourte']);
+                    $parcours->setDuree($pItem['duree']);
+                    $parcours->setParcoursSuggere($pItem['parcoursSuggere'] ?? "");
+                    $parcours->setImagePrincipale($pItem['imagePrincipale']);
 
                     // Champs spécifiques aux parcours scénarisés (on vérifie l'existence)
                     if (isset($pItem['tags'])) {
@@ -297,23 +330,25 @@ class JsonImportService
 
                     $this->em->persist($parcours);
 
-                // Réinitialisation des étapes (comme pour anecdotes)
-                foreach ($parcours->getEtapes() as $oldEtape) {
-                    $this->em->remove($oldEtape);
-                }
+                    // Gestion des étapes (commune aux deux types)
+                    foreach ($parcours->getEtapes() as $oldEtape) {
+                        $this->em->remove($oldEtape);
+                    }
 
-                if (!empty($pItem['oeuvres'])) {
-                    foreach ($pItem['oeuvres'] as $etapeItem) {
-                        $etape = new ParcoursClassiqueEtape();
-                        $etape->setPosition($etapeItem['position']);
-                        $etape->setPersonnalisation($etapeItem['personalisation'] ?? []);
+                    if (!empty($pItem['oeuvres'])) {
+                        foreach ($pItem['oeuvres'] as $etapeItem) {
+                            $etape = new ParcoursClassiqueEtape();
+                            $etape->setPosition($etapeItem['position']);
+                            $etape->setPersonnalisation($etapeItem['personalisation'] ?? []);
 
-                        if (isset($oeuvreMap[(string)$etapeItem['id']])) {
-                            $etape->setOeuvre($oeuvreMap[(string)$etapeItem['id']]);
+                            // Liaison avec l'oeuvre via la map créée à l'étape 4
+                            if (isset($oeuvreMap[(string)$etapeItem['id']])) {
+                                $etape->setOeuvre($oeuvreMap[(string)$etapeItem['id']]);
+                            }
+
+                            $etape->setParcours($parcours);
+                            $this->em->persist($etape);
                         }
-
-                        $etape->setParcours($parcours);
-                        $this->em->persist($etape);
                     }
                 }
             }
