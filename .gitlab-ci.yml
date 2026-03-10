@@ -145,12 +145,6 @@ test:
     - echo "APP_SECRET=$(openssl rand -hex 16)" >> .env
     - echo "DATABASE_URL=${DATABASE_URL}" >> .env
     - echo "KERNEL_CLASS=App\Kernel" >> .env
-    - echo "CORS_ALLOW_ORIGIN='^https?://(localhost|127\.0\.0\.1)(:[0-9]+)?$'" >> .env
-    # On écrit les variables MinIO dans le .env pour que Symfony les voit
-    - echo "MINIO_ENDPOINT=${MINIO_ENDPOINT}" >> .env
-    - echo "MINIO_ACCESS_KEY=${MINIO_ACCESS_KEY}" >> .env
-    - echo "MINIO_SECRET_KEY=${MINIO_SECRET_KEY}" >> .env
-    - echo "MINIO_BUCKET=${MINIO_BUCKET}" >> .env
     - composer install --no-interaction --prefer-dist --ignore-platform-req=ext-http
     - bin/console d:database:create --env=test --if-not-exists
     - bin/console d:m:m --no-interaction --env=test
@@ -162,7 +156,6 @@ test:
   only:
     - dev
 
-# Scan the code of the project to have a quality check
 build-sonar:
   stage: build-sonar
   image:
