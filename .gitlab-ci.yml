@@ -159,7 +159,7 @@ build-sonar:
     name: sonarsource/sonar-scanner-cli:11
     entrypoint: [""]
   tags :
-    - docker
+    - k8s
   cache:
     policy: pull-push
     key: "sonar-cache-$CI_COMMIT_REF_SLUG"
