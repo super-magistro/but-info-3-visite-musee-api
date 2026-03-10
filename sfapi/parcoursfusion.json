@@ -7498,7 +7498,7 @@
         {
           "parcoursSuggere": "",
           "id": "2001",
-          "duree": "1",
+          "duree": "6",
           "titre": "Panique au bal du Muséum !",
           "description": "Le Grand Bal annuel va commencer, mais la star du spectacle a été volée ! Mène l'enquête auprès des animaux...",
           "descriptionCourte": "La star du spectacle a été volée !",
@@ -7667,6 +7667,556 @@
                           "auteur": null,
                           "legende": null,
                           "description": null,
+                          "urlAudioAnecdote": null,
+                          "audioDescription": null
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "1516",
+              "position": 1,
+              "personalisation": [
+                {
+                  "descriptionPersonnalisee": null,
+                  "localisationOeuvre": null,
+                  "imageLocalisationOeuvre": null,
+                  "anecdotes": [
+                    {
+                      "id": 1361,
+                      "ordre": 1,
+                      "titre": "Tamtam !",
+                      "itemsContenu": [
+                        {
+                          "id": 9038,
+                          "ordre": 1,
+                          "texte": "Tu connais la langue parlée au Vanuatu?",
+                          "imageDeBase": null,
+                          "imagePrincipale": null,
+                          "auteur": null,
+                          "legende": null,
+                          "description": null,
+                          "urlAudioAnecdote": null,
+                          "audioDescription": null
+                        },
+                        {
+                          "id": 9039,
+                          "ordre": 2,
+                          "texte": "C'est le bislama !",
+                          "imageDeBase": null,
+                          "imagePrincipale": null,
+                          "auteur": null,
+                          "legende": null,
+                          "description": null,
+                          "urlAudioAnecdote": null,
+                          "audioDescription": null
+                        },
+                        {
+                          "id": 9040,
+                          "ordre": 3,
+                          "texte": "En bislama, le terme générique pour désigner un tambour à fente est '\"tamtam\"!",
+                          "imageDeBase": null,
+                          "imagePrincipale": null,
+                          "auteur": null,
+                          "legende": null,
+                          "description": null,
+                          "urlAudioAnecdote": null,
+                          "audioDescription": null
+                        }
+                      ]
+                    },
+                    {
+                      "id": 1362,
+                      "ordre": 2,
+                      "titre": "En place !",
+                      "itemsContenu": [
+                        {
+                          "id": 9036,
+                          "ordre": 1,
+                          "texte": "Le tambour est installé sur une place lors des rituels.",
+                          "imageDeBase": null,
+                          "imagePrincipale": null,
+                          "auteur": null,
+                          "legende": null,
+                          "description": null,
+                          "urlAudioAnecdote": null,
+                          "audioDescription": null
+                        },
+                        {
+                          "id": 9037,
+                          "ordre": 2,
+                          "texte": "Il est notamment utilisé pour les passages de grade.",
+                          "imageDeBase": null,
+                          "imagePrincipale": null,
+                          "auteur": null,
+                          "legende": null,
+                          "description": null,
+                          "urlAudioAnecdote": null,
+                          "audioDescription": null
+                        }
+                      ]
+                    },
+                    {
+                      "id": 1363,
+                      "ordre": 3,
+                      "titre": "Visage",
+                      "itemsContenu": [
+                        {
+                          "id": 9042,
+                          "ordre": 1,
+                          "texte": "Tu vois le visage sculpté?",
+                          "imageDeBase": null,
+                          "imagePrincipale": null,
+                          "auteur": null,
+                          "legende": null,
+                          "description": null,
+                          "urlAudioAnecdote": null,
+                          "audioDescription": null
+                        },
+                        {
+                          "id": 9043,
+                          "ordre": 2,
+                          "texte": null,
+                          "imageDeBase": {
+                            "id": 6367,
+                            "url": "images/b65d661eb0a7fcfa8872a3f7d1a03948.jpg",
+                            "auteur": "",
+                            "signature": "d57472eb4b69f115fa01a038ab335a81",
+                            "legende": ""
+                          },
+                          "imagePrincipale": {
+                            "id": 6367,
+                            "url": "images/principale-b65d661eb0a7fcfa8872a3f7d1a03948.jpg",
+                            "auteur": "",
+                            "signature": "principale-d57472eb4b69f115fa01a038ab335a81",
+                            "legende": ""
+                          },
+                          "auteur": "",
+                          "legende": "",
+                          "description": "",
+                          "urlAudioAnecdote": null,
+                          "audioDescription": null
+                        },
+                        {
+                          "id": 9044,
+                          "ordre": 3,
+                          "texte": "Il symbolise un ancêtre. Sa voix sort de la fente du tambour, ses cheveux sont représentés par plusieurs lignes qui évoquent des dents de cochon.",
+                          "imageDeBase": null,
+                          "imagePrincipale": null,
+                          "auteur": null,
+                          "legende": null,
+                          "description": null,
+                          "urlAudioAnecdote": null,
+                          "audioDescription": null
+                        },
+                        {
+                          "id": 9045,
+                          "ordre": 4,
+                          "texte": "Tu vois, le symbole du cochon est vraiment partout !",
+                          "imageDeBase": null,
+                          "imagePrincipale": null,
+                          "auteur": null,
+                          "legende": null,
+                          "description": null,
+                          "urlAudioAnecdote": null,
+                          "audioDescription": null
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "1517",
+              "position": 2,
+              "personalisation": [
+                {
+                  "descriptionPersonnalisee": null,
+                  "localisationOeuvre": null,
+                  "imageLocalisationOeuvre": null,
+                  "anecdotes": [
+                    {
+                      "id": 1364,
+                      "ordre": 1,
+                      "titre": "Artiste",
+                      "itemsContenu": [
+                        {
+                          "id": 9047,
+                          "ordre": 1,
+                          "texte": "Tout le monde ne peut pas sculpter une telle œuvre !",
+                          "imageDeBase": null,
+                          "imagePrincipale": null,
+                          "auteur": null,
+                          "legende": null,
+                          "description": null,
+                          "urlAudioAnecdote": null,
+                          "audioDescription": null
+                        },
+                        {
+                          "id": 9048,
+                          "ordre": 2,
+                          "texte": "Il faut être un vrai spécialiste et ils sont peu nombreux !",
+                          "imageDeBase": null,
+                          "imagePrincipale": null,
+                          "auteur": null,
+                          "legende": null,
+                          "description": null,
+                          "urlAudioAnecdote": null,
+                          "audioDescription": null
+                        }
+                      ]
+                    },
+                    {
+                      "id": 1365,
+                      "ordre": 2,
+                      "titre": "Une plante très ancienne",
+                      "itemsContenu": [
+                        {
+                          "id": 9050,
+                          "ordre": 1,
+                          "texte": "Bienvenue dans le Jurassique !",
+                          "imageDeBase": null,
+                          "imagePrincipale": null,
+                          "auteur": null,
+                          "legende": null,
+                          "description": null,
+                          "urlAudioAnecdote": null,
+                          "audioDescription": null
+                        },
+                        {
+                          "id": 9051,
+                          "ordre": 2,
+                          "texte": "La fougère arborescente est présente sur Terre depuis plus de 200 millions d'années !",
+                          "imageDeBase": null,
+                          "imagePrincipale": null,
+                          "auteur": null,
+                          "legende": null,
+                          "description": null,
+                          "urlAudioAnecdote": null,
+                          "audioDescription": null
+                        },
+                        {
+                          "id": 9052,
+                          "ordre": 3,
+                          "texte": "C'est-à-dire l'époque des dinosaures !",
+                          "imageDeBase": null,
+                          "imagePrincipale": null,
+                          "auteur": null,
+                          "legende": null,
+                          "description": null,
+                          "urlAudioAnecdote": null,
+                          "audioDescription": null
+                        },
+                        {
+                          "id": 9053,
+                          "ordre": 4,
+                          "texte": null,
+                          "imageDeBase": {
+                            "id": 6368,
+                            "url": "images/d098c45e94f2394d6c37a4e8964df9dc.jpg",
+                            "auteur": "",
+                            "signature": "9e04f92cc2f3db2333052218d6ebb7d7",
+                            "legende": "https://phototheque.enseigne.ac-lyon.fr/photossql/photos.php?RollID=images&FrameID=fougere_arborescente"
+                          },
+                          "imagePrincipale": {
+                            "id": 6368,
+                            "url": "images/principale-d098c45e94f2394d6c37a4e8964df9dc.jpg",
+                            "auteur": "",
+                            "signature": "principale-9e04f92cc2f3db2333052218d6ebb7d7",
+                            "legende": "https://phototheque.enseigne.ac-lyon.fr/photossql/photos.php?RollID=images&FrameID=fougere_arborescente"
+                          },
+                          "auteur": "",
+                          "legende": "https://phototheque.enseigne.ac-lyon.fr/photossql/photos.php?RollID=images&FrameID=fougere_arborescente",
+                          "description": "",
+                          "urlAudioAnecdote": null,
+                          "audioDescription": null
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "1473",
+              "position": 3,
+              "personalisation": [
+                {
+                  "descriptionPersonnalisee": null,
+                  "localisationOeuvre": null,
+                  "imageLocalisationOeuvre": null,
+                  "anecdotes": [
+                    {
+                      "id": 1366,
+                      "ordre": 1,
+                      "titre": "Carte",
+                      "itemsContenu": [
+                        {
+                          "id": 9055,
+                          "ordre": 1,
+                          "texte": "Tu te souviens de la carte du Vanuatu?",
+                          "imageDeBase": null,
+                          "imagePrincipale": null,
+                          "auteur": null,
+                          "legende": null,
+                          "description": null,
+                          "urlAudioAnecdote": null,
+                          "audioDescription": null
+                        },
+                        {
+                          "id": 9056,
+                          "ordre": 2,
+                          "texte": null,
+                          "imageDeBase": {
+                            "id": 6369,
+                            "url": "images/2c3ec7e2c72960682a500fc6bd40a722.png",
+                            "auteur": "",
+                            "signature": "90d30a9e667b35b13836727a1e7c8c2c",
+                            "legende": ""
+                          },
+                          "imagePrincipale": {
+                            "id": 6369,
+                            "url": "images/principale-2c3ec7e2c72960682a500fc6bd40a722.png",
+                            "auteur": "",
+                            "signature": "principale-90d30a9e667b35b13836727a1e7c8c2c",
+                            "legende": ""
+                          },
+                          "auteur": "",
+                          "legende": "",
+                          "description": "",
+                          "urlAudioAnecdote": null,
+                          "audioDescription": null
+                        },
+                        {
+                          "id": 9057,
+                          "ordre": 3,
+                          "texte": "Cet objet vient de Malakula, la deuxième plus grande île avec 25000 habitants.",
+                          "imageDeBase": null,
+                          "imagePrincipale": null,
+                          "auteur": null,
+                          "legende": null,
+                          "description": null,
+                          "urlAudioAnecdote": null,
+                          "audioDescription": null
+                        },
+                        {
+                          "id": 9058,
+                          "ordre": 4,
+                          "texte": "La plus grande c'est Espiritu Santo avec près de 40000 habitants.",
+                          "imageDeBase": null,
+                          "imagePrincipale": null,
+                          "auteur": null,
+                          "legende": null,
+                          "description": null,
+                          "urlAudioAnecdote": null,
+                          "audioDescription": null
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "1474",
+              "position": 4,
+              "personalisation": [
+                {
+                  "descriptionPersonnalisee": null,
+                  "localisationOeuvre": null,
+                  "imageLocalisationOeuvre": null,
+                  "anecdotes": [
+                    {
+                      "id": 1367,
+                      "ordre": 1,
+                      "titre": "bracelets",
+                      "itemsContenu": [
+                        {
+                          "id": 9061,
+                          "ordre": 1,
+                          "texte": "Tu as vu tous ces bracelets en dents de cochon?",
+                          "imageDeBase": null,
+                          "imagePrincipale": null,
+                          "auteur": null,
+                          "legende": null,
+                          "description": null,
+                          "urlAudioAnecdote": null,
+                          "audioDescription": null
+                        },
+                        {
+                          "id": 9062,
+                          "ordre": 2,
+                          "texte": "Ils représentent les grades obtenus par les défunts et donc leur situation sociale.",
+                          "imageDeBase": null,
+                          "imagePrincipale": null,
+                          "auteur": null,
+                          "legende": null,
+                          "description": null,
+                          "urlAudioAnecdote": null,
+                          "audioDescription": null
+                        }
+                      ]
+                    },
+                    {
+                      "id": 1368,
+                      "ordre": 2,
+                      "titre": "Deux têtes",
+                      "itemsContenu": [
+                        {
+                          "id": 9063,
+                          "ordre": 1,
+                          "texte": "Ce mannequin a deux têtes !",
+                          "imageDeBase": null,
+                          "imagePrincipale": null,
+                          "auteur": null,
+                          "legende": null,
+                          "description": null,
+                          "urlAudioAnecdote": null,
+                          "audioDescription": null
+                        },
+                        {
+                          "id": 9064,
+                          "ordre": 2,
+                          "texte": "Au Vanuatu, on fabrique ce type de mannequin à la mort de personnes haut gradées.",
+                          "imageDeBase": null,
+                          "imagePrincipale": null,
+                          "auteur": null,
+                          "legende": null,
+                          "description": null,
+                          "urlAudioAnecdote": null,
+                          "audioDescription": null
+                        },
+                        {
+                          "id": 9065,
+                          "ordre": 3,
+                          "texte": "Ici, il s'agit d'un père et de son fils.",
+                          "imageDeBase": null,
+                          "imagePrincipale": null,
+                          "auteur": null,
+                          "legende": null,
+                          "description": null,
+                          "urlAudioAnecdote": null,
+                          "audioDescription": null
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "1475",
+              "position": 5,
+              "personalisation": [
+                {
+                  "descriptionPersonnalisee": null,
+                  "localisationOeuvre": null,
+                  "imageLocalisationOeuvre": null,
+                  "anecdotes": [
+                    {
+                      "id": 1369,
+                      "ordre": 1,
+                      "titre": "Danse",
+                      "itemsContenu": [
+                        {
+                          "id": 9067,
+                          "ordre": 1,
+                          "texte": "Lorsqu'il est utilisé, le masque fournit un lieu de repos temporaire pour les esprits des ancêtres.",
+                          "imageDeBase": null,
+                          "imagePrincipale": null,
+                          "auteur": null,
+                          "legende": null,
+                          "description": null,
+                          "urlAudioAnecdote": null,
+                          "audioDescription": null
+                        }
+                      ]
+                    },
+                    {
+                      "id": 1370,
+                      "ordre": 2,
+                      "titre": "festetics",
+                      "itemsContenu": [
+                        {
+                          "id": 9069,
+                          "ordre": 1,
+                          "texte": "Tu connais Rodolphe Festetics de Tolna?",
+                          "imageDeBase": null,
+                          "imagePrincipale": null,
+                          "auteur": null,
+                          "legende": null,
+                          "description": null,
+                          "urlAudioAnecdote": null,
+                          "audioDescription": null
+                        },
+                        {
+                          "id": 9070,
+                          "ordre": 2,
+                          "texte": "Si tu veux tout savoir sur ses voyages, les objets qu'il a ramenés... Retrouve-le dans la salle 18 , au deuxième étage !",
+                          "imageDeBase": null,
+                          "imagePrincipale": null,
+                          "auteur": null,
+                          "legende": null,
+                          "description": null,
+                          "urlAudioAnecdote": null,
+                          "audioDescription": null
+                        }
+                      ]
+                    },
+                    {
+                      "id": 1371,
+                      "ordre": 3,
+                      "titre": "Expo ",
+                      "itemsContenu": [
+                        {
+                          "id": 9072,
+                          "ordre": 1,
+                          "texte": "Envie d'un savoir plus sur le Vanuatu?",
+                          "imageDeBase": null,
+                          "imagePrincipale": null,
+                          "auteur": null,
+                          "legende": null,
+                          "description": null,
+                          "urlAudioAnecdote": null,
+                          "audioDescription": null
+                        },
+                        {
+                          "id": 9073,
+                          "ordre": 2,
+                          "texte": "Retrouve l'exposition Vanuatu - Pouvoirs des femmes, la nouvelle exposition temporaire du Muséum à l'étage -2 !",
+                          "imageDeBase": null,
+                          "imagePrincipale": null,
+                          "auteur": null,
+                          "legende": null,
+                          "description": null,
+                          "urlAudioAnecdote": null,
+                          "audioDescription": null
+                        },
+                        {
+                          "id": 9074,
+                          "ordre": 3,
+                          "texte": null,
+                          "imageDeBase": {
+                            "id": 6370,
+                            "url": "images/089e02f8b53ba670347a45ae5ad9f02f.jpg",
+                            "auteur": "",
+                            "signature": "eca4762d941ec79ec3b3f43678dadb28",
+                            "legende": ""
+                          },
+                          "imagePrincipale": {
+                            "id": 6370,
+                            "url": "images/principale-089e02f8b53ba670347a45ae5ad9f02f.jpg",
+                            "auteur": "",
+                            "signature": "principale-eca4762d941ec79ec3b3f43678dadb28",
+                            "legende": ""
+                          },
+                          "auteur": "",
+                          "legende": "",
+                          "description": "",
                           "urlAudioAnecdote": null,
                           "audioDescription": null
                         }
@@ -7924,8 +8474,1392 @@
               }
             }
           }
+        },
+        {
+          "parcoursSuggere": "",
+          "id": "2002",
+          "duree": "7",
+          "titre": "L'Animal Mystère",
+          "descriptionCourte": "Qui a perdu son œuf ? Mène l'enquête !",
+          "description": "En faisant le tour du musée, Zarafa a trouvé un oeuf mais ne connaissait pas quel animal il contenait. ! Mène l'enquête auprès des animaux pour trouver le bon animal !",
+          "imagePrincipale": {
+            "id": 1,
+            "url": "oeuf.png",
+            "auteur": "Google Gemini",
+            "signature": null,
+            "legende": "Oeuf Mystere"
+          },
+          "oeuvres": [
+            {
+              "id": "335",
+              "position": 0,
+              "personalisation": [
+                {
+                  "descriptionPersonnalisee": null,
+                  "localisationOeuvre": null,
+                  "imageLocalisationOeuvre": null,
+                  "anecdotes": [
+                    {
+                      "id": 457,
+                      "ordre": 1,
+                      "titre": "La première girafe en France",
+                      "itemsContenu": [
+                        {
+                          "id": 3344,
+                          "ordre": 1,
+                          "texte": "Je suis la première girafe à être arrivée en France, j'ai été donnée à Charles X par le Pacha d'Egypte en 1827.",
+                          "imageDeBase": null,
+                          "imagePrincipale": null,
+                          "auteur": null,
+                          "legende": null,
+                          "description": null,
+                          "urlAudioAnecdote": null,
+                          "audioDescription": null
+                        },
+                        {
+                          "id": 3345,
+                          "ordre": 2,
+                          "texte": " J'ai vécu 17 ans et demi à la Ménagerie de Paris.",
+                          "imageDeBase": null,
+                          "imagePrincipale": null,
+                          "auteur": null,
+                          "legende": null,
+                          "description": null,
+                          "urlAudioAnecdote": null,
+                          "audioDescription": null
+                        },
+                        {
+                          "id": 3346,
+                          "ordre": 3,
+                          "texte": null,
+                          "imageDeBase": {
+                            "id": 4861,
+                            "url": "images/demo_musee-du-papier_Zarafa_anecdote_1.png",
+                            "auteur": "",
+                            "signature": "d02bbbd70fa7ae7d55607fb52ec8de5e",
+                            "legende": ""
+                          },
+                          "imagePrincipale": {
+                            "id": 4861,
+                            "url": "images/principale-demo_musee-du-papier_Zarafa_anecdote_1.png",
+                            "auteur": "",
+                            "signature": "principale-d02bbbd70fa7ae7d55607fb52ec8de5e",
+                            "legende": ""
+                          },
+                          "auteur": "",
+                          "legende": "",
+                          "description": "",
+                          "urlAudioAnecdote": null,
+                          "audioDescription": null
+                        }
+                      ]
+                    },
+                    {
+                      "id": 458,
+                      "ordre": 2,
+                      "titre": "Une histoire drôle",
+                      "itemsContenu": [
+                        {
+                          "id": 2803,
+                          "ordre": 1,
+                          "texte": "Une histoire drôle, on s'est servi de moi pour caricaturer Charles X, étonnant non ?",
+                          "imageDeBase": null,
+                          "imagePrincipale": null,
+                          "auteur": null,
+                          "legende": null,
+                          "description": null,
+                          "urlAudioAnecdote": null,
+                          "audioDescription": null
+                        },
+                        {
+                          "id": 2804,
+                          "ordre": 2,
+                          "texte": null,
+                          "imageDeBase": {
+                            "id": 4601,
+                            "url": "images/demo_musee-du-papier_Zarafa_anecdote_2.png",
+                            "auteur": "",
+                            "signature": "92bee71316dca468adcb6396fe7afac9",
+                            "legende": ""
+                          },
+                          "imagePrincipale": {
+                            "id": 4601,
+                            "url": "images/principale-demo_musee-du-papier_Zarafa_anecdote_2.png",
+                            "auteur": "",
+                            "signature": "principale-92bee71316dca468adcb6396fe7afac9",
+                            "legende": ""
+                          },
+                          "auteur": "",
+                          "legende": "",
+                          "description": "",
+                          "urlAudioAnecdote": null,
+                          "audioDescription": null
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "921",
+              "position": 1,
+              "personalisation": [
+                {
+                  "langue ": "Français",
+                  "descriptionPersonnalisee": null,
+                  "localisationOeuvre": "Continue à monter l'escalier et pénètre dans la galerie de zoologie. Il est sur la première estrade en entrant.",
+                  "imageLocalisationOeuvre": {
+                    "id": 4905,
+                    "url": "images/b92db2ac7d8b08c8e7f679aa40189de0.jpg",
+                    "auteur": null,
+                    "signature": "df6360e9d2c30df529ea47fb3704c182",
+                    "legende": null
+                  },
+                  "anecdotes": [
+                    {
+                      "id": 461,
+                      "ordre": 1,
+                      "titre": "Le nom de l'Oryx",
+                      "itemsContenu": [
+                        {
+                          "id": 2809,
+                          "ordre": 1,
+                          "texte": "Est-ce que tu savais que l’Oryx a un autre nom ? On l’appelle aussi Gemsbok.",
+                          "imageDeBase": null,
+                          "imagePrincipale": null,
+                          "auteur": null,
+                          "legende": null,
+                          "description": null,
+                          "urlAudioAnecdote": null,
+                          "audioDescription": null
+                        },
+                        {
+                          "id": 2810,
+                          "ordre": 2,
+                          "texte": "Étrange comme nom, il provient de l’afrikaans, une langue dérivée du néerlandais, parlée en Afrique du Sud.",
+                          "imageDeBase": null,
+                          "imagePrincipale": null,
+                          "auteur": null,
+                          "legende": null,
+                          "description": null,
+                          "urlAudioAnecdote": null,
+                          "audioDescription": null
+                        },
+                        {
+                          "id": 2811,
+                          "ordre": 3,
+                          "texte": null,
+                          "imageDeBase": {
+                            "id": 4603,
+                            "url": "images/b2ac295164ac1e03c725abe72162d822.png",
+                            "auteur": "",
+                            "signature": "36e27f563a66bd2405a0ad1b0931ccba",
+                            "legende": ""
+                          },
+                          "imagePrincipale": {
+                            "id": 4603,
+                            "url": "images/principale-b2ac295164ac1e03c725abe72162d822.png",
+                            "auteur": "",
+                            "signature": "principale-36e27f563a66bd2405a0ad1b0931ccba",
+                            "legende": ""
+                          },
+                          "auteur": "",
+                          "legende": "",
+                          "description": "",
+                          "urlAudioAnecdote": null,
+                          "audioDescription": null
+                        },
+                        {
+                          "id": 2812,
+                          "ordre": 4,
+                          "texte": "“gems” ça veut dire antilope et “bok” bouc. Du coup un Gemsbok c’est une antilope-bouc.",
+                          "imageDeBase": null,
+                          "imagePrincipale": null,
+                          "auteur": null,
+                          "legende": null,
+                          "description": null,
+                          "urlAudioAnecdote": null,
+                          "audioDescription": null
+                        }
+                      ]
+                    },
+                    {
+                      "id": 462,
+                      "ordre": 2,
+                      "titre": "Les cornes de l'Oryx",
+                      "itemsContenu": [
+                        {
+                          "id": 2813,
+                          "ordre": 1,
+                          "texte": "Tu as vu la taille de ses cornes ? Justement le Muséum conserve un autre spécimen, sous forme de massacre.",
+                          "imageDeBase": null,
+                          "imagePrincipale": null,
+                          "auteur": null,
+                          "legende": null,
+                          "description": null,
+                          "urlAudioAnecdote": null,
+                          "audioDescription": null
+                        },
+                        {
+                          "id": 2814,
+                          "ordre": 2,
+                          "texte": "Je suis sûre que tu ne sais pas ce que c’est. Il s'agit d'un écusson sur lequel seules les cornes sont présentées.",
+                          "imageDeBase": null,
+                          "imagePrincipale": null,
+                          "auteur": null,
+                          "legende": null,
+                          "description": null,
+                          "urlAudioAnecdote": null,
+                          "audioDescription": null
+                        },
+                        {
+                          "id": 2815,
+                          "ordre": 3,
+                          "texte": null,
+                          "imageDeBase": {
+                            "id": 4604,
+                            "url": "images/7eda51ea6c49d4590cdfef48afe17cc2.jpg",
+                            "auteur": "",
+                            "signature": "dca3e2c3c7ec424ad0ac35caaf71a4bd",
+                            "legende": ""
+                          },
+                          "imagePrincipale": {
+                            "id": 4604,
+                            "url": "images/principale-7eda51ea6c49d4590cdfef48afe17cc2.jpg",
+                            "auteur": "",
+                            "signature": "principale-dca3e2c3c7ec424ad0ac35caaf71a4bd",
+                            "legende": ""
+                          },
+                          "auteur": "",
+                          "legende": "",
+                          "description": "",
+                          "urlAudioAnecdote": null,
+                          "audioDescription": null
+                        }
+                      ]
+                    },
+                    {
+                      "id": 463,
+                      "ordre": 3,
+                      "titre": "Corne de licorne ?",
+                      "itemsContenu": [
+                        {
+                          "id": 2816,
+                          "ordre": 1,
+                          "texte": "Ses cornes étaient d'ailleurs très recherchées dans l'Angleterre médiévale où elles étaient vendues à l'unité comme appartenant à des licornes.",
+                          "imageDeBase": null,
+                          "imagePrincipale": null,
+                          "auteur": null,
+                          "legende": null,
+                          "description": null,
+                          "urlAudioAnecdote": null,
+                          "audioDescription": null
+                        },
+                        {
+                          "id": 2817,
+                          "ordre": 2,
+                          "texte": null,
+                          "imageDeBase": {
+                            "id": 4605,
+                            "url": "images/e9651264a81bdfd8a31ae92da8b4ae9d.jpg",
+                            "auteur": "",
+                            "signature": "23d8e3920ce75e2faa4338189c09ed81",
+                            "legende": ""
+                          },
+                          "imagePrincipale": {
+                            "id": 4605,
+                            "url": "images/principale-e9651264a81bdfd8a31ae92da8b4ae9d.jpg",
+                            "auteur": "",
+                            "signature": "principale-23d8e3920ce75e2faa4338189c09ed81",
+                            "legende": ""
+                          },
+                          "auteur": "",
+                          "legende": "",
+                          "description": "",
+                          "urlAudioAnecdote": null,
+                          "audioDescription": null
+                        }
+                      ]
+                    }
+                  ],
+                  "audioPersonnalise": null,
+                  "videoPersonnalisee": null
+                }
+              ]
+            },
+            {
+              "id": "924",
+              "position": 2,
+              "personalisation": [
+                {
+                  "langue ": "Français",
+                  "descriptionPersonnalisee": null,
+                  "localisationOeuvre": "Dans la vitrine à l'entrée, sans doute derrière toi, il est là.",
+                  "imageLocalisationOeuvre": {
+                    "id": 4906,
+                    "url": "images/34efb088553f5711564be97ade57b3f1.png",
+                    "auteur": null,
+                    "signature": "2cc5ae3c6cea320e60759fa9320631e4",
+                    "legende": null
+                  },
+                  "anecdotes": [
+                    {
+                      "id": 464,
+                      "ordre": 1,
+                      "titre": "Histoire de ce Orang-Outan",
+                      "itemsContenu": [
+                        {
+                          "id": 2818,
+                          "ordre": 1,
+                          "texte": "Cet Orang-Outan est un cadeau du Gouverneur de Java à l’Impératrice Joséphine.",
+                          "imageDeBase": null,
+                          "imagePrincipale": null,
+                          "auteur": null,
+                          "legende": null,
+                          "description": null,
+                          "urlAudioAnecdote": null,
+                          "audioDescription": null
+                        },
+                        {
+                          "id": 2819,
+                          "ordre": 2,
+                          "texte": null,
+                          "imageDeBase": {
+                            "id": 4606,
+                            "url": "images/8ffb88f4f9776839c0953f9553d07733.jpg",
+                            "auteur": "",
+                            "signature": "899fa2cb2912c684c674179c1f2b1643",
+                            "legende": ""
+                          },
+                          "imagePrincipale": {
+                            "id": 4606,
+                            "url": "images/principale-8ffb88f4f9776839c0953f9553d07733.jpg",
+                            "auteur": "",
+                            "signature": "principale-899fa2cb2912c684c674179c1f2b1643",
+                            "legende": ""
+                          },
+                          "auteur": "",
+                          "legende": "",
+                          "description": "",
+                          "urlAudioAnecdote": null,
+                          "audioDescription": null
+                        },
+                        {
+                          "id": 2820,
+                          "ordre": 3,
+                          "texte": "Après sa mort en 1808, l’impératrice l’a donné au Muséum.",
+                          "imageDeBase": null,
+                          "imagePrincipale": null,
+                          "auteur": null,
+                          "legende": null,
+                          "description": null,
+                          "urlAudioAnecdote": null,
+                          "audioDescription": null
+                        }
+                      ]
+                    },
+                    {
+                      "id": 465,
+                      "ordre": 2,
+                      "titre": "Socle Orang-Outan",
+                      "itemsContenu": [
+                        {
+                          "id": 1911,
+                          "ordre": 1,
+                          "texte": "On sait tout ça parce qu’on a trouvé une inscription sous le socle, qui dit : \n“Provient d'une prise qui sortait de Java, ",
+                          "imageDeBase": null,
+                          "imagePrincipale": null,
+                          "auteur": null,
+                          "legende": null,
+                          "description": null,
+                          "urlAudioAnecdote": null,
+                          "audioDescription": null
+                        },
+                        {
+                          "id": 1912,
+                          "ordre": 2,
+                          "texte": "fut conduit à l'isle de france, envoyé de là par le Gouverneur à S. M. L'Impératrice  Joséphine, débarqué sous la conduite de Mr Decaen",
+                          "imageDeBase": null,
+                          "imagePrincipale": null,
+                          "auteur": null,
+                          "legende": null,
+                          "description": null,
+                          "urlAudioAnecdote": null,
+                          "audioDescription": null
+                        },
+                        {
+                          "id": 1913,
+                          "ordre": 3,
+                          "texte": "dans un des ports d'Espagne il vint à Paris en février 1808  il souffrit beaucoup du froid,  surtout à Bordeaux il se rétablit à Paris ",
+                          "imageDeBase": null,
+                          "imagePrincipale": null,
+                          "auteur": null,
+                          "legende": null,
+                          "description": null,
+                          "urlAudioAnecdote": null,
+                          "audioDescription": null
+                        },
+                        {
+                          "id": 1914,
+                          "ordre": 4,
+                          "texte": "et il alla à la Malmaison ou il mourut l'été suivant.”",
+                          "imageDeBase": null,
+                          "imagePrincipale": null,
+                          "auteur": null,
+                          "legende": null,
+                          "description": null,
+                          "urlAudioAnecdote": null,
+                          "audioDescription": null
+                        }
+                      ]
+                    }
+                  ],
+                  "audioPersonnalise": null,
+                  "videoPersonnalisee": null
+                }
+              ]
+            },
+            {
+              "id": "925",
+              "position": 3,
+              "personalisation": [
+                {
+                  "langue ": "Français",
+                  "descriptionPersonnalisee": null,
+                  "localisationOeuvre": "Tu le trouveras pas très loin de toi dans la vitrine des oiseaux, certainement sur ta droite.",
+                  "imageLocalisationOeuvre": {
+                    "id": 4907,
+                    "url": "images/38ae47a0fd1ec8c2b75c590564191d91.png",
+                    "auteur": null,
+                    "signature": "f972e293440d13a7e3ecc992450c145f",
+                    "legende": null
+                  },
+                  "anecdotes": [
+                    {
+                      "id": 466,
+                      "ordre": 1,
+                      "titre": "Son nom",
+                      "itemsContenu": [
+                        {
+                          "id": 3347,
+                          "ordre": 1,
+                          "texte": "Le nom latin de cet oiseau signifie “sans pieds”. Etrange non ?",
+                          "imageDeBase": null,
+                          "imagePrincipale": null,
+                          "auteur": null,
+                          "legende": null,
+                          "description": null,
+                          "urlAudioAnecdote": null,
+                          "audioDescription": null
+                        },
+                        {
+                          "id": 3348,
+                          "ordre": 2,
+                          "texte": "En effet, ils ont souvent été vendus sans aile et sans patte aux premiers européens, ceux-ci pensèrent qu’ils ne se posaient jamais.",
+                          "imageDeBase": null,
+                          "imagePrincipale": null,
+                          "auteur": null,
+                          "legende": null,
+                          "description": null,
+                          "urlAudioAnecdote": null,
+                          "audioDescription": null
+                        },
+                        {
+                          "id": 3349,
+                          "ordre": 3,
+                          "texte": "C'est pour cela qu'ils ont été surnommés oiseaux de paradis.",
+                          "imageDeBase": null,
+                          "imagePrincipale": null,
+                          "auteur": null,
+                          "legende": null,
+                          "description": null,
+                          "urlAudioAnecdote": null,
+                          "audioDescription": null
+                        },
+                        {
+                          "id": 3350,
+                          "ordre": 4,
+                          "texte": null,
+                          "imageDeBase": {
+                            "id": 4862,
+                            "url": "images/d146d4354a9d233246cf61886b34cb63.png",
+                            "auteur": "",
+                            "signature": "8c05208ae81a3c5bd2ec114ee8aa7d63",
+                            "legende": ""
+                          },
+                          "imagePrincipale": {
+                            "id": 4862,
+                            "url": "images/principale-d146d4354a9d233246cf61886b34cb63.png",
+                            "auteur": "",
+                            "signature": "principale-8c05208ae81a3c5bd2ec114ee8aa7d63",
+                            "legende": ""
+                          },
+                          "auteur": "",
+                          "legende": "",
+                          "description": "",
+                          "urlAudioAnecdote": null,
+                          "audioDescription": null
+                        }
+                      ]
+                    },
+                    {
+                      "id": 467,
+                      "ordre": 2,
+                      "titre": "Son habitat",
+                      "itemsContenu": [
+                        {
+                          "id": 2825,
+                          "ordre": 1,
+                          "texte": "Le paradisier grand-émeraude est un oiseau emblématique de la Nouvelle-Guinée",
+                          "imageDeBase": null,
+                          "imagePrincipale": null,
+                          "auteur": null,
+                          "legende": null,
+                          "description": null,
+                          "urlAudioAnecdote": null,
+                          "audioDescription": null
+                        },
+                        {
+                          "id": 2826,
+                          "ordre": 2,
+                          "texte": "Il est connu pour la beauté de son plumage et ses comportements de parade uniques.",
+                          "imageDeBase": null,
+                          "imagePrincipale": null,
+                          "auteur": null,
+                          "legende": null,
+                          "description": null,
+                          "urlAudioAnecdote": null,
+                          "audioDescription": null
+                        },
+                        {
+                          "id": 2827,
+                          "ordre": 3,
+                          "texte": "La préservation de leur habitat naturel est essentielle pour assurer la survie de cette espèce magnifique et fragile.",
+                          "imageDeBase": null,
+                          "imagePrincipale": null,
+                          "auteur": null,
+                          "legende": null,
+                          "description": null,
+                          "urlAudioAnecdote": null,
+                          "audioDescription": null
+                        },
+                        {
+                          "id": 2828,
+                          "ordre": 4,
+                          "texte": null,
+                          "imageDeBase": {
+                            "id": 4608,
+                            "url": "images/8789e58478e4e315c2f7418cf5b00f1a.png",
+                            "auteur": "",
+                            "signature": "f57e1749ee0a4b7f2367b607c031c7ed",
+                            "legende": ""
+                          },
+                          "imagePrincipale": {
+                            "id": 4608,
+                            "url": "images/principale-8789e58478e4e315c2f7418cf5b00f1a.png",
+                            "auteur": "",
+                            "signature": "principale-f57e1749ee0a4b7f2367b607c031c7ed",
+                            "legende": ""
+                          },
+                          "auteur": "",
+                          "legende": "",
+                          "description": "",
+                          "urlAudioAnecdote": null,
+                          "audioDescription": null
+                        }
+                      ]
+                    }
+                  ],
+                  "audioPersonnalise": null,
+                  "videoPersonnalisee": null
+                }
+              ]
+            },
+            {
+              "id": "922",
+              "position": 4,
+              "personalisation": [
+                {
+                  "langue ": "Français",
+                  "descriptionPersonnalisee": null,
+                  "localisationOeuvre": "Si tu avances vers la deuxième estrade tu ne peux pas le rater.",
+                  "imageLocalisationOeuvre": {
+                    "id": 4908,
+                    "url": "images/fa8edf67b3c48a0fba89fa18a0e1a15b.jpg",
+                    "auteur": null,
+                    "signature": "1a9878190859bcfdb5ab19e0a4205b3c",
+                    "legende": null
+                  },
+                  "anecdotes": [
+                    {
+                      "id": 468,
+                      "ordre": 1,
+                      "titre": "Le prince albert",
+                      "itemsContenu": [
+                        {
+                          "id": 2829,
+                          "ordre": 1,
+                          "texte": "Ce spécimen a été collecté par Albert Grimaldi, SAS 👑 le prince Albert 1er de Monaco",
+                          "imageDeBase": null,
+                          "imagePrincipale": null,
+                          "auteur": null,
+                          "legende": null,
+                          "description": null,
+                          "urlAudioAnecdote": null,
+                          "audioDescription": null
+                        },
+                        {
+                          "id": 2830,
+                          "ordre": 2,
+                          "texte": null,
+                          "imageDeBase": {
+                            "id": 4609,
+                            "url": "images/d24e638160fbcaa9dfbcff4ba2e00da4.png",
+                            "auteur": "",
+                            "signature": "36078bde1a67437df713b809d317d8e4",
+                            "legende": ""
+                          },
+                          "imagePrincipale": {
+                            "id": 4609,
+                            "url": "images/principale-d24e638160fbcaa9dfbcff4ba2e00da4.png",
+                            "auteur": "",
+                            "signature": "principale-36078bde1a67437df713b809d317d8e4",
+                            "legende": ""
+                          },
+                          "auteur": "",
+                          "legende": "",
+                          "description": "",
+                          "urlAudioAnecdote": null,
+                          "audioDescription": null
+                        }
+                      ]
+                    },
+                    {
+                      "id": 469,
+                      "ordre": 2,
+                      "titre": "La réintrodution des bisons",
+                      "itemsContenu": [
+                        {
+                          "id": 2831,
+                          "ordre": 1,
+                          "texte": "Les derniers spécimens sauvages ont été tués en Pologne en 1927.",
+                          "imageDeBase": null,
+                          "imagePrincipale": null,
+                          "auteur": null,
+                          "legende": null,
+                          "description": null,
+                          "urlAudioAnecdote": null,
+                          "audioDescription": null
+                        },
+                        {
+                          "id": 2832,
+                          "ordre": 2,
+                          "texte": "Il a depuis été réintroduit en Europe dans les années 50 à partir de 12 reproducteurs issus de parc zoologiques.",
+                          "imageDeBase": null,
+                          "imagePrincipale": null,
+                          "auteur": null,
+                          "legende": null,
+                          "description": null,
+                          "urlAudioAnecdote": null,
+                          "audioDescription": null
+                        },
+                        {
+                          "id": 2833,
+                          "ordre": 3,
+                          "texte": "Ils sont maintenant 1791 en captivités et 6819 à l’état sauvage dans l’est de l’Europe.",
+                          "imageDeBase": null,
+                          "imagePrincipale": null,
+                          "auteur": null,
+                          "legende": null,
+                          "description": null,
+                          "urlAudioAnecdote": null,
+                          "audioDescription": null
+                        },
+                        {
+                          "id": 2834,
+                          "ordre": 4,
+                          "texte": null,
+                          "imageDeBase": {
+                            "id": 4610,
+                            "url": "images/ae306ca8b041ec76e1512b316e81d994.png",
+                            "auteur": "",
+                            "signature": "6dbc23f6992f970ecef436369bf4a534",
+                            "legende": ""
+                          },
+                          "imagePrincipale": {
+                            "id": 4610,
+                            "url": "images/principale-ae306ca8b041ec76e1512b316e81d994.png",
+                            "auteur": "",
+                            "signature": "principale-6dbc23f6992f970ecef436369bf4a534",
+                            "legende": ""
+                          },
+                          "auteur": "",
+                          "legende": "",
+                          "description": "",
+                          "urlAudioAnecdote": null,
+                          "audioDescription": null
+                        }
+                      ]
+                    },
+                    {
+                      "id": 470,
+                      "ordre": 3,
+                      "titre": "Ecusson Bison d'amérique",
+                      "itemsContenu": [
+                        {
+                          "id": 2835,
+                          "ordre": 1,
+                          "texte": "Le Muséum de La Rochelle possède une tête sur écusson du célèbre bison d’Amérique, conservée dans ses réserves.",
+                          "imageDeBase": null,
+                          "imagePrincipale": null,
+                          "auteur": null,
+                          "legende": null,
+                          "description": null,
+                          "urlAudioAnecdote": null,
+                          "audioDescription": null
+                        },
+                        {
+                          "id": 2836,
+                          "ordre": 2,
+                          "texte": null,
+                          "imageDeBase": {
+                            "id": 4611,
+                            "url": "images/fab7739eae284d29489e7f8794f682e6.png",
+                            "auteur": "",
+                            "signature": "c134e87cdf11b1d2288ff07f63a924ee",
+                            "legende": ""
+                          },
+                          "imagePrincipale": {
+                            "id": 4611,
+                            "url": "images/principale-fab7739eae284d29489e7f8794f682e6.png",
+                            "auteur": "",
+                            "signature": "principale-c134e87cdf11b1d2288ff07f63a924ee",
+                            "legende": ""
+                          },
+                          "auteur": "",
+                          "legende": "",
+                          "description": "",
+                          "urlAudioAnecdote": null,
+                          "audioDescription": null
+                        }
+                      ]
+                    }
+                  ],
+                  "audioPersonnalise": null,
+                  "videoPersonnalisee": null
+                }
+              ]
+            },
+            {
+              "id": "385",
+              "position": 5,
+              "personalisation": [
+                {
+                  "langue ": "Français",
+                  "descriptionPersonnalisee": null,
+                  "localisationOeuvre": null,
+                  "imageLocalisationOeuvre": {
+                    "id": 4909,
+                    "url": "images/9fb4c15cb45d4d53f02e480eff4d8d2e.jpg",
+                    "auteur": null,
+                    "signature": "17bb0c1c70bc57fca0540ad3f7ffc9d9",
+                    "legende": null
+                  },
+                  "anecdotes": [
+                    {
+                      "id": 471,
+                      "ordre": 1,
+                      "titre": "Alimentation",
+                      "itemsContenu": [
+                        {
+                          "id": 2837,
+                          "ordre": 1,
+                          "texte": "Ces félins sont des prédateurs carnivores que l'on trouve dans l'Himalaya.",
+                          "imageDeBase": null,
+                          "imagePrincipale": null,
+                          "auteur": null,
+                          "legende": null,
+                          "description": null,
+                          "urlAudioAnecdote": null,
+                          "audioDescription": null
+                        },
+                        {
+                          "id": 2838,
+                          "ordre": 2,
+                          "texte": "Tu sais qu'ils mangent notamment des moutons bleus. Oui, oui, ça existe les moutons bleus, enfin plutôt gris.",
+                          "imageDeBase": null,
+                          "imagePrincipale": null,
+                          "auteur": null,
+                          "legende": null,
+                          "description": null,
+                          "urlAudioAnecdote": null,
+                          "audioDescription": null
+                        },
+                        {
+                          "id": 2839,
+                          "ordre": 3,
+                          "texte": " Le voici en image, on l'appelle aussi Grand Bharal.",
+                          "imageDeBase": null,
+                          "imagePrincipale": null,
+                          "auteur": null,
+                          "legende": null,
+                          "description": null,
+                          "urlAudioAnecdote": null,
+                          "audioDescription": null
+                        },
+                        {
+                          "id": 2840,
+                          "ordre": 4,
+                          "texte": null,
+                          "imageDeBase": {
+                            "id": 4612,
+                            "url": "images/27f0d9618d9b48b1c2cbb991bc1c808f.jpg",
+                            "auteur": "",
+                            "signature": "cb7c2a72e395456813ae050b116071de",
+                            "legende": ""
+                          },
+                          "imagePrincipale": {
+                            "id": 4612,
+                            "url": "images/principale-27f0d9618d9b48b1c2cbb991bc1c808f.jpg",
+                            "auteur": "",
+                            "signature": "principale-cb7c2a72e395456813ae050b116071de",
+                            "legende": ""
+                          },
+                          "auteur": "",
+                          "legende": "",
+                          "description": "",
+                          "urlAudioAnecdote": null,
+                          "audioDescription": null
+                        }
+                      ]
+                    },
+                    {
+                      "id": 472,
+                      "ordre": 2,
+                      "titre": "La queue de la panthere",
+                      "itemsContenu": [
+                        {
+                          "id": 2841,
+                          "ordre": 1,
+                          "texte": "La panthère des neiges a une queue très longue, elle représente la moitié de son corps total. ",
+                          "imageDeBase": null,
+                          "imagePrincipale": null,
+                          "auteur": null,
+                          "legende": null,
+                          "description": null,
+                          "urlAudioAnecdote": null,
+                          "audioDescription": null
+                        },
+                        {
+                          "id": 2842,
+                          "ordre": 2,
+                          "texte": null,
+                          "imageDeBase": {
+                            "id": 4613,
+                            "url": "images/f17e1b4f87f04978e0db8cd5cf7ac23b.png",
+                            "auteur": "",
+                            "signature": "1c31ae46f48c25bac8b358fd3e2707db",
+                            "legende": ""
+                          },
+                          "imagePrincipale": {
+                            "id": 4613,
+                            "url": "images/principale-f17e1b4f87f04978e0db8cd5cf7ac23b.png",
+                            "auteur": "",
+                            "signature": "principale-1c31ae46f48c25bac8b358fd3e2707db",
+                            "legende": ""
+                          },
+                          "auteur": "",
+                          "legende": "",
+                          "description": "",
+                          "urlAudioAnecdote": null,
+                          "audioDescription": null
+                        }
+                      ]
+                    },
+                    {
+                      "id": 473,
+                      "ordre": 3,
+                      "titre": "Provenance animaux",
+                      "itemsContenu": [
+                        {
+                          "id": 2843,
+                          "ordre": 1,
+                          "texte": "Autrefois les animaux des musées provenaient de la chasse.",
+                          "imageDeBase": null,
+                          "imagePrincipale": null,
+                          "auteur": null,
+                          "legende": null,
+                          "description": null,
+                          "urlAudioAnecdote": null,
+                          "audioDescription": null
+                        },
+                        {
+                          "id": 2844,
+                          "ordre": 2,
+                          "texte": "Aujourd’hui, les parcs animaliers font don des animaux morts de cause naturelle (blessures, maladies…) pour que les Muséums les naturalisent.",
+                          "imageDeBase": null,
+                          "imagePrincipale": null,
+                          "auteur": null,
+                          "legende": null,
+                          "description": null,
+                          "urlAudioAnecdote": null,
+                          "audioDescription": null
+                        },
+                        {
+                          "id": 2845,
+                          "ordre": 3,
+                          "texte": null,
+                          "imageDeBase": {
+                            "id": 4614,
+                            "url": "images/1a6b5d0dea10a56c25c48ee03e8fb592.png",
+                            "auteur": "",
+                            "signature": "0cd473125c23f603926627429b71b022",
+                            "legende": ""
+                          },
+                          "imagePrincipale": {
+                            "id": 4614,
+                            "url": "images/principale-1a6b5d0dea10a56c25c48ee03e8fb592.png",
+                            "auteur": "",
+                            "signature": "principale-0cd473125c23f603926627429b71b022",
+                            "legende": ""
+                          },
+                          "auteur": "",
+                          "legende": "",
+                          "description": "",
+                          "urlAudioAnecdote": null,
+                          "audioDescription": null
+                        }
+                      ]
+                    },
+                    {
+                      "id": 474,
+                      "ordre": 4,
+                      "titre": "Taxidermie panthère",
+                      "itemsContenu": [
+                        {
+                          "id": 2846,
+                          "ordre": 1,
+                          "texte": "Cette panthère a été réalisée par le taxidermiste Yves Gaumetou, tout comme le célèbre bond de gazelle visible au Muséum, à côté de l’auditorium",
+                          "imageDeBase": null,
+                          "imagePrincipale": null,
+                          "auteur": null,
+                          "legende": null,
+                          "description": null,
+                          "urlAudioAnecdote": null,
+                          "audioDescription": null
+                        },
+                        {
+                          "id": 2847,
+                          "ordre": 2,
+                          "texte": null,
+                          "imageDeBase": {
+                            "id": 4615,
+                            "url": "images/dc6e1a2c0a6659c3a35a8a5974570a46.jpg",
+                            "auteur": "",
+                            "signature": "bb12cde00cb22dc0dbe4d9186e6fbc2d",
+                            "legende": ""
+                          },
+                          "imagePrincipale": {
+                            "id": 4615,
+                            "url": "images/principale-dc6e1a2c0a6659c3a35a8a5974570a46.jpg",
+                            "auteur": "",
+                            "signature": "principale-bb12cde00cb22dc0dbe4d9186e6fbc2d",
+                            "legende": ""
+                          },
+                          "auteur": "",
+                          "legende": "",
+                          "description": "",
+                          "urlAudioAnecdote": null,
+                          "audioDescription": null
+                        }
+                      ]
+                    }
+                  ],
+                  "audioPersonnalise": null,
+                  "videoPersonnalisee": null
+                }
+              ]
+            },
+            {
+              "id": "923",
+              "position": 6,
+              "personalisation": [
+                {
+                  "langue ": "Français",
+                  "descriptionPersonnalisee": null,
+                  "localisationOeuvre": "Je suis au fond de la troisième estrade, tout proche de la sortie de la salle.",
+                  "imageLocalisationOeuvre": {
+                    "id": 4910,
+                    "url": "images/5e8aa2da98b6bbbdf29e9cf021aea130.jpg",
+                    "auteur": null,
+                    "signature": "9ad727ffec202ff9c19b328b64459b04",
+                    "legende": null
+                  },
+                  "anecdotes": [
+                    {
+                      "id": 475,
+                      "ordre": 1,
+                      "titre": "Sa soeur",
+                      "itemsContenu": [
+                        {
+                          "id": 2848,
+                          "ordre": 1,
+                          "texte": "Sa soeur se trouve également dans le musée. Elle aussi est morte en novembre 2001 au parc Zoodysée.",
+                          "imageDeBase": null,
+                          "imagePrincipale": null,
+                          "auteur": null,
+                          "legende": null,
+                          "description": null,
+                          "urlAudioAnecdote": null,
+                          "audioDescription": null
+                        },
+                        {
+                          "id": 2849,
+                          "ordre": 2,
+                          "texte": null,
+                          "imageDeBase": {
+                            "id": 4616,
+                            "url": "images/3e46d2d14cde527d873162d18efb4e8a.png",
+                            "auteur": "",
+                            "signature": "5606c804d7f1e58a923ecdc7714a8a34",
+                            "legende": ""
+                          },
+                          "imagePrincipale": {
+                            "id": 4616,
+                            "url": "images/principale-3e46d2d14cde527d873162d18efb4e8a.png",
+                            "auteur": "",
+                            "signature": "principale-5606c804d7f1e58a923ecdc7714a8a34",
+                            "legende": ""
+                          },
+                          "auteur": "",
+                          "legende": "",
+                          "description": "",
+                          "urlAudioAnecdote": null,
+                          "audioDescription": null
+                        }
+                      ]
+                    }
+                  ],
+                  "audioPersonnalise": null,
+                  "videoPersonnalisee": null
+                }
+              ]
+            }
+          ],
+          "tags": [
+            "Educatif",
+            "Facile"
+          ],
+          "questions" : {
+            "enigme_finale": {
+              "correctSuspectId": "paradisier",
+              "maxErrors": 3,
+              "introMessages": [
+                "Bravo ! Tu as découvert tous les animaux de la galerie.",
+                "Mais un œuf mystérieux a été retrouvé au pied de l'escalier ! À quel animal appartient-il ?"
+              ],
+              "victoryMessages": [
+                "Incroyable ! C'est bien l'Oiseau de Paradis (Paradisier). On raconte que ces œufs tombent directement du ciel, ce qui explique pourquoi on pensait qu'ils n'avaient pas de pattes !"
+              ],
+              "defeatMessages": [
+                "L'œuf a éclos avant que l'on trouve le parent... C'était le Paradisier grand-émeraude. Un oiseau si rare qu'il cache bien ses secrets !"
+              ],
+              "indices": [
+                {
+                  "id": "indice_1",
+                  "type": "image",
+                  "value": "d146d4354a9d233246cf61886b34cb63.png"
+                },
+                {
+                  "id": "indice_2",
+                  "type": "image",
+                  "value": "8789e58478e4e315c2f7418cf5b00f1a.png"
+                },
+                {
+                  "id": "indice_3",
+                  "type": "image",
+                  "value": "branche.jpg"
+                },
+                {
+                  "id": "indice_4",
+                  "type": "image",
+                  "value": "be873cc1a31496121a2d78fc3931826c.jpg"
+                },
+                {
+                  "id": "indice_5",
+                  "type": "image",
+                  "value": "c7564c7dcd6d05a0eff7ca0c96303b0f.jpg"
+                },
+                {
+                  "id": "indice_6",
+                  "type": "image",
+                  "value": "6d7ff2f2ec6c4dbaec0db8252f52ccd6.jpg"
+                }
+              ],
+              "suspects": [
+                {
+                  "id": "oryx",
+                  "name": "L'Oryx (Gemsbok)",
+                  "imagePath": "assets/data/images/b2ac295164ac1e03c725abe72162d822.png",
+                  "colorHex": "#8D6E63"
+                },
+                {
+                  "id": "paradisier",
+                  "name": "Le Paradisier",
+                  "imagePath": "assets/data/images/d146d4354a9d233246cf61886b34cb63.png",
+                  "colorHex": "#FFC107"
+                },
+                {
+                  "id": "panthere",
+                  "name": "La Panthère des Neiges",
+                  "imagePath": "assets/data/images/f17e1b4f87f04978e0db8cd5cf7ac23b.png",
+                  "colorHex": "#9E9E9E"
+                },
+                {
+                  "id": "girafe",
+                  "name": "Zarafa la Girafe",
+                  "imagePath": "assets/identite_musee/avatar.png",
+                  "colorHex": "#FF9800"
+                }
+              ]
+            },
+            "dialogues_par_oeuvre": {
+              "335": {
+                "messages_introduction": [
+                  "Tu te trouves devant Zarafa, une célébrité historique !",
+                  "Sais-tu qu'elle a parcouru des milliers de kilomètres pour arriver jusqu'ici ?"
+                ],
+                "quiz": {
+                  "id": "q_335",
+                  "titre": "L'arrivée de Zarafa",
+                  "question": "En quelle année la première girafe est-elle arrivée en France pour être offerte à Charles X ?",
+                  "reponses": [
+                    {
+                      "id": "r335_1",
+                      "titre": "1789",
+                      "bonne_reponse": false
+                    },
+                    {
+                      "id": "r335_2",
+                      "titre": "1827",
+                      "bonne_reponse": true
+                    },
+                    {
+                      "id": "r335_3",
+                      "titre": "1901",
+                      "bonne_reponse": false
+                    },
+                    {
+                      "id": "r335_4",
+                      "titre": "1850",
+                      "bonne_reponse": false
+                    }
+                  ]
+                }
+              },
+              "921": {
+                "messages_introduction": [
+                  "Regarde bien l'Oryx sur la première estrade.",
+                  "Son nom vernaculaire cache une origine linguistique lointaine."
+                ],
+                "quiz": {
+                  "id": "q_921",
+                  "titre": "Étymologie",
+                  "question": "Que signifie le nom 'Gemsbok' (issu de l'afrikaans) utilisé pour désigner l'Oryx ?",
+                  "reponses": [
+                    {
+                      "id": "r921_1",
+                      "titre": "Vache des sables",
+                      "bonne_reponse": false
+                    },
+                    {
+                      "id": "r921_2",
+                      "titre": "Antilope-bouc",
+                      "bonne_reponse": true
+                    },
+                    {
+                      "id": "r921_3",
+                      "titre": "Licorne du désert",
+                      "bonne_reponse": false
+                    },
+                    {
+                      "id": "r921_4",
+                      "titre": "Grand cornu",
+                      "bonne_reponse": false
+                    }
+                  ]
+                }
+              },
+              "924": {
+                "messages_introduction": [
+                  "Cet Orang-Outan a une histoire impériale.",
+                  "Il a voyagé depuis l'île de Java jusqu'en Europe."
+                ],
+                "quiz": {
+                  "id": "q_924",
+                  "titre": "Histoire impériale",
+                  "question": "À quel personnage historique cet Orang-Outan a-t-il été offert en cadeau ?",
+                  "reponses": [
+                    {
+                      "id": "r924_1",
+                      "titre": "Marie-Antoinette",
+                      "bonne_reponse": false
+                    },
+                    {
+                      "id": "r924_2",
+                      "titre": "Napoléon Bonaparte",
+                      "bonne_reponse": false
+                    },
+                    {
+                      "id": "r924_3",
+                      "titre": "L'Impératrice Joséphine",
+                      "bonne_reponse": true
+                    },
+                    {
+                      "id": "r924_4",
+                      "titre": "Le Roi Louis-Philippe",
+                      "bonne_reponse": false
+                    }
+                  ]
+                }
+              },
+              "925": {
+                "messages_introduction": [
+                  "Approche-toi de la vitrine des oiseaux sur ta droite.",
+                  "Le paradisier grand-émeraude est entouré de légendes surprenantes."
+                ],
+                "quiz": {
+                  "id": "q_925",
+                  "titre": "Légende du paradis",
+                  "question": "Pourquoi les premiers Européens pensaient-ils que cet oiseau n'avait pas de pattes ?",
+                  "reponses": [
+                    {
+                      "id": "r925_1",
+                      "titre": "À cause de ses plumes trop longues",
+                      "bonne_reponse": false
+                    },
+                    {
+                      "id": "r925_2",
+                      "titre": "Ils étaient vendus sans pattes et sans ailes",
+                      "bonne_reponse": true
+                    },
+                    {
+                      "id": "r925_3",
+                      "titre": "Il ne se pose jamais au sol",
+                      "bonne_reponse": false
+                    },
+                    {
+                      "id": "r925_4",
+                      "titre": "C'est une mutation génétique",
+                      "bonne_reponse": false
+                    }
+                  ]
+                }
+              },
+              "922": {
+                "messages_introduction": [
+                  "Voici le Bison d'Europe sur la deuxième estrade.",
+                  "Cette espèce a bien failli disparaître totalement de notre continent."
+                ],
+                "quiz": {
+                  "id": "q_922",
+                  "titre": "Sauvetage de l'espèce",
+                  "question": "À partir de combien de spécimens reproducteurs issus de zoos le bison a-t-il été réintroduit ?",
+                  "reponses": [
+                    {
+                      "id": "r922_1",
+                      "titre": "100 spécimens",
+                      "bonne_reponse": false
+                    },
+                    {
+                      "id": "r922_2",
+                      "titre": "50 spécimens",
+                      "bonne_reponse": false
+                    },
+                    {
+                      "id": "r922_3",
+                      "titre": "12 spécimens",
+                      "bonne_reponse": true
+                    },
+                    {
+                      "id": "r922_4",
+                      "titre": "2 spécimens",
+                      "bonne_reponse": false
+                    }
+                  ]
+                }
+              },
+              "385": {
+                "messages_introduction": [
+                  "Observe cette magnifique Panthère des neiges.",
+                  "Sa morphologie est parfaitement adaptée aux montagnes de l'Himalaya."
+                ],
+                "quiz": {
+                  "id": "q_385",
+                  "titre": "Morphologie",
+                  "question": "Quelle proportion du corps total de la panthère des neiges sa queue représente-t-elle ?",
+                  "reponses": [
+                    {
+                      "id": "r385_1",
+                      "titre": "Un quart",
+                      "bonne_reponse": false
+                    },
+                    {
+                      "id": "r385_2",
+                      "titre": "La moitié",
+                      "bonne_reponse": true
+                    },
+                    {
+                      "id": "r385_3",
+                      "titre": "Un tiers",
+                      "bonne_reponse": false
+                    },
+                    {
+                      "id": "r385_4",
+                      "titre": "Elle est très courte",
+                      "bonne_reponse": false
+                    }
+                  ]
+                }
+              },
+              "923": {
+                "messages_introduction": [
+                  "Tu arrives à la fin du parcours, près de la sortie.",
+                  "Ce spécimen provient du parc Zoodysée."
+                ],
+                "quiz": {
+                  "id": "q_923",
+                  "titre": "Origine",
+                  "question": "En quelle année cet animal est-il mort au parc Zoodysée avant de rejoindre le musée ?",
+                  "reponses": [
+                    {
+                      "id": "r923_1",
+                      "titre": "1995",
+                      "bonne_reponse": false
+                    },
+                    {
+                      "id": "r923_2",
+                      "titre": "2010",
+                      "bonne_reponse": false
+                    },
+                    {
+                      "id": "r923_3",
+                      "titre": "2001",
+                      "bonne_reponse": true
+                    },
+                    {
+                      "id": "r923_4",
+                      "titre": "1827",
+                      "bonne_reponse": false
+                    }
+                  ]
+                }
+              }
+            }
+          }
         }
-      ],
+    ],
       "parcoursMoment": "208"
     }
   }
