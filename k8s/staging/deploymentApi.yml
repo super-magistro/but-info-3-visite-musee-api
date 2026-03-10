@@ -33,14 +33,13 @@ spec:
               
               echo "Import the data of the museum. Import..."
               php bin/console app:import-json museum-de-la-rochelle.json museum-de-la-rochelle
-                
+              
               echo "Starting main application process..."
               ulimit -n 65536 &&
               exec php-fpm
           ports:
             - containerPort: 9000
           env:
-            # --- Database Config ---
             - name: DATABASE_HOST
               value: database-service
             - name: DATABASE_PORT
@@ -62,7 +61,6 @@ spec:
                   key: MYSQL_PASSWORD
             - name: DATABASE_URL
               value: "mysql://$(MYSQL_USER):$(MYSQL_PASSWORD)@$(DATABASE_HOST):$(DATABASE_PORT)/$(MYSQL_DATABASE)?serverVersion=8.0"
-          
       automountServiceAccountToken: false
       imagePullSecrets:
         - name: gitlab-auth
