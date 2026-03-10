@@ -151,6 +151,7 @@ test:
     expire_in: 1h
   only:
     - dev
+    - main
 
 # Scan the code of the project to have a quality check
 build-sonar:
@@ -171,3 +172,4 @@ build-sonar:
   allow_failure: true
   rules:
     - if: $CI_COMMIT_BRANCH == 'dev'
+    - if: $CI_COMMIT_BRANCH == 'main'
