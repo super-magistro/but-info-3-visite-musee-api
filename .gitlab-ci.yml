@@ -107,7 +107,7 @@ deploy-staging:
     - $KUBECTL delete --ignore-not-found=true secret gitlab-auth --namespace=$K8S_NAMESPACE_STAGING
     - $KUBECTL create secret docker-registry gitlab-auth --docker-server=$HARBOR_REGISTRY --docker-username=$HARBOR_USER --docker-password=$HARBOR_TOKEN --namespace=$K8S_NAMESPACE_STAGING
     - $KUBECTL delete --ignore-not-found=true secret mysql-credentials --namespace=$K8S_NAMESPACE_STAGING
-    - $KUBECTL create secret generic mysql-credentials --from-literal=MYSQL_DATABASE="$DATABASE_NAME" --from-literal=MYSQL_USER="$DATABASE_USER" --from-literal=MYSQL_PASSWORD="$DATABASE_USER_PASSWORD" --from-literal=MYSQL_ROOT_PASSWORD="$DATABASE_ROOT_PASSWORD" --namespace=$K8S_NAMESPACE_STAGING
+    - $KUBECTL create secret generic mysql-credentials --from-literal=MYSQL_DATABASE="$DATABASE_NAME" --from-literal=MYSQL_USER="$DATABASE_USER" --from-literal=MYSQL_PASSWORD="$DATABASE_USER_PASSWORD" --from-literal=MYSQL_ROOT_PASSWORD="$DATABASE_ROOT_PASSWORD" --from-literal=MINIO_ENDPOINT="$MINIO_ENDPOINT" --from-literal=MINIO_ACCESS_KEY="$MINIO_ACCESS_KEY" --from-literal=MINIO_SECRET_KEY="$MINIO_SECRET_KEY" --from-literal=MINIO_BUCKET="$MINIO_BUCKET" --namespace=$K8S_NAMESPACE_STAGING
     - cat k8s/staging/deploymentDatabase.yml | envsubst | $KUBECTL apply -f -
     - cat k8s/staging/deploymentApi.yml | envsubst | $KUBECTL apply -f -
     - cat k8s/staging/deploymentNginx.yml | envsubst | $KUBECTL apply -f -
@@ -132,6 +132,11 @@ test:
     DATABASE_URL: "mysql://root@database:3306/dbsfapi?serverVersion=10.10.2-MariaDB&charset=utf8mb4"
     KERNEL_CLASS: 'App\Kernel'
     APP_ENV: test
+    # Ajout des variables par défaut pour l'environnement de test
+    MINIO_ENDPOINT: "http://minio:9000"
+    MINIO_ACCESS_KEY: "test_access_key"
+    MINIO_SECRET_KEY: "test_secret_key"
+    MINIO_BUCKET: "test-bucket"
   script:
     - cd sfapi
     - pecl install xdebug && docker-php-ext-enable xdebug
@@ -140,8 +145,7 @@ test:
     - echo "APP_SECRET=$(openssl rand -hex 16)" >> .env
     - echo "DATABASE_URL=${DATABASE_URL}" >> .env
     - echo "KERNEL_CLASS=App\Kernel" >> .env
-    - echo "CORS_ALLOW_ORIGIN='^https?://(localhost|127\.0\.0\.1)(:[0-9]+)?$'" >> .env
-    - composer install --no-interaction --prefer-dist
+    - composer install --no-interaction --prefer-dist --ignore-platform-req=ext-http
     - bin/console d:database:create --env=test --if-not-exists
     - bin/console d:m:m --no-interaction --env=test
     - XDEBUG_MODE=coverage php bin/phpunit --coverage-clover ../coverage/clover.xml
@@ -152,7 +156,6 @@ test:
   only:
     - dev
 
-# Scan the code of the project to have a quality check
 build-sonar:
   stage: build-sonar
   image:
