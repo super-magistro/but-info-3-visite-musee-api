@@ -151,6 +151,7 @@ test:
     expire_in: 1h
   only:
     - dev
+    - staging
 
 # Scan the code of the project to have a quality check
 build-sonar:
