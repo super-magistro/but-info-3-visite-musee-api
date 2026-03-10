@@ -134,7 +134,6 @@ test:
     APP_ENV: test
   script:
     - cd sfapi
-    - pecl install xdebug && docker-php-ext-enable xdebug
     - rm -f .env .env.test
     - echo "APP_ENV=test" > .env
     - echo "APP_SECRET=$(openssl rand -hex 16)" >> .env
