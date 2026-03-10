@@ -5,6 +5,8 @@ namespace App\Entity;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
+use ApiPlatform\Metadata\Link;
+use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
 use App\Controller\infoParcoursScenariseController;
 use App\Entity\Trait\LegacyIdTrait;
@@ -21,11 +23,17 @@ use Symfony\Component\Serializer\Annotation\Groups;
         new Get(),
         new GetCollection(),
         new Get(
-            uriTemplate: '/parcours/{id}/note',
+            uriTemplate: '/parcours/{legacyId}/note',
+            uriVariables: [
+                'legacyId' => new Link(fromClass: ParcoursClassique::class, identifiers: ['legacyId'])
+            ],
             normalizationContext: ['groups' => ['parcours:read']]
         ),
-        new Post(
-            uriTemplate: '/parcours/{id}/noter',
+        new Patch(
+            uriTemplate: '/parcours/{legacyId}/noter',
+            uriVariables: [
+                'legacyId' => new Link(fromClass: ParcoursClassique::class, identifiers: ['legacyId'])
+            ],
             controller: infoParcoursScenariseController::class,
             denormalizationContext: ['groups' => ['parcours:write:info']],
         )
