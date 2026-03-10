@@ -9576,12 +9576,12 @@
                 {
                   "id": "indiceBonus1",
                   "type": "image",
-                  "image": "assets/data/images/d146d4354a9d233246cf61886b34cb63.png"
+                  "value": "assets/data/images/d146d4354a9d233246cf61886b34cb63.png"
                 },
                 {
                   "id": "indiceBonus2",
                   "type": "image",
-                  "image": "assets/data/images/8789e58478e4e315c2f7418cf5b00f1a.png"
+                  "value": "assets/data/images/8789e58478e4e315c2f7418cf5b00f1a.png"
                 }
               ],
               "suspects": [
