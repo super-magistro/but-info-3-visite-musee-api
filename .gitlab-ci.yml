@@ -121,7 +121,7 @@ test:
   stage: test
   image: forge-registry.iut-larochelle.fr/php-fpm-composer/iutlr-info-php8.2-fpm-composer2
   tags:
-    - docker
+    - k8s
   dependencies: []
   services:
     - name: mariadb:10.11
@@ -159,7 +159,7 @@ build-sonar:
     name: sonarsource/sonar-scanner-cli:11
     entrypoint: [""]
   tags :
-    - docker
+    - k8s
   cache:
     policy: pull-push
     key: "sonar-cache-$CI_COMMIT_REF_SLUG"
