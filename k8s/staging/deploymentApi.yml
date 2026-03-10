@@ -40,7 +40,6 @@ spec:
           ports:
             - containerPort: 9000
           env:
-            # --- Database Config ---
             - name: DATABASE_HOST
               value: database-service
             - name: DATABASE_PORT
@@ -62,28 +61,6 @@ spec:
                   key: MYSQL_PASSWORD
             - name: DATABASE_URL
               value: "mysql://$(MYSQL_USER):$(MYSQL_PASSWORD)@$(DATABASE_HOST):$(DATABASE_PORT)/$(MYSQL_DATABASE)?serverVersion=8.0"
-            
-            # --- MinIO Config (Ajouté) ---
-            - name: MINIO_ENDPOINT
-              valueFrom:
-                secretKeyRef:
-                  name: mysql-credentials
-                  key: MINIO_ENDPOINT
-            - name: MINIO_ACCESS_KEY
-              valueFrom:
-                secretKeyRef:
-                  name: mysql-credentials
-                  key: MINIO_ACCESS_KEY
-            - name: MINIO_SECRET_KEY
-              valueFrom:
-                secretKeyRef:
-                  name: mysql-credentials
-                  key: MINIO_SECRET_KEY
-            - name: MINIO_BUCKET
-              valueFrom:
-                secretKeyRef:
-                  name: mysql-credentials
-                  key: MINIO_BUCKET
       automountServiceAccountToken: false
       imagePullSecrets:
         - name: gitlab-auth
